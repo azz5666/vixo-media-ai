@@ -1,0 +1,181 @@
+"""Загрузка и проверка config.yaml. Любая опечатка или неверный тип - понятная ошибка."""
+from __future__ import annotations
+
+from dataclasses import dataclass, field, fields
+from pathlib import Path
+from typing import Any, List, Optional, Union
+
+import yaml
+
+AUTONOMY_MODES = ("manual_approval", "auto")
+LLM_PROVIDERS = ("ollama",)
+TTS_ENGINES = ("silero", "piper")
+
+
+class ConfigError(ValueError):
+    """Конфиг неверен: сообщение называет проблемный ключ."""
+
+
+@dataclass
+class ChannelConfig:
+    name: str = "VIXO MEDIA AI"
+    language: str = "ru"
+
+
+@dataclass
+class VideoConfig:
+    min_seconds: int = 35
+    max_seconds: int = 55
+    width: int = 1080
+    height: int = 1920
+    fps: int = 30
+
+
+@dataclass
+class AutonomyConfig:
+    mode: str = "manual_approval"
+    min_source_count: int = 2
+    max_videos_per_day: int = 2
+
+
+@dataclass
+class BudgetConfig:
+    allow_paid_apis: bool = False
+
+
+@dataclass
+class LLMConfig:
+    provider: str = "ollama"
+    host: str = "http://localhost:11434"
+    model: str = "auto"
+
+
+@dataclass
+class TTSConfig:
+    engine: str = "silero"
+
+
+@dataclass
+class PathsConfig:
+    data_dir: str = "data"
+    db_path: str = "data/vixo.db"
+    output_dir: str = "data/output"
+    logs_dir: str = "data/logs"
+
+
+def _default_topics() -> List[str]:
+    return ["real_stories", "mysteries", "millionaires", "incredible_events", "unusual_facts"]
+
+
+@dataclass
+class Config:
+    channel: ChannelConfig = field(default_factory=ChannelConfig)
+    video: VideoConfig = field(default_factory=VideoConfig)
+    autonomy: AutonomyConfig = field(default_factory=AutonomyConfig)
+    budget: BudgetConfig = field(default_factory=BudgetConfig)
+    llm: LLMConfig = field(default_factory=LLMConfig)
+    tts: TTSConfig = field(default_factory=TTSConfig)
+    paths: PathsConfig = field(default_factory=PathsConfig)
+    topics: List[str] = field(default_factory=_default_topics)
+    base_dir: Path = field(default_factory=lambda: Path(".").resolve())
+
+    def path(self, rel: Union[str, Path]) -> Path:
+        """Относительные пути считаются от папки с config.yaml, а не от текущей папки."""
+        p = Path(rel)
+        return p if p.is_absolute() else self.base_dir / p
+
+
+_SECTIONS = {
+    "channel": ChannelConfig,
+    "video": VideoConfig,
+    "autonomy": AutonomyConfig,
+    "budget": BudgetConfig,
+    "llm": LLMConfig,
+    "tts": TTSConfig,
+    "paths": PathsConfig,
+}
+
+
+def _build_section(cls: Any, data: Any, where: str) -> Any:
+    if data is None:
+        data = {}
+    if not isinstance(data, dict):
+        raise ConfigError("%s: ожидался словарь (mapping)" % where)
+    known = {f.name for f in fields(cls)}
+    unknown = sorted(set(data) - known)
+    if unknown:
+        raise ConfigError(
+            "%s: неизвестные ключи %s (допустимые: %s)" % (where, ", ".join(map(str, unknown)), ", ".join(sorted(known)))
+        )
+    obj = cls()
+    for key, value in data.items():
+        default = getattr(obj, key)
+        if isinstance(default, bool):
+            ok = isinstance(value, bool)
+        elif isinstance(default, int):
+            ok = isinstance(value, int) and not isinstance(value, bool)
+        elif isinstance(default, str):
+            ok = isinstance(value, str)
+        else:
+            ok = True
+        if not ok:
+            raise ConfigError(
+                "%s.%s: неверный тип (%s), ожидался %s" % (where, key, type(value).__name__, type(default).__name__)
+            )
+        setattr(obj, key, value)
+    return obj
+
+
+def _validate(cfg: Config) -> None:
+    v = cfg.video
+    for name in ("min_seconds", "max_seconds", "width", "height", "fps"):
+        if getattr(v, name) <= 0:
+            raise ConfigError("video.%s: должно быть больше нуля" % name)
+    if v.max_seconds <= v.min_seconds:
+        raise ConfigError("video.max_seconds должно быть больше video.min_seconds")
+    if cfg.autonomy.mode not in AUTONOMY_MODES:
+        raise ConfigError("autonomy.mode: допустимо %s, получено %r" % (AUTONOMY_MODES, cfg.autonomy.mode))
+    if cfg.autonomy.min_source_count < 1:
+        raise ConfigError("autonomy.min_source_count: нужен минимум 1 источник")
+    if cfg.autonomy.max_videos_per_day < 1:
+        raise ConfigError("autonomy.max_videos_per_day: должно быть минимум 1")
+    if cfg.llm.provider not in LLM_PROVIDERS:
+        raise ConfigError("llm.provider: допустимо %s, получено %r" % (LLM_PROVIDERS, cfg.llm.provider))
+    if cfg.tts.engine not in TTS_ENGINES:
+        raise ConfigError("tts.engine: допустимо %s, получено %r" % (TTS_ENGINES, cfg.tts.engine))
+    if not cfg.channel.language.strip():
+        raise ConfigError("channel.language: не может быть пустым")
+    if not cfg.topics or not all(isinstance(t, str) and t.strip() for t in cfg.topics):
+        raise ConfigError("topics: нужен непустой список непустых строк")
+
+
+def config_from_dict(raw: Any, base_dir: Optional[Path] = None) -> Config:
+    if raw is None:
+        raw = {}
+    if not isinstance(raw, dict):
+        raise ConfigError("Верхний уровень конфига должен быть словарём (mapping)")
+    allowed = set(_SECTIONS) | {"topics"}
+    unknown = sorted(set(raw) - allowed)
+    if unknown:
+        raise ConfigError("Неизвестные ключи верхнего уровня: %s (допустимые: %s)" % (", ".join(map(str, unknown)), ", ".join(sorted(allowed))))
+    cfg = Config(base_dir=(base_dir or Path(".")).resolve())
+    for name, cls in _SECTIONS.items():
+        setattr(cfg, name, _build_section(cls, raw.get(name), name))
+    if "topics" in raw:
+        topics = raw["topics"]
+        if not isinstance(topics, list):
+            raise ConfigError("topics: ожидался список")
+        cfg.topics = topics
+    _validate(cfg)
+    return cfg
+
+
+def load_config(path: Union[str, Path, None] = None) -> Config:
+    path = Path(path) if path is not None else Path("config.yaml")
+    if not path.is_file():
+        raise ConfigError("Файл конфига не найден: %s" % path)
+    try:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as exc:
+        raise ConfigError("Не удалось разобрать %s: %s" % (path.name, exc))
+    return config_from_dict(raw, base_dir=path.resolve().parent)

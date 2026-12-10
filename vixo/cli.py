@@ -1,0 +1,87 @@
+"""Командная строка: python -m vixo <команда>."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import List, Optional
+
+from vixo import __version__, db, doctor
+from vixo.config import Config, ConfigError, load_config
+from vixo.logging_setup import setup_logging
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="vixo", description="VIXO MEDIA AI - автономный конвейер YouTube Shorts")
+    parser.add_argument("--config", default="config.yaml", help="путь к config.yaml (по умолчанию ./config.yaml)")
+    parser.add_argument("--version", action="version", version="vixo " + __version__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    d = sub.add_parser("doctor", help="проверить компьютер и подсказать, что установить")
+    d.add_argument("--json", action="store_true", help="вывести результат в JSON")
+    sub.add_parser("init-db", help="создать папки и базу данных")
+    sub.add_parser("status", help="показать, сколько тем и роликов в каждом статусе")
+    return parser
+
+
+def _load(path: str, allow_missing: bool = False) -> Config:
+    if allow_missing and not Path(path).is_file():
+        return Config()
+    return load_config(path)
+
+
+def _cmd_doctor(cfg: Config, as_json: bool) -> int:
+    result = doctor.run_doctor(
+        host=cfg.llm.host, configured_model=cfg.llm.model, disk_path=str(cfg.base_dir)
+    )
+    if as_json:
+        print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
+    else:
+        print(doctor.format_report(result.info, result.checks, result.model, result.note))
+    return result.exit_code
+
+
+def _cmd_init_db(cfg: Config) -> int:
+    for rel in (cfg.paths.data_dir, cfg.paths.output_dir, cfg.paths.logs_dir):
+        cfg.path(rel).mkdir(parents=True, exist_ok=True)
+    setup_logging(cfg.path(cfg.paths.logs_dir))
+    conn = db.connect(cfg.path(cfg.paths.db_path))
+    try:
+        version = db.init_db(conn)
+    finally:
+        conn.close()
+    print("База данных готова: %s (схема v%d)" % (cfg.path(cfg.paths.db_path), version))
+    return 0
+
+
+def _cmd_status(cfg: Config) -> int:
+    db_file = cfg.path(cfg.paths.db_path)
+    if not db_file.exists():
+        print("База данных ещё не создана. Выполни: python -m vixo init-db")
+        return 0
+    conn = db.connect(db_file)
+    try:
+        counts = db.counts(conn)
+    finally:
+        conn.close()
+    for title, key in (("Темы", "topics"), ("Ролики", "videos")):
+        print("%s:" % title)
+        if not counts[key]:
+            print("  пока нет")
+        for status, n in sorted(counts[key].items()):
+            print("  %s: %d" % (status, n))
+    return 0
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        cfg = _load(args.config, allow_missing=(args.command == "doctor"))
+    except ConfigError as exc:
+        print("Ошибка конфига: %s" % exc, file=sys.stderr)
+        return 2
+    if args.command == "doctor":
+        return _cmd_doctor(cfg, args.json)
+    if args.command == "init-db":
+        return _cmd_init_db(cfg)
+    return _cmd_status(cfg)

@@ -1,0 +1,64 @@
+import json
+import sqlite3
+
+from vixo import db
+from vixo.cli import main
+
+
+def make_config(tmp_path):
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    return cfg
+
+
+def test_init_db_creates_the_database_next_to_the_config(tmp_path, capsys):
+    cfg = make_config(tmp_path)
+    assert main(["--config", str(cfg), "init-db"]) == 0
+    db_file = tmp_path / "data" / "vixo.db"
+    assert db_file.exists()
+    tables = {r[0] for r in sqlite3.connect(str(db_file)).execute(
+        "SELECT name FROM sqlite_master WHERE type='table'")}
+    assert {"topics", "videos", "asset_licenses", "runs"} <= tables
+
+
+def test_invalid_config_exits_with_code_2_and_explains(tmp_path, capsys):
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("video:\n  max_second: 50\n", encoding="utf-8")
+    assert main(["--config", str(cfg), "init-db"]) == 2
+    assert "max_second" in capsys.readouterr().err
+
+
+def test_status_before_init_tells_to_run_init_db(tmp_path, capsys):
+    cfg = make_config(tmp_path)
+    assert main(["--config", str(cfg), "status"]) == 0
+    assert "init-db" in capsys.readouterr().out
+
+
+def test_status_lists_video_counts_by_status(tmp_path, capsys):
+    cfg = make_config(tmp_path)
+    main(["--config", str(cfg), "init-db"])
+    conn = db.connect(tmp_path / "data" / "vixo.db")
+    topic = db.add_topic(conn, "Тема")
+    video = db.create_video(conn, topic)
+    db.set_video_status(conn, video, "rendered")
+    conn.close()
+    capsys.readouterr()
+    assert main(["--config", str(cfg), "status"]) == 0
+    assert "rendered: 1" in capsys.readouterr().out
+
+
+def test_doctor_json_is_valid_and_exit_code_matches_its_checks(tmp_path, capsys):
+    """Работает на реальной машине без подмен: doctor не должен падать, даже если нет ffmpeg или Ollama."""
+    cfg = make_config(tmp_path)
+    code = main(["--config", str(cfg), "doctor", "--json"])
+    payload = json.loads(capsys.readouterr().out)
+    assert {"system", "checks", "recommended_model"} <= set(payload)
+    any_fail = any(c["status"] == "fail" for c in payload["checks"])
+    assert code == (1 if any_fail else 0)
+
+
+def test_doctor_works_without_any_config_file(tmp_path, capsys, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    code = main(["doctor", "--json"])
+    assert code in (0, 1)
+    assert "checks" in json.loads(capsys.readouterr().out)
