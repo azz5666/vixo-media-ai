@@ -80,6 +80,10 @@ def _cmd_telegram_hello() -> int:
         telegram.hello(os.environ.get("TELEGRAM_BOT_TOKEN", ""))
     except telegram.TelegramError as exc:
         print("Ошибка Telegram: %s" % exc, file=sys.stderr)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            # Аннотация видна в карточке запуска на странице Actions (текст ошибки не содержит секретов)
+            escaped = str(exc).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print("::error title=Telegram::%s" % escaped)
         return 1
     # chat id намеренно не печатаем: журналы публичного репозитория видит любой
     print("Готово: бот отправил тебе сообщение в Telegram.")

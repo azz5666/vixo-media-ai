@@ -79,3 +79,18 @@ def test_telegram_hello_does_not_print_the_chat_id(monkeypatch, capsys):
     assert main(["telegram-hello"]) == 0
     out = capsys.readouterr()
     assert "987654321" not in out.out + out.err
+
+
+def test_in_github_actions_the_error_becomes_a_visible_annotation(monkeypatch, capsys):
+    """Ловит: причина сбоя спрятана в журнале, а на телефоне видно только красный крестик."""
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    assert main(["telegram-hello"]) == 1
+    assert "::error title=Telegram::" in capsys.readouterr().out
+
+
+def test_outside_github_actions_there_is_no_annotation(monkeypatch, capsys):
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    assert main(["telegram-hello"]) == 1
+    assert "::error" not in capsys.readouterr().out
