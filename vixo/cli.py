@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import List, Optional
 
-from vixo import __version__, db, doctor
+from vixo import __version__, db, doctor, telegram
 from vixo.config import Config, ConfigError, load_config
 from vixo.logging_setup import setup_logging
 
@@ -21,6 +22,7 @@ def build_parser() -> argparse.ArgumentParser:
     d.add_argument("--json", action="store_true", help="вывести результат в JSON")
     sub.add_parser("init-db", help="создать папки и базу данных")
     sub.add_parser("status", help="показать, сколько тем и роликов в каждом статусе")
+    sub.add_parser("telegram-hello", help="проверка связи: бот напишет тебе в Telegram (токен из TELEGRAM_BOT_TOKEN)")
     return parser
 
 
@@ -73,8 +75,21 @@ def _cmd_status(cfg: Config) -> int:
     return 0
 
 
+def _cmd_telegram_hello() -> int:
+    try:
+        telegram.hello(os.environ.get("TELEGRAM_BOT_TOKEN", ""))
+    except telegram.TelegramError as exc:
+        print("Ошибка Telegram: %s" % exc, file=sys.stderr)
+        return 1
+    # chat id намеренно не печатаем: журналы публичного репозитория видит любой
+    print("Готово: бот отправил тебе сообщение в Telegram.")
+    return 0
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "telegram-hello":
+        return _cmd_telegram_hello()
     try:
         cfg = _load(args.config, allow_missing=(args.command == "doctor"))
     except ConfigError as exc:

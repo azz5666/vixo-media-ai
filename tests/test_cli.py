@@ -62,3 +62,20 @@ def test_doctor_works_without_any_config_file(tmp_path, capsys, monkeypatch):
     code = main(["doctor", "--json"])
     assert code in (0, 1)
     assert "checks" in json.loads(capsys.readouterr().out)
+
+
+def test_telegram_hello_without_token_explains_what_is_missing(monkeypatch, capsys):
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    assert main(["telegram-hello"]) == 1
+    assert "TELEGRAM_BOT_TOKEN" in capsys.readouterr().err
+
+
+def test_telegram_hello_does_not_print_the_chat_id(monkeypatch, capsys):
+    """Ловит: chat id в журнале публичного репозитория."""
+    from vixo import telegram
+
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123456789:AAH_fake-token-for-tests_0123456789abc")
+    monkeypatch.setattr(telegram, "hello", lambda token: 987654321)
+    assert main(["telegram-hello"]) == 0
+    out = capsys.readouterr()
+    assert "987654321" not in out.out + out.err
