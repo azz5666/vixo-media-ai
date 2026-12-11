@@ -9,10 +9,13 @@ import json
 import re
 import urllib.error
 import urllib.request
-from typing import Any, Callable, List, Optional
+import uuid
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 API = "https://api.telegram.org"
 MAX_TEXT = 4096
+MAX_VIDEO_BYTES = 50 * 1024 * 1024  # лимит Bot API на загрузку файла
 _TOKEN_RE = re.compile(r"^\d{5,}:[A-Za-z0-9_-]{20,}$")
 
 Http = Callable[..., Any]
@@ -22,9 +25,32 @@ class TelegramError(RuntimeError):
     """Ошибка работы с Telegram. Текст безопасен для журналов: без токена и адресов запросов."""
 
 
-def default_http(url: str, payload: Optional[dict] = None, timeout: float = 20.0) -> Any:
+Files = Dict[str, Tuple[str, bytes, str]]
+
+
+def _encode_multipart(fields: Dict[str, str], files: Files, boundary: Optional[str] = None) -> Tuple[bytes, str]:
+    boundary = boundary or uuid.uuid4().hex
+    mark = b"--" + boundary.encode("ascii")
+    parts = []
+    for name, value in fields.items():
+        parts.append(mark + b"\r\n" + ('Content-Disposition: form-data; name="%s"\r\n\r\n' % name).encode("utf-8")
+                     + str(value).encode("utf-8") + b"\r\n")
+    for name, (filename, content, content_type) in files.items():
+        safe_name = filename.replace('"', "_").replace("\r", "").replace("\n", "")
+        head = ('Content-Disposition: form-data; name="%s"; filename="%s"\r\nContent-Type: %s\r\n\r\n'
+                % (name, safe_name, content_type))
+        parts.append(mark + b"\r\n" + head.encode("utf-8") + content + b"\r\n")
+    parts.append(mark + b"--\r\n")
+    return b"".join(parts), "multipart/form-data; boundary=%s" % boundary
+
+
+def default_http(url: str, payload: Optional[dict] = None, files: Optional[Files] = None, timeout: float = 20.0) -> Any:
     data, headers = None, {}
-    if payload is not None:
+    if files:
+        data, content_type = _encode_multipart(payload or {}, files)
+        headers["Content-Type"] = content_type
+        timeout = max(timeout, 300.0)  # загрузка видео может занять время
+    elif payload is not None:
         data = json.dumps(payload).encode("utf-8")
         headers["Content-Type"] = "application/json"
     request = urllib.request.Request(url, data=data, headers=headers)
@@ -41,11 +67,19 @@ def default_http(url: str, payload: Optional[dict] = None, timeout: float = 20.0
         raise TelegramError("Не удалось связаться с Telegram (сеть или неверный ответ)") from None
 
 
-def _call(token: Optional[str], method: str, payload: Optional[dict] = None, http: Optional[Http] = None) -> Any:
+def validate_token(token: Optional[str]) -> str:
     token = (token or "").strip()
     if not _TOKEN_RE.match(token):
         raise TelegramError("TELEGRAM_BOT_TOKEN не задан или имеет неверный вид")
-    response = (http or default_http)("%s/bot%s/%s" % (API, token, method), payload)
+    return token
+
+
+def _call(token: Optional[str], method: str, payload: Optional[dict] = None, http: Optional[Http] = None,
+          files: Optional[Files] = None) -> Any:
+    token = validate_token(token)
+    url = "%s/bot%s/%s" % (API, token, method)
+    send = http or default_http
+    response = send(url, payload) if files is None else send(url, payload, files)
     if not isinstance(response, dict) or not response.get("ok"):
         description = response.get("description") if isinstance(response, dict) else None
         raise TelegramError("Telegram: %s" % (description or "неизвестная ошибка"))
@@ -94,3 +128,16 @@ def hello(token: Optional[str], http: Optional[Http] = None) -> int:
         http,
     )
     return chat_id
+
+
+def send_video(token: Optional[str], chat_id: int, path: Union[str, Path], caption: str = "",
+               http: Optional[Http] = None) -> Any:
+    path = Path(path)
+    if not path.is_file():
+        raise ValueError("Файл видео не найден: %s" % path.name)
+    if path.stat().st_size > MAX_VIDEO_BYTES:
+        raise ValueError("Видео больше 50 МБ: это лимит Bot API на загрузку")
+    fields = {"chat_id": str(chat_id), "supports_streaming": "true"}
+    if caption:
+        fields["caption"] = caption[:1024]
+    return _call(token, "sendVideo", fields, http, {"video": (path.name, path.read_bytes(), "video/mp4")})

@@ -28,7 +28,9 @@ llm:
   model: auto            # auto = модель, которую подберёт `python -m vixo doctor`
 
 tts:
-  engine: silero         # ВАЖНО: лицензия Silero некоммерческая; перед монетизацией выбираем другой движок
+  engine: silero         # ВАЖНО: лицензия Silero v5_ru некоммерческая; перед монетизацией выбираем другой движок
+  model: v5_ru
+  voice: xenia           # aidar, baya, kseniya, xenia, eugene
 
 paths:
   data_dir: data

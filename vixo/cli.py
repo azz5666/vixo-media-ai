@@ -8,7 +8,8 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
-from vixo import __version__, db, doctor, telegram
+from vixo import __version__, db, doctor, narration, render, subtitles, telegram
+from vixo.demo import DEMO_TEXT
 from vixo.config import Config, ConfigError, load_config
 from vixo.logging_setup import setup_logging
 
@@ -22,6 +23,11 @@ def build_parser() -> argparse.ArgumentParser:
     d.add_argument("--json", action="store_true", help="вывести результат в JSON")
     sub.add_parser("init-db", help="создать папки и базу данных")
     sub.add_parser("status", help="показать, сколько тем и роликов в каждом статусе")
+    r = sub.add_parser("render-demo", help="собрать тестовый ролик: текст -> озвучка -> субтитры -> видео 9:16")
+    r.add_argument("--engine", choices=("silero", "tone"), default=None,
+                   help="голос: silero (нейросеть) или tone (тон для проверок); по умолчанию из config.yaml")
+    r.add_argument("--out", default=None, help="куда сохранить mp4 (по умолчанию data/output/demo.mp4)")
+    r.add_argument("--send-telegram", action="store_true", help="отправить готовое видео в Telegram")
     sub.add_parser("telegram-hello", help="проверка связи: бот напишет тебе в Telegram (токен из TELEGRAM_BOT_TOKEN)")
     return parser
 
@@ -75,18 +81,72 @@ def _cmd_status(cfg: Config) -> int:
     return 0
 
 
+def _error(title: str, message: str) -> int:
+    print("Ошибка %s: %s" % (title, message), file=sys.stderr)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        # Аннотация видна в карточке запуска на странице Actions (тексты ошибок не содержат секретов)
+        escaped = str(message).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print("::error title=%s::%s" % (title, escaped))
+    return 1
+
+
 def _cmd_telegram_hello() -> int:
     try:
         telegram.hello(os.environ.get("TELEGRAM_BOT_TOKEN", ""))
     except telegram.TelegramError as exc:
-        print("Ошибка Telegram: %s" % exc, file=sys.stderr)
-        if os.environ.get("GITHUB_ACTIONS") == "true":
-            # Аннотация видна в карточке запуска на странице Actions (текст ошибки не содержит секретов)
-            escaped = str(exc).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-            print("::error title=Telegram::%s" % escaped)
-        return 1
+        return _error("Telegram", str(exc))
     # chat id намеренно не печатаем: журналы публичного репозитория видит любой
     print("Готово: бот отправил тебе сообщение в Telegram.")
+    return 0
+
+
+def _make_engine(name: str, cfg: Config):
+    if name == "tone":
+        return narration.ToneEngine()
+    if name == "silero":
+        from vixo.silero_engine import SileroEngine
+
+        return SileroEngine(cfg.tts.model, cfg.tts.voice, cache_dir=cfg.path(cfg.paths.data_dir) / "models")
+    raise ValueError("Голосовой движок %r пока не реализован" % name)
+
+
+def _cmd_render_demo(cfg: Config, engine_name: Optional[str], out_arg: Optional[str], send: bool) -> int:
+    token, chat_id = "", 0
+    if send:  # проверяем заранее, чтобы не рендерить впустую
+        try:
+            token = telegram.validate_token(os.environ.get("TELEGRAM_BOT_TOKEN", ""))
+        except telegram.TelegramError as exc:
+            return _error("Telegram", str(exc))
+        raw_chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+        if not raw_chat.lstrip("-").isdigit():
+            return _error("Telegram", "TELEGRAM_CHAT_ID не задан или не является числом")
+        chat_id = int(raw_chat)
+    out = Path(out_arg) if out_arg else cfg.path(cfg.paths.output_dir) / "demo.mp4"
+    work = out.parent / "work"
+    try:
+        engine = _make_engine(engine_name or cfg.tts.engine, cfg)
+        work.mkdir(parents=True, exist_ok=True)
+        segments = narration.build_narration(narration.split_sentences(DEMO_TEXT), engine, work / "narration.wav")
+        captions = subtitles.make_captions(segments, words_per_chunk=3)
+        (work / "subs.ass").write_text(subtitles.to_ass(captions, cfg.video.width, cfg.video.height), encoding="utf-8")
+        render.render_video(work / "narration.wav", work / "subs.ass", out,
+                            cfg.video.width, cfg.video.height, cfg.video.fps)
+        info = render.probe(out)
+    except (ValueError, RuntimeError, OSError) as exc:
+        return _error("render-demo", str(exc))
+    seconds = info["duration"]
+    print("Видео готово: %s" % out)
+    print("Длительность: %.1f с (окно %d-%d с), размер: %.1f МБ, %dx%d, %s"
+          % (seconds, cfg.video.min_seconds, cfg.video.max_seconds, out.stat().st_size / 1024 / 1024,
+             info["width"], info["height"], info["video_codec"]))
+    if not cfg.video.min_seconds <= seconds <= cfg.video.max_seconds:
+        print("Предупреждение: длительность вне окна %d-%d с" % (cfg.video.min_seconds, cfg.video.max_seconds))
+    if send:
+        try:
+            telegram.send_video(token, chat_id, out, caption="Тестовый ролик VIXO MEDIA AI (Этап 2). Длительность %.0f с." % seconds)
+        except (telegram.TelegramError, ValueError) as exc:
+            return _error("Telegram", str(exc))
+        print("Видео отправлено в Telegram.")
     return 0
 
 
@@ -103,4 +163,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         return _cmd_doctor(cfg, args.json)
     if args.command == "init-db":
         return _cmd_init_db(cfg)
+    if args.command == "render-demo":
+        return _cmd_render_demo(cfg, args.engine, args.out, args.send_telegram)
     return _cmd_status(cfg)

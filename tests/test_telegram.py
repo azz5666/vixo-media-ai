@@ -14,9 +14,11 @@ class FakeHttp:
     def __init__(self, responses=None):
         self.responses = responses or {}
         self.calls = []
+        self.last_files = None
 
-    def __call__(self, url, payload=None):
+    def __call__(self, url, payload=None, files=None):
         self.calls.append((url, payload))
+        self.last_files = files
         method = url.rsplit("/", 1)[-1]
         return self.responses.get(method, {"ok": True, "result": {}})
 
@@ -116,3 +118,46 @@ def test_hello_without_a_start_message_tells_what_to_do():
     with pytest.raises(TelegramError, match="/start"):
         telegram.hello(TOKEN, http=http)
     assert not any(u.endswith("/sendMessage") for (u, _p) in http.calls)
+
+
+# ---------- отправка видео ----------
+
+def test_multipart_body_contains_fields_file_and_closing_boundary():
+    body, content_type = telegram._encode_multipart(
+        {"chat_id": "42"}, {"video": ("v.mp4", b"BINARY", "video/mp4")}, boundary="XYZ"
+    )
+    assert content_type == "multipart/form-data; boundary=XYZ"
+    assert b'name="chat_id"\r\n\r\n42' in body
+    assert b'name="video"; filename="v.mp4"' in body
+    assert b"Content-Type: video/mp4" in body
+    assert b"BINARY" in body
+    assert body.endswith(b"--XYZ--\r\n")
+
+
+def test_send_video_uploads_the_file_with_caption_and_streaming_flag(tmp_path):
+    video = tmp_path / "demo.mp4"
+    video.write_bytes(b"FAKEVIDEO")
+    http = FakeHttp()
+    telegram.send_video(TOKEN, 42, video, caption="Тест", http=http)
+    (url, fields), = http.calls
+    assert url == "https://api.telegram.org/bot%s/sendVideo" % TOKEN
+    assert fields["chat_id"] == "42"
+    assert fields["caption"] == "Тест"
+    assert fields["supports_streaming"] == "true"
+    assert http.last_files["video"] == ("demo.mp4", b"FAKEVIDEO", "video/mp4")
+
+
+def test_video_over_the_bot_api_limit_is_rejected_before_upload(tmp_path):
+    """Ловит: многоминутную загрузку, которая закончится ошибкой Telegram."""
+    big = tmp_path / "big.mp4"
+    with open(big, "wb") as fh:
+        fh.truncate(51 * 1024 * 1024)
+    http = FakeHttp()
+    with pytest.raises(ValueError, match="50"):
+        telegram.send_video(TOKEN, 42, big, http=http)
+    assert http.calls == []
+
+
+def test_missing_video_file_is_a_clear_error(tmp_path):
+    with pytest.raises(ValueError, match="не найден"):
+        telegram.send_video(TOKEN, 42, tmp_path / "nope.mp4", http=FakeHttp())

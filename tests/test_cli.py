@@ -94,3 +94,65 @@ def test_outside_github_actions_there_is_no_annotation(monkeypatch, capsys):
     monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
     assert main(["telegram-hello"]) == 1
     assert "::error" not in capsys.readouterr().out
+
+
+# ---------- render-demo ----------
+
+SMALL_VIDEO = "video:\n  width: 270\n  height: 480\n  fps: 12\n"
+
+
+def test_demo_text_is_speakable_and_fits_the_shorts_window():
+    """Ловит: демо-текст, который Silero не прочитает или который не влезает в 35-55 секунд."""
+    from vixo.demo import DEMO_TEXT
+    from vixo.narration import ToneEngine, build_narration, split_sentences
+    import tempfile, os
+
+    sentences = split_sentences(DEMO_TEXT)
+    with tempfile.TemporaryDirectory() as tmp:
+        segments = build_narration(sentences, ToneEngine(), os.path.join(tmp, "n.wav"), tail=0.0)
+    assert 35 <= segments[-1].end <= 55
+
+
+def test_render_demo_with_tone_engine_writes_a_video(tmp_path, capsys):
+    import shutil
+    if shutil.which("ffmpeg") is None:
+        import pytest
+        pytest.skip("нужен ffmpeg")
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text(SMALL_VIDEO, encoding="utf-8")
+    out = tmp_path / "demo.mp4"
+    assert main(["--config", str(cfg), "render-demo", "--engine", "tone", "--out", str(out)]) == 0
+    assert out.exists() and out.stat().st_size > 0
+    assert "Длительность" in capsys.readouterr().out
+
+
+def test_render_demo_send_requires_chat_id_before_rendering(tmp_path, monkeypatch, capsys):
+    """Ловит: минуты рендера впустую, когда отправить всё равно некуда."""
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text(SMALL_VIDEO, encoding="utf-8")
+    out = tmp_path / "demo.mp4"
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123456789:AAH_fake-token-for-tests_0123456789abc")
+    monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
+    assert main(["--config", str(cfg), "render-demo", "--engine", "tone", "--out", str(out), "--send-telegram"]) == 1
+    assert "TELEGRAM_CHAT_ID" in capsys.readouterr().err
+    assert not out.exists()
+
+
+def test_render_demo_sends_the_video_to_the_configured_chat(tmp_path, monkeypatch, capsys):
+    import shutil
+    if shutil.which("ffmpeg") is None:
+        import pytest
+        pytest.skip("нужен ffmpeg")
+    from vixo import telegram
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text(SMALL_VIDEO, encoding="utf-8")
+    out = tmp_path / "demo.mp4"
+    sent = {}
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123456789:AAH_fake-token-for-tests_0123456789abc")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "987654321")
+    monkeypatch.setattr(telegram, "send_video", lambda token, chat_id, path, caption="": sent.update(chat_id=chat_id, path=str(path)))
+    assert main(["--config", str(cfg), "render-demo", "--engine", "tone", "--out", str(out), "--send-telegram"]) == 0
+    assert sent == {"chat_id": 987654321, "path": str(out)}
+    shown = capsys.readouterr()
+    assert "987654321" not in shown.out + shown.err

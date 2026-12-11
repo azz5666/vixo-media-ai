@@ -22,6 +22,11 @@ cd vixo-media-ai
 | `python -m vixo status` | сколько тем и роликов в каждом статусе |
 | `python -m pytest -q` | все тесты |
 
+## Этап 2 (в работе): тестовый ролик в облаке
+
+`python -m vixo render-demo` собирает ролик: текст -> озвучка по фразам -> субтитры -> видео 9:16 (1080x1920, H.264).
+В облаке: вкладка Actions -> Render demo -> Run workflow, готовое видео придёт в Telegram.
+
 ## Структура
 
 ```
@@ -29,6 +34,11 @@ config.yaml          настройки (проверяются при загр�
 vixo/config.py       загрузка и валидация конфига
 vixo/db.py           SQLite: темы, ролики, лицензии материалов, журнал запусков
 vixo/doctor.py       проверка компьютера
+vixo/narration.py    озвучка по фразам, тайминги
+vixo/subtitles.py    субтитры (ASS)
+vixo/render.py       сборка видео через ffmpeg
+vixo/silero_engine.py  голос Silero (нейросеть)
+vixo/telegram.py     клиент Telegram Bot API
 vixo/cli.py          команды
 tests/               тесты
 ```

@@ -53,6 +53,8 @@ class LLMConfig:
 @dataclass
 class TTSConfig:
     engine: str = "silero"
+    model: str = "v5_ru"
+    voice: str = "xenia"
 
 
 @dataclass
