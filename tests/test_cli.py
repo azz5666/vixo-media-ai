@@ -156,3 +156,23 @@ def test_render_demo_sends_the_video_to_the_configured_chat(tmp_path, monkeypatc
     assert sent == {"chat_id": 987654321, "path": str(out)}
     shown = capsys.readouterr()
     assert "987654321" not in shown.out + shown.err
+
+
+def test_unexpected_engine_failure_is_reported_with_its_type(tmp_path, monkeypatch, capsys):
+    """Ловит: сбой нейросети неожиданного типа виден только как «exit code 1» без причины."""
+    from vixo import cli
+
+    class Broken:
+        sample_rate = 24000
+
+        def synthesize(self, sentence):
+            raise KeyError("модель не нашла голос")
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text(SMALL_VIDEO, encoding="utf-8")
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setattr(cli, "_make_engine", lambda name, config: Broken())
+    assert main(["--config", str(cfg), "render-demo", "--out", str(tmp_path / "demo.mp4")]) == 1
+    shown = capsys.readouterr()
+    assert "KeyError" in shown.err
+    assert "::error title=render-demo::KeyError" in shown.out

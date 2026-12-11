@@ -134,6 +134,8 @@ def _cmd_render_demo(cfg: Config, engine_name: Optional[str], out_arg: Optional[
         info = render.probe(out)
     except (ValueError, RuntimeError, OSError) as exc:
         return _error("render-demo", str(exc))
+    except Exception as exc:  # noqa: BLE001 - граница программы: нейросеть может упасть с исключением любого типа
+        return _error("render-demo", "%s: %s" % (type(exc).__name__, exc))
     seconds = info["duration"]
     print("Видео готово: %s" % out)
     print("Длительность: %.1f с (окно %d-%d с), размер: %.1f МБ, %dx%d, %s"
