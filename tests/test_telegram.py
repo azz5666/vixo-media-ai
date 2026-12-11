@@ -161,3 +161,14 @@ def test_video_over_the_bot_api_limit_is_rejected_before_upload(tmp_path):
 def test_missing_video_file_is_a_clear_error(tmp_path):
     with pytest.raises(ValueError, match="не найден"):
         telegram.send_video(TOKEN, 42, tmp_path / "nope.mp4", http=FakeHttp())
+
+
+def test_send_audio_uploads_the_file_with_title_and_caption(tmp_path):
+    audio = tmp_path / "xenia.m4a"
+    audio.write_bytes(b"FAKEAUDIO")
+    http = FakeHttp()
+    telegram.send_audio(TOKEN, 42, audio, caption="Голос: xenia", title="xenia", http=http)
+    (url, fields), = http.calls
+    assert url == "https://api.telegram.org/bot%s/sendAudio" % TOKEN
+    assert fields == {"chat_id": "42", "caption": "Голос: xenia", "title": "xenia"}
+    assert http.last_files["audio"] == ("xenia.m4a", b"FAKEAUDIO", "audio/mp4")

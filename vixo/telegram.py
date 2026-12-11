@@ -130,14 +130,31 @@ def hello(token: Optional[str], http: Optional[Http] = None) -> int:
     return chat_id
 
 
-def send_video(token: Optional[str], chat_id: int, path: Union[str, Path], caption: str = "",
-               http: Optional[Http] = None) -> Any:
+def _send_file(token: Optional[str], chat_id: int, method: str, field: str, path: Union[str, Path],
+               content_type: str, extra: Dict[str, str], http: Optional[Http]) -> Any:
     path = Path(path)
     if not path.is_file():
-        raise ValueError("Файл видео не найден: %s" % path.name)
+        raise ValueError("Файл не найден: %s" % path.name)
     if path.stat().st_size > MAX_VIDEO_BYTES:
-        raise ValueError("Видео больше 50 МБ: это лимит Bot API на загрузку")
-    fields = {"chat_id": str(chat_id), "supports_streaming": "true"}
+        raise ValueError("Файл больше 50 МБ: это лимит Bot API на загрузку")
+    fields = {"chat_id": str(chat_id)}
+    fields.update(extra)
+    return _call(token, method, fields, http, {field: (path.name, path.read_bytes(), content_type)})
+
+
+def send_video(token: Optional[str], chat_id: int, path: Union[str, Path], caption: str = "",
+               http: Optional[Http] = None) -> Any:
+    extra = {"supports_streaming": "true"}
     if caption:
-        fields["caption"] = caption[:1024]
-    return _call(token, "sendVideo", fields, http, {"video": (path.name, path.read_bytes(), "video/mp4")})
+        extra["caption"] = caption[:1024]
+    return _send_file(token, chat_id, "sendVideo", "video", path, "video/mp4", extra, http)
+
+
+def send_audio(token: Optional[str], chat_id: int, path: Union[str, Path], caption: str = "", title: str = "",
+               http: Optional[Http] = None) -> Any:
+    extra = {}
+    if caption:
+        extra["caption"] = caption[:1024]
+    if title:
+        extra["title"] = title[:64]
+    return _send_file(token, chat_id, "sendAudio", "audio", path, "audio/mp4", extra, http)

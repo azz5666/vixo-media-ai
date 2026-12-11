@@ -127,3 +127,15 @@ def probe(path: Union[str, Path], ffprobe: str = "ffprobe") -> Dict[str, Any]:
         "has_audio": any(s.get("codec_type") == "audio" for s in streams),
         "duration": float(data.get("format", {}).get("duration", 0.0)),
     }
+
+
+def to_m4a(wav_path: Union[str, Path], out_path: Union[str, Path], ffmpeg: str = "ffmpeg") -> Path:
+    """WAV -> M4A (AAC): Telegram принимает аудио в MP3 или M4A."""
+    wav_path, out_path = Path(wav_path), Path(out_path)
+    if not wav_path.is_file():
+        raise RenderError("Нет файла озвучки: %s" % wav_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(wav_path.resolve()),
+           "-c:a", "aac", "-b:a", "128k", str(out_path.resolve())]
+    _run(cmd, out_path.parent.resolve())
+    return out_path

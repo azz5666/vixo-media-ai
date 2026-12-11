@@ -176,3 +176,53 @@ def test_unexpected_engine_failure_is_reported_with_its_type(tmp_path, monkeypat
     shown = capsys.readouterr()
     assert "KeyError" in shown.err
     assert "::error title=render-demo::KeyError" in shown.out
+
+
+# ---------- voice-samples ----------
+
+def test_voice_sample_text_is_speakable():
+    from vixo.demo import VOICE_SAMPLE_TEXT
+    from vixo.narration import check_speakable, split_sentences
+
+    for sentence in split_sentences(VOICE_SAMPLE_TEXT):
+        check_speakable(sentence)
+
+
+def test_voice_samples_are_rendered_for_every_voice_and_sent_in_order(tmp_path, monkeypatch, capsys):
+    import shutil
+    if shutil.which("ffmpeg") is None:
+        import pytest
+        pytest.skip("нужен ffmpeg")
+    from pathlib import Path
+    from vixo import telegram
+    from vixo.silero_engine import SPEAKERS
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    out_dir = tmp_path / "samples"
+    sent = []
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123456789:AAH_fake-token-for-tests_0123456789abc")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "987654321")
+    monkeypatch.setattr(
+        telegram, "send_audio",
+        lambda token, chat_id, path, caption="", title="": sent.append((chat_id, Path(path).name, caption)),
+    )
+    code = main(["--config", str(cfg), "voice-samples", "--engine", "tone", "--out-dir", str(out_dir), "--send-telegram"])
+    assert code == 0
+    assert [name for (_c, name, _t) in sent] == ["%s.m4a" % v for v in SPEAKERS]
+    assert all(chat == 987654321 for (chat, _n, _t) in sent)
+    assert all(voice in caption for voice, (_c, _n, caption) in zip(SPEAKERS, sent))
+    assert sorted(p.name for p in out_dir.glob("*.m4a")) == sorted("%s.m4a" % v for v in SPEAKERS)
+    shown = capsys.readouterr()
+    assert "987654321" not in shown.out + shown.err
+
+
+def test_voice_samples_send_requires_chat_id_before_any_synthesis(tmp_path, monkeypatch, capsys):
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    out_dir = tmp_path / "samples"
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123456789:AAH_fake-token-for-tests_0123456789abc")
+    monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
+    assert main(["--config", str(cfg), "voice-samples", "--engine", "tone", "--out-dir", str(out_dir), "--send-telegram"]) == 1
+    assert "TELEGRAM_CHAT_ID" in capsys.readouterr().err
+    assert not out_dir.exists()

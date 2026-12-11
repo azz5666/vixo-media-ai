@@ -6,10 +6,11 @@ import json
 import os
 import sys
 from pathlib import Path
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 from vixo import __version__, db, doctor, narration, render, subtitles, telegram
-from vixo.demo import DEMO_TEXT
+from vixo.demo import DEMO_TEXT, VOICE_SAMPLE_TEXT
+from vixo.silero_engine import SPEAKERS
 from vixo.config import Config, ConfigError, load_config
 from vixo.logging_setup import setup_logging
 
@@ -28,6 +29,10 @@ def build_parser() -> argparse.ArgumentParser:
                    help="голос: silero (нейросеть) или tone (тон для проверок); по умолчанию из config.yaml")
     r.add_argument("--out", default=None, help="куда сохранить mp4 (по умолчанию data/output/demo.mp4)")
     r.add_argument("--send-telegram", action="store_true", help="отправить готовое видео в Telegram")
+    v = sub.add_parser("voice-samples", help="озвучить одну фразу всеми голосами Silero и прислать образцы в Telegram")
+    v.add_argument("--engine", choices=("silero", "tone"), default=None)
+    v.add_argument("--out-dir", default=None, help="куда сохранить образцы (по умолчанию data/output/voices)")
+    v.add_argument("--send-telegram", action="store_true", help="отправить образцы в Telegram")
     sub.add_parser("telegram-hello", help="проверка связи: бот напишет тебе в Telegram (токен из TELEGRAM_BOT_TOKEN)")
     return parser
 
@@ -110,17 +115,22 @@ def _make_engine(name: str, cfg: Config):
     raise ValueError("Голосовой движок %r пока не реализован" % name)
 
 
+def _telegram_target() -> Tuple[str, int]:
+    """Токен и chat id из переменных окружения (в облаке они приходят из секретов GitHub)."""
+    token = telegram.validate_token(os.environ.get("TELEGRAM_BOT_TOKEN", ""))
+    raw_chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not raw_chat.lstrip("-").isdigit():
+        raise telegram.TelegramError("TELEGRAM_CHAT_ID не задан или не является числом")
+    return token, int(raw_chat)
+
+
 def _cmd_render_demo(cfg: Config, engine_name: Optional[str], out_arg: Optional[str], send: bool) -> int:
     token, chat_id = "", 0
     if send:  # проверяем заранее, чтобы не рендерить впустую
         try:
-            token = telegram.validate_token(os.environ.get("TELEGRAM_BOT_TOKEN", ""))
+            token, chat_id = _telegram_target()
         except telegram.TelegramError as exc:
             return _error("Telegram", str(exc))
-        raw_chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-        if not raw_chat.lstrip("-").isdigit():
-            return _error("Telegram", "TELEGRAM_CHAT_ID не задан или не является числом")
-        chat_id = int(raw_chat)
     out = Path(out_arg) if out_arg else cfg.path(cfg.paths.output_dir) / "demo.mp4"
     work = out.parent / "work"
     try:
@@ -152,6 +162,36 @@ def _cmd_render_demo(cfg: Config, engine_name: Optional[str], out_arg: Optional[
     return 0
 
 
+def _cmd_voice_samples(cfg: Config, engine_name: Optional[str], out_dir_arg: Optional[str], send: bool) -> int:
+    token, chat_id = "", 0
+    if send:
+        try:
+            token, chat_id = _telegram_target()
+        except telegram.TelegramError as exc:
+            return _error("Telegram", str(exc))
+    out_dir = Path(out_dir_arg) if out_dir_arg else cfg.path(cfg.paths.output_dir) / "voices"
+    try:
+        engine = _make_engine(engine_name or cfg.tts.engine, cfg)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        sentences = narration.split_sentences(VOICE_SAMPLE_TEXT)
+        for voice in SPEAKERS:
+            engine.speaker = voice  # движки без выбора голоса (tone) просто игнорируют это
+            wav = out_dir / (voice + ".wav")
+            narration.build_narration(sentences, engine, wav, tail=0.2)
+            sample = render.to_m4a(wav, out_dir / (voice + ".m4a"))
+            print("Образец готов: %s" % voice)
+            if send:
+                telegram.send_audio(token, chat_id, sample, caption="Голос: %s" % voice, title=voice)
+    except telegram.TelegramError as exc:
+        return _error("Telegram", str(exc))
+    except (ValueError, RuntimeError, OSError) as exc:
+        return _error("voice-samples", str(exc))
+    except Exception as exc:  # noqa: BLE001 - граница программы: нейросеть может упасть с исключением любого типа
+        return _error("voice-samples", "%s: %s" % (type(exc).__name__, exc))
+    print("Готово: %d образцов%s." % (len(SPEAKERS), " отправлены в Telegram" if send else ""))
+    return 0
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "telegram-hello":
@@ -167,4 +207,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         return _cmd_init_db(cfg)
     if args.command == "render-demo":
         return _cmd_render_demo(cfg, args.engine, args.out, args.send_telegram)
+    if args.command == "voice-samples":
+        return _cmd_voice_samples(cfg, args.engine, args.out_dir, args.send_telegram)
     return _cmd_status(cfg)

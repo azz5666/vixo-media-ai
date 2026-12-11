@@ -1,0 +1,33 @@
+name: Voice samples
+
+# Озвучивает одну фразу всеми русскими голосами Silero и присылает образцы в Telegram.
+# Запускается только вручную: вкладка Actions -> Voice samples -> Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Системные пакеты
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core
+      - name: Зависимости
+        run: |
+          python -m pip install -r requirements.txt -r requirements-tts.txt
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Образцы голосов в Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m vixo voice-samples --engine silero --send-telegram

@@ -60,3 +60,18 @@ def test_missing_audio_is_a_render_error_not_a_crash(tmp_path):
     ass.write_text(subtitles.to_ass([], 270, 480), encoding="utf-8")
     with pytest.raises(render.RenderError):
         render.render_video(tmp_path / "nope.wav", ass, tmp_path / "out.mp4", width=270, height=480, fps=12)
+
+
+@needs_ffmpeg
+def test_wav_is_converted_to_an_m4a_container_telegram_accepts(tmp_path):
+    wav = tmp_path / "n.wav"
+    build_narration(["Короткий пример голоса."], ToneEngine(), wav)
+    out = render.to_m4a(wav, tmp_path / "sample.m4a")
+    data = out.read_bytes()
+    assert data[4:8] == b"ftyp"  # так начинается контейнер MP4/M4A
+
+
+@needs_ffmpeg
+def test_converting_a_missing_wav_is_a_render_error(tmp_path):
+    with pytest.raises(render.RenderError):
+        render.to_m4a(tmp_path / "nope.wav", tmp_path / "x.m4a")

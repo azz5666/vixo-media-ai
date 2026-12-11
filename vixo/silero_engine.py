@@ -15,6 +15,9 @@ from typing import List, Union
 _MODEL_URL = "https://models.silero.ai/models/tts/ru/%s.pt"
 _MODEL_ID = re.compile(r"^[a-z0-9_]+$")
 
+# Русские голоса модели v5_ru (по описанию Silero)
+SPEAKERS = ("aidar", "baya", "kseniya", "xenia", "eugene")
+
 
 def model_url(model_id: str) -> str:
     if not _MODEL_ID.match(model_id):
@@ -37,6 +40,8 @@ class SileroEngine:
     sample_rate = 48000
 
     def __init__(self, model_id: str = "v5_ru", speaker: str = "xenia", cache_dir: Union[str, Path] = "data/models"):
+        if speaker not in SPEAKERS:
+            raise ValueError("Неизвестный голос %r (доступны: %s)" % (speaker, ", ".join(SPEAKERS)))
         try:
             import torch
         except ImportError:
@@ -48,8 +53,8 @@ class SileroEngine:
         torch.set_num_threads(os.cpu_count() or 2)
         self._model = torch.package.PackageImporter(str(model_path)).load_pickle("tts_models", "model")
         self._model.to(torch.device("cpu"))
-        self._speaker = speaker
+        self.speaker = speaker  # можно менять между фразами
 
     def synthesize(self, sentence: str) -> List[int]:
-        audio = self._model.apply_tts(text=sentence, speaker=self._speaker, sample_rate=self.sample_rate)
+        audio = self._model.apply_tts(text=sentence, speaker=self.speaker, sample_rate=self.sample_rate)
         return (audio.clamp(-1, 1) * 32767).short().tolist()
