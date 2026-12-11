@@ -1,3 +1,4 @@
 # Для озвучки Silero (ставится отдельно от основных зависимостей: тяжёлые пакеты)
 numpy
+scipy
 # PyTorch ставится командой: pip install torch --index-url https://download.pytorch.org/whl/cpu
