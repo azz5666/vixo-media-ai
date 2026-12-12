@@ -202,3 +202,13 @@ def test_message_is_shortened_to_the_telegram_limit():
     result = generate(SeqLLM([script_json(["Это важная часть истории про рукопись."] * 16)]))
     result.script.sentences = ["Очень длинная фраза " * 40] * 30
     assert len(scriptgen.format_script_message(result, ARTICLE, model="m", seconds=1.0)) <= 4096
+
+
+def test_prompt_states_the_sentence_count_and_forbids_roman_numerals():
+    """Ловит: короткие сценарии (модель экономит слова) и римские цифры XVI, которые Silero не прочитает."""
+    llm = SeqLLM([script_json()])
+    generate(llm)
+    prompt = llm.prompts[0]
+    assert "10-17 фраз" in prompt
+    assert "римские" in prompt.lower()
+    assert "символ в символ" in prompt
