@@ -1,0 +1,124 @@
+import json
+import shutil
+from types import SimpleNamespace
+
+import pytest
+
+from vixo import pipeline, render
+from vixo.config import config_from_dict
+from vixo.narration import ToneEngine
+from vixo.pipeline import PipelineError
+from vixo.scriptgen import ScriptError
+from vixo.wiki import Article
+
+SOURCE = (
+    "Радиоуглеродный анализ показал, что пергамент изготовлен в пятнадцатом веке. "
+    "Текст рукописи до сих пор не расшифрован, а рисунки изображают неизвестные растения."
+)
+ARTICLE = Article("Рукопись Войнича", "https://ru.wikipedia.org/wiki/Рукопись_Войнича", SOURCE)
+S = "Это важная часть истории про рукопись."  # 6 слов, 38 знаков
+
+
+def script_json(middle):
+    """Хук (8 слов) + middle фраз по 6 слов + финальный вопрос (5 слов)."""
+    sentences = ["Эту книгу не может прочитать никто на свете."] + [S] * middle + ["Как думаешь, кто её написал?"]
+    claims = [
+        {"fact": "ф1", "quote": "Радиоуглеродный анализ показал, что пергамент изготовлен в пятнадцатом веке"},
+        {"fact": "ф2", "quote": "Текст рукописи до сих пор не расшифрован"},
+    ]
+    return json.dumps({"title": "Тайна рукописи", "sentences": sentences, "claims": claims}, ensure_ascii=False)
+
+
+class SeqClient:
+    label = "fake-llm"
+
+    def __init__(self, outputs):
+        self.outputs = list(outputs)
+        self.prompts = []
+
+    def generate_json(self, prompt):
+        self.prompts.append(prompt)
+        return self.outputs.pop(0)
+
+
+class SlowTone(ToneEngine):
+    seconds_per_char = 0.12  # медленный «голос»: 97 слов не влезут в 55 секунд
+
+
+def small_cfg():
+    return config_from_dict({"video": {"width": 270, "height": 480, "fps": 10}})
+
+
+needs_ffmpeg = pytest.mark.skipif(
+    shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None, reason="нужны ffmpeg и ffprobe")
+
+
+# ---------- пересчёт окна слов по реальной скорости голоса ----------
+
+@pytest.mark.parametrize(
+    "duration, words, want",
+    [(90.0, 100, (45, 55)), (25.0, 100, (162, 198))],
+)
+def test_word_window_is_recalculated_from_the_measured_speech_rate(duration, words, want):
+    """Ловит: слепое повторение запроса - модель снова напишет слишком длинный или короткий сценарий."""
+    assert pipeline.adjust_window(duration, words, 35, 55) == want
+
+
+def test_word_window_never_collapses():
+    lo, hi = pipeline.adjust_window(500.0, 10, 35, 55)  # нереально медленный голос
+    assert lo >= 20 and hi >= lo + 10
+
+
+# ---------- сборка ролика ----------
+
+@needs_ffmpeg
+def test_make_video_builds_a_vertical_video_from_the_article(tmp_path):
+    client = SeqClient([script_json(14)])
+    result = pipeline.make_video(ARTICLE, client, ToneEngine(), small_cfg(), tmp_path / "out" / "video.mp4")
+    info = render.probe(result.video_path)
+    assert (info["width"], info["height"]) == (270, 480)
+    assert info["has_audio"] is True
+    assert 35 <= result.duration <= 55
+    assert info["duration"] == pytest.approx(result.duration, abs=0.3)
+    assert result.tries == 1
+    assert result.words == 97
+    assert (result.gen.verified, result.gen.total) == (2, 2)
+
+
+@needs_ffmpeg
+def test_audio_outside_the_window_triggers_a_new_script_with_a_recalculated_length(tmp_path):
+    client = SeqClient([script_json(14), script_json(8)])  # 97 слов слишком долго, 61 слово подходит
+    result = pipeline.make_video(ARTICLE, client, SlowTone(), small_cfg(), tmp_path / "video.mp4")
+    assert result.tries == 2
+    assert result.words == 61
+    assert "от 85 до 125 слов" in client.prompts[0]
+    assert "от 51 до 63 слов" in client.prompts[1]
+    assert 35 <= result.duration <= 55
+
+
+def test_gives_up_when_the_audio_does_not_fit_in_the_allowed_tries(tmp_path):
+    client = SeqClient([script_json(14)])
+    with pytest.raises(PipelineError, match="уложить"):
+        pipeline.make_video(ARTICLE, client, SlowTone(), small_cfg(), tmp_path / "video.mp4", max_tries=1)
+    assert len(client.prompts) == 1
+
+
+def test_script_errors_are_not_swallowed(tmp_path):
+    client = SeqClient(["это не json"] * 3)
+    with pytest.raises(ScriptError):
+        pipeline.make_video(ARTICLE, client, ToneEngine(), small_cfg(), tmp_path / "video.mp4")
+
+
+# ---------- подпись к видео ----------
+
+def test_caption_has_title_source_verification_and_stays_within_the_telegram_limit():
+    gen = SimpleNamespace(script=SimpleNamespace(title="Тайна рукописи"), verified=4, total=5, attempts=2)
+    result = SimpleNamespace(duration=47.3, words=97, tries=2, gen=gen, article=ARTICLE)
+    text = pipeline.format_caption(result, model_label="gemini-2.5-flash", voice="xenia")
+    assert "Тайна рукописи" in text
+    assert "47 с" in text and "97" in text
+    assert "4 из 5" in text
+    assert "Источник: https://ru.wikipedia.org/wiki/Рукопись_Войнича" in text
+    assert "gemini-2.5-flash" in text and "xenia" in text
+    gen.script.title = "Очень длинный заголовок " * 80
+    assert len(pipeline.format_caption(result, model_label="m", voice="v")) <= 1024

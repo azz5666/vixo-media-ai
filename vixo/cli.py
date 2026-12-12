@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-from vixo import __version__, db, doctor, llm, narration, render, scriptgen, subtitles, telegram, wiki
+from vixo import __version__, db, doctor, llm, narration, pipeline, render, scriptgen, subtitles, telegram, wiki
 from vixo.demo import DEMO_TEXT, VOICE_SAMPLE_TEXT
 from vixo.silero_engine import SPEAKERS
 from vixo.config import Config, ConfigError, load_config
@@ -42,6 +42,13 @@ def build_parser() -> argparse.ArgumentParser:
     sd.add_argument("--model", default=None,
                     help="модель: для Ollama например qwen2.5:7b, для Gemini список через запятую или auto")
     sd.add_argument("--send-telegram", action="store_true", help="отправить сценарий в Telegram")
+    mv = sub.add_parser("make-video", help="собрать ролик целиком: тема -> сценарий -> озвучка -> субтитры -> видео")
+    mv.add_argument("--topic", default="Танцевальная эпидемия 1518 года", help="название статьи русской Википедии")
+    mv.add_argument("--provider", choices=("ollama", "gemini"), default=None)
+    mv.add_argument("--model", default=None, help="модель (Gemini: список через запятую или auto)")
+    mv.add_argument("--engine", choices=("silero", "tone"), default=None, help="голос; по умолчанию из config.yaml")
+    mv.add_argument("--out", default=None, help="куда сохранить mp4 (по умолчанию data/output/video.mp4)")
+    mv.add_argument("--send-telegram", action="store_true", help="отправить видео и сценарий в Telegram")
     sub.add_parser("telegram-hello", help="проверка связи: бот напишет тебе в Telegram (токен из TELEGRAM_BOT_TOKEN)")
     return parser
 
@@ -264,6 +271,45 @@ def _cmd_script_demo(cfg: Config, topics: List[str], provider_arg: Optional[str]
     return 1 if failed else 0
 
 
+def _cmd_make_video(cfg: Config, topic: str, provider_arg: Optional[str], model_arg: Optional[str],
+                    engine_name: Optional[str], out_arg: Optional[str], send: bool) -> int:
+    provider = provider_arg or cfg.llm.provider
+    model = model_arg or cfg.llm.model
+    if provider == "ollama" and model == "auto":
+        return _error("make-video", "Укажи модель параметром --model (например qwen2.5:7b): в config.yaml стоит auto")
+    if provider == "gemini" and not os.environ.get("GEMINI_API_KEY", "").strip():
+        return _error("Gemini", "GEMINI_API_KEY не задан: добавь ключ в секреты GitHub (или переменную окружения)")
+    token, chat_id = "", 0
+    if send:  # проверяем заранее, чтобы не тратить минуты и квоту модели впустую
+        try:
+            token, chat_id = _telegram_target()
+        except telegram.TelegramError as exc:
+            return _error("Telegram", str(exc))
+    out = Path(out_arg) if out_arg else cfg.path(cfg.paths.output_dir) / "video.mp4"
+    try:
+        article = wiki.fetch_article(topic, max_chars=cfg.script.max_source_chars)
+        client = _make_llm(cfg, provider, model)
+        engine = _make_engine(engine_name or cfg.tts.engine, cfg)
+        started = time.time()
+        result = pipeline.make_video(article, client, engine, cfg, out)
+        seconds = time.time() - started
+    except (ValueError, RuntimeError, OSError) as exc:
+        return _error("make-video", str(exc))
+    except Exception as exc:  # noqa: BLE001 - граница программы: нейросеть может упасть с исключением любого типа
+        return _error("make-video", "%s: %s" % (type(exc).__name__, exc))
+    print("Видео готово: %s" % out)
+    print("Длительность: %.1f с, слов: %d, попыток по длине: %d, факты подтверждены: %d из %d, модель: %s, время: %.0f с"
+          % (result.duration, result.words, result.tries, result.gen.verified, result.gen.total, client.label, seconds))
+    if send:
+        try:
+            telegram.send_video(token, chat_id, out, caption=pipeline.format_caption(result, client.label, cfg.tts.voice))
+            telegram.send_message(token, chat_id, scriptgen.format_script_message(result.gen, article, client.label, seconds))
+        except (telegram.TelegramError, ValueError) as exc:
+            return _error("Telegram", str(exc))
+        print("Видео и сценарий отправлены в Telegram.")
+    return 0
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "telegram-hello":
@@ -281,6 +327,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         return _cmd_render_demo(cfg, args.engine, args.out, args.send_telegram)
     if args.command == "script-demo":
         return _cmd_script_demo(cfg, args.topic or ["Рукопись Войнича"], args.provider, args.model, args.send_telegram)
+    if args.command == "make-video":
+        return _cmd_make_video(cfg, args.topic, args.provider, args.model, args.engine, args.out, args.send_telegram)
     if args.command == "voice-samples":
         return _cmd_voice_samples(cfg, args.engine, args.out_dir, args.send_telegram)
     return _cmd_status(cfg)

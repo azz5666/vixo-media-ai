@@ -82,6 +82,9 @@ def _wav_seconds(path: Path) -> float:
         raise RenderError("Не удалось прочитать озвучку %s: %s" % (path.name, exc)) from None
 
 
+wav_seconds = _wav_seconds
+
+
 def render_video(
     audio_path: Union[str, Path],
     ass_path: Union[str, Path],

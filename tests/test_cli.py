@@ -363,3 +363,82 @@ def test_annotation_title_escapes_characters_that_would_cut_it(monkeypatch, caps
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     cli._error("script-demo (Грин, Хетти: тест)", "сообщение")
     assert "::error title=script-demo (Грин%2C Хетти%3A тест)::сообщение" in capsys.readouterr().out
+
+
+# ---------- make-video ----------
+
+def _patch_for_make_video(monkeypatch, tmp_path):
+    from vixo import cli, telegram, wiki
+    from vixo.narration import ToneEngine
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("video:\n  width: 270\n  height: 480\n  fps: 10\n", encoding="utf-8")
+    sent = {"video": [], "text": []}
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123456789:AAH_fake-token-for-tests_0123456789abc")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "987654321")
+    monkeypatch.setattr(wiki, "fetch_article", lambda topic, **kw: _fake_article(title=topic))
+    monkeypatch.setattr(cli, "_make_llm", lambda config, provider, model: _FakeClient())
+    monkeypatch.setattr(cli, "_make_engine", lambda name, config: ToneEngine())
+    monkeypatch.setattr(telegram, "send_video",
+                        lambda token, chat_id, path, caption="": sent["video"].append((chat_id, str(path), caption)))
+    monkeypatch.setattr(telegram, "send_message", lambda token, chat_id, text: sent["text"].append((chat_id, text)))
+    return cfg, sent
+
+
+def test_make_video_sends_the_video_and_the_script(tmp_path, monkeypatch, capsys):
+    import shutil
+    if shutil.which("ffmpeg") is None:
+        import pytest
+        pytest.skip("нужен ffmpeg")
+    cfg, sent = _patch_for_make_video(monkeypatch, tmp_path)
+    out = tmp_path / "video.mp4"
+    code = main(["--config", str(cfg), "make-video", "--model", "m", "--engine", "tone", "--topic", "Тема про рукопись",
+                 "--out", str(out), "--send-telegram"])
+    assert code == 0
+    assert out.exists()
+    (chat, path, caption), = sent["video"]
+    assert chat == 987654321 and path == str(out)
+    assert "Тайна рукописи" in caption
+    assert "Тема: Тема про рукопись" in caption
+    assert "Источник: https://ru.wikipedia.org/wiki/Рукопись_Войнича" in caption
+    (chat2, text), = sent["text"]
+    assert chat2 == 987654321 and "Первая фраза ролика." in text
+    shown = capsys.readouterr()
+    assert "987654321" not in shown.out + shown.err
+
+
+def test_make_video_checks_the_gemini_key_before_any_work(tmp_path, monkeypatch, capsys):
+    from vixo import wiki
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(wiki, "fetch_article", lambda *a, **kw: (_ for _ in ()).throw(AssertionError("рано")))
+    assert main(["--config", str(cfg), "make-video", "--provider", "gemini"]) == 1
+    assert "GEMINI_API_KEY" in capsys.readouterr().err
+
+
+def test_make_video_send_requires_chat_id_before_any_work(tmp_path, monkeypatch, capsys):
+    from vixo import wiki
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123456789:AAH_fake-token-for-tests_0123456789abc")
+    monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
+    monkeypatch.setattr(wiki, "fetch_article", lambda *a, **kw: (_ for _ in ()).throw(AssertionError("рано")))
+    assert main(["--config", str(cfg), "make-video", "--model", "m", "--send-telegram"]) == 1
+    assert "TELEGRAM_CHAT_ID" in capsys.readouterr().err
+
+
+def test_make_video_reports_pipeline_failures_as_errors(tmp_path, monkeypatch, capsys):
+    from vixo import wiki
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+
+    def not_found(topic, **kw):
+        raise wiki.WikiError("Статья не найдена: %s" % topic)
+
+    monkeypatch.setattr(wiki, "fetch_article", not_found)
+    assert main(["--config", str(cfg), "make-video", "--model", "m", "--topic", "абвгд"]) == 1
+    assert "не найдена" in capsys.readouterr().err
