@@ -24,8 +24,17 @@ GOOD_QUOTES = [
 FAKE_QUOTES = ["Рукопись нашли археологи в египетской гробнице", "Автором книги был Леонардо да Винчи лично"]
 
 
+S = "Это важная часть истории про рукопись."
+HOOK = "Эту книгу не может прочитать никто на свете."
+QUESTION = "Как думаешь, кто её написал?"
+
+
+def good_sentences(hook=HOOK, middle=14, last=QUESTION):
+    return [hook] + [S] * middle + [last]  # 8 + 84 + 5 = 97 слов
+
+
 def script_json(sentences=None, claims=None):
-    sentences = sentences if sentences is not None else ["Это важная часть истории про рукопись."] * 16  # 96 слов
+    sentences = sentences if sentences is not None else good_sentences()
     if claims is None:
         claims = [{"fact": "факт %d" % i, "quote": q} for i, q in enumerate(GOOD_QUOTES)]
     return json.dumps({"title": "Тайна рукописи", "sentences": sentences, "claims": claims}, ensure_ascii=False)
@@ -94,10 +103,10 @@ def test_script_with_too_many_words_is_reported():
 
 
 def test_digits_and_latin_in_sentences_are_reported():
-    sentences = ["Это важная часть истории про рукопись."] * 15 + ["В 1912 году её купили."]
+    sentences = good_sentences(middle=13) + ["В 1912 году её купили?"]
     problems = validate(script_json(sentences))
     assert any("цифр" in p for p in problems)
-    sentences = ["Это важная часть истории про рукопись."] * 15 + ["Это был Voynich."]
+    sentences = good_sentences(middle=13) + ["Это был Voynich?"]
     assert any("латин" in p for p in validate(script_json(sentences)))
 
 
@@ -159,7 +168,7 @@ def test_good_first_answer_is_returned_with_verification_counts():
 
 def test_retry_feeds_the_problems_back_to_the_model():
     """Ловит: повтор того же запроса вслепую - модель повторит ту же ошибку."""
-    bad = script_json(["Это важная часть истории про рукопись."] * 15 + ["В 1912 году её купили."])
+    bad = script_json(good_sentences(middle=13) + ["В 1912 году её купили?"])
     llm = SeqLLM([bad, script_json()])
     result = generate(llm)
     assert result.attempts == 2
@@ -188,7 +197,7 @@ def test_model_connection_errors_are_not_retried():
 # ---------- сообщение в Telegram ----------
 
 def test_message_has_the_script_the_source_and_the_verification_summary():
-    result = generate(SeqLLM([script_json(["Первая фраза ролика."] + ["Это важная часть истории про рукопись."] * 15)]))
+    result = generate(SeqLLM([script_json(good_sentences(hook="Первая фраза ролика."))]))
     text = scriptgen.format_script_message(result, ARTICLE, model="qwen2.5:7b", seconds=12.3)
     assert "Тайна рукописи" in text
     assert "Первая фраза ролика." in text
@@ -199,7 +208,7 @@ def test_message_has_the_script_the_source_and_the_verification_summary():
 
 
 def test_message_is_shortened_to_the_telegram_limit():
-    result = generate(SeqLLM([script_json(["Это важная часть истории про рукопись."] * 16)]))
+    result = generate(SeqLLM([script_json()]))
     result.script.sentences = ["Очень длинная фраза " * 40] * 30
     assert len(scriptgen.format_script_message(result, ARTICLE, model="m", seconds=1.0)) <= 4096
 
@@ -212,3 +221,37 @@ def test_prompt_states_the_sentence_count_and_forbids_roman_numerals():
     assert "10-17 фраз" in prompt
     assert "римские" in prompt.lower()
     assert "символ в символ" in prompt
+
+
+# ---------- правила удержания зрителя ----------
+
+def test_hook_longer_than_twelve_words_is_reported():
+    """Ловит: длинное вступление - зритель пролистывает Shorts за первые секунды."""
+    long_hook = "Эту удивительную книгу не может прочитать никто на всём белом свете вообще никогда"
+    problems = validate(script_json(good_sentences(hook=long_hook, middle=13)))
+    assert any("первая фраза" in p.lower() and "12" in p for p in problems)
+
+
+@pytest.mark.parametrize(
+    "opener",
+    ["Привет! Сегодня расскажу про рукопись.", "Сегодня мы расскажем про книгу.", "Знаете ли вы про эту книгу?",
+     "Друзья, это невероятная книга.", "В этом видео про рукопись.", "Вы знали про эту странную книгу?"],
+)
+def test_generic_openers_are_rejected(opener):
+    problems = validate(script_json(good_sentences(hook=opener, middle=13)))
+    assert any("начинай" in p.lower() or "приветств" in p.lower() for p in problems)
+
+
+def test_script_must_end_with_a_question_for_the_viewer():
+    """Ловит: финал-констатацию - вопрос зрителю провоцирует комментарии."""
+    problems = validate(script_json(good_sentences(last="Так её никто и не прочитал.")))
+    assert any("вопрос" in p.lower() for p in problems)
+
+
+def test_prompt_describes_the_retention_structure():
+    llm = SeqLLM([script_json()])
+    generate(llm)
+    prompt = llm.prompts[0]
+    for part in ("ХУК", "ЗАВЯЗКА", "НАРАСТАНИЕ", "ФИНАЛ", "на «ты»"):
+        assert part in prompt
+    assert "Не обманывай" in prompt

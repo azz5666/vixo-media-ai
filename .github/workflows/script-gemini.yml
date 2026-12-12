@@ -5,10 +5,10 @@ name: Script Gemini
 on:
   workflow_dispatch:
     inputs:
-      topic:
-        description: "Тема: название статьи русской Википедии"
+      topics:
+        description: "Темы (названия статей русской Википедии) через знак |"
         required: true
-        default: "Рукопись Войнича"
+        default: "Танцевальная эпидемия 1518 года|Антикитерский механизм|Грин, Хетти"
       model:
         description: "Модели Gemini через запятую или auto"
         required: true
@@ -31,9 +31,13 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Сценарий по статье и отправка в Telegram
         env:
-          TOPIC: ${{ inputs.topic }}
+          TOPICS: ${{ inputs.topics }}
           MODEL: ${{ inputs.model }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -m vixo script-demo --provider gemini --topic "$TOPIC" --model "$MODEL" --send-telegram
+        run: |
+          IFS='|' read -ra LIST <<< "$TOPICS"
+          ARGS=()
+          for t in "${LIST[@]}"; do ARGS+=(--topic "$t"); done
+          python -m vixo script-demo --provider gemini --model "$MODEL" --send-telegram "${ARGS[@]}"

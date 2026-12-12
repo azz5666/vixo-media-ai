@@ -35,7 +35,8 @@ def build_parser() -> argparse.ArgumentParser:
     v.add_argument("--out-dir", default=None, help="куда сохранить образцы (по умолчанию data/output/voices)")
     v.add_argument("--send-telegram", action="store_true", help="отправить образцы в Telegram")
     sd = sub.add_parser("script-demo", help="написать сценарий по статье Википедии локальной моделью и проверить факты")
-    sd.add_argument("--topic", default="Рукопись Войнича", help="тема: название статьи русской Википедии")
+    sd.add_argument("--topic", action="append", default=None,
+                    help="тема: название статьи русской Википедии; можно указать несколько раз")
     sd.add_argument("--provider", choices=("ollama", "gemini"), default=None,
                     help="откуда брать модель: ollama (локально) или gemini (бесплатный тариф Google); по умолчанию из config.yaml")
     sd.add_argument("--model", default=None,
@@ -207,7 +208,8 @@ def _make_llm(cfg: Config, provider: str, model: str):
     return llm.OllamaClient(cfg.llm.host, model, timeout=cfg.llm.timeout_seconds)
 
 
-def _cmd_script_demo(cfg: Config, topic: str, provider_arg: Optional[str], model_arg: Optional[str], send: bool) -> int:
+def _cmd_script_demo(cfg: Config, topics: List[str], provider_arg: Optional[str], model_arg: Optional[str],
+                     send: bool) -> int:
     provider = provider_arg or cfg.llm.provider
     model = model_arg or cfg.llm.model
     if provider == "ollama" and model == "auto":
@@ -221,26 +223,37 @@ def _cmd_script_demo(cfg: Config, topic: str, provider_arg: Optional[str], model
         except telegram.TelegramError as exc:
             return _error("Telegram", str(exc))
     try:
-        article = wiki.fetch_article(topic, max_chars=cfg.script.max_source_chars)
         client = _make_llm(cfg, provider, model)
-        started = time.time()
-        result = scriptgen.generate_script(
-            article, client.generate_json, cfg.script.min_words, cfg.script.max_words,
-            cfg.script.min_verified_ratio, cfg.script.max_attempts,
-        )
-        message = scriptgen.format_script_message(result, article, client.label, time.time() - started)
     except (ValueError, RuntimeError, OSError) as exc:
         return _error("script-demo", str(exc))
-    except Exception as exc:  # noqa: BLE001 - граница программы: модель может упасть с исключением любого типа
-        return _error("script-demo", "%s: %s" % (type(exc).__name__, exc))
-    print(message)
-    if send:
+    failed = 0
+    for topic in topics:  # неудача одной темы не мешает остальным
         try:
-            telegram.send_message(token, chat_id, message)
-        except (telegram.TelegramError, ValueError) as exc:
-            return _error("Telegram", str(exc))
-        print("Сценарий отправлен в Telegram.")
-    return 0
+            article = wiki.fetch_article(topic, max_chars=cfg.script.max_source_chars)
+            started = time.time()
+            result = scriptgen.generate_script(
+                article, client.generate_json, cfg.script.min_words, cfg.script.max_words,
+                cfg.script.min_verified_ratio, cfg.script.max_attempts,
+            )
+            message = scriptgen.format_script_message(result, article, client.label, time.time() - started)
+        except (ValueError, RuntimeError, OSError) as exc:
+            failed += 1
+            _error("script-demo (%s)" % topic, str(exc))
+            continue
+        except Exception as exc:  # noqa: BLE001 - граница программы: модель может упасть с исключением любого типа
+            failed += 1
+            _error("script-demo (%s)" % topic, "%s: %s" % (type(exc).__name__, exc))
+            continue
+        print(message)
+        if send:
+            try:
+                telegram.send_message(token, chat_id, message)
+            except (telegram.TelegramError, ValueError) as exc:
+                failed += 1
+                _error("Telegram", str(exc))
+                continue
+            print("Сценарий отправлен в Telegram.")
+    return 1 if failed else 0
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -259,7 +272,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "render-demo":
         return _cmd_render_demo(cfg, args.engine, args.out, args.send_telegram)
     if args.command == "script-demo":
-        return _cmd_script_demo(cfg, args.topic, args.provider, args.model, args.send_telegram)
+        return _cmd_script_demo(cfg, args.topic or ["Рукопись Войнича"], args.provider, args.model, args.send_telegram)
     if args.command == "voice-samples":
         return _cmd_voice_samples(cfg, args.engine, args.out_dir, args.send_telegram)
     return _cmd_status(cfg)

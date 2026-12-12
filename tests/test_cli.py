@@ -238,7 +238,8 @@ def _good_script_json():
     ]
     return json.dumps({
         "title": "Тайна рукописи",
-        "sentences": ["Первая фраза ролика."] + ["Это важная часть истории про рукопись."] * 15,
+        "sentences": ["Первая фраза ролика."] + ["Это важная часть истории про рукопись."] * 14
+        + ["Как думаешь, кто её написал?"],
         "claims": [{"fact": "ф%d" % i, "quote": q} for i, q in enumerate(quotes)],
     }, ensure_ascii=False)
 
@@ -250,11 +251,11 @@ class _FakeClient:
         return _good_script_json()
 
 
-def _fake_article():
+def _fake_article(title="Рукопись Войнича"):
     from vixo.wiki import Article
     text = ("Радиоуглеродный анализ показал, что пергамент изготовлен в пятнадцатом веке. "
             "Текст рукописи до сих пор не расшифрован, а рисунки изображают неизвестные растения.")
-    return Article("Рукопись Войнича", "https://ru.wikipedia.org/wiki/Рукопись_Войнича", text)
+    return Article(title, "https://ru.wikipedia.org/wiki/Рукопись_Войнича", text)
 
 
 def test_script_demo_sends_the_script_with_source_and_verification(tmp_path, monkeypatch, capsys):
@@ -327,3 +328,29 @@ def test_script_demo_with_gemini_needs_the_key_before_any_work(tmp_path, monkeyp
     monkeypatch.setattr(wiki, "fetch_article", lambda *a, **kw: (_ for _ in ()).throw(AssertionError("рано")))
     assert main(["--config", str(cfg), "script-demo", "--provider", "gemini"]) == 1
     assert "GEMINI_API_KEY" in capsys.readouterr().err
+
+
+def test_script_demo_handles_several_topics_and_keeps_going_after_a_failure(tmp_path, monkeypatch, capsys):
+    from vixo import cli, telegram, wiki
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    sent = []
+
+    def fetch(topic, **kw):
+        if topic == "плохая тема":
+            raise wiki.WikiError("Статья не найдена: %s" % topic)
+        return _fake_article(title=topic)
+
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123456789:AAH_fake-token-for-tests_0123456789abc")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "987654321")
+    monkeypatch.setattr(wiki, "fetch_article", fetch)
+    monkeypatch.setattr(cli, "_make_llm", lambda config, provider, model: _FakeClient())
+    monkeypatch.setattr(telegram, "send_message", lambda token, chat_id, text: sent.append(text))
+    code = main(["--config", str(cfg), "script-demo", "--model", "m", "--send-telegram",
+                 "--topic", "Первая тема", "--topic", "плохая тема", "--topic", "Третья тема"])
+    assert code == 1  # одна из тем не удалась
+    assert len(sent) == 2
+    assert "Тема: Первая тема" in sent[0]
+    assert "Тема: Третья тема" in sent[1]
+    assert "плохая тема" in capsys.readouterr().err
