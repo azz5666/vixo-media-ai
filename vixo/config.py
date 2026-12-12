@@ -48,6 +48,16 @@ class LLMConfig:
     provider: str = "ollama"
     host: str = "http://localhost:11434"
     model: str = "auto"
+    timeout_seconds: int = 600
+
+
+@dataclass
+class ScriptConfig:
+    min_words: int = 85
+    max_words: int = 125
+    max_attempts: int = 3
+    min_verified_ratio: float = 0.8
+    max_source_chars: int = 4500
 
 
 @dataclass
@@ -76,6 +86,7 @@ class Config:
     autonomy: AutonomyConfig = field(default_factory=AutonomyConfig)
     budget: BudgetConfig = field(default_factory=BudgetConfig)
     llm: LLMConfig = field(default_factory=LLMConfig)
+    script: ScriptConfig = field(default_factory=ScriptConfig)
     tts: TTSConfig = field(default_factory=TTSConfig)
     paths: PathsConfig = field(default_factory=PathsConfig)
     topics: List[str] = field(default_factory=_default_topics)
@@ -93,6 +104,7 @@ _SECTIONS = {
     "autonomy": AutonomyConfig,
     "budget": BudgetConfig,
     "llm": LLMConfig,
+    "script": ScriptConfig,
     "tts": TTSConfig,
     "paths": PathsConfig,
 }
@@ -114,6 +126,10 @@ def _build_section(cls: Any, data: Any, where: str) -> Any:
         default = getattr(obj, key)
         if isinstance(default, bool):
             ok = isinstance(value, bool)
+        elif isinstance(default, float):
+            ok = isinstance(value, (int, float)) and not isinstance(value, bool)
+            if ok:
+                value = float(value)
         elif isinstance(default, int):
             ok = isinstance(value, int) and not isinstance(value, bool)
         elif isinstance(default, str):
@@ -145,6 +161,17 @@ def _validate(cfg: Config) -> None:
         raise ConfigError("llm.provider: допустимо %s, получено %r" % (LLM_PROVIDERS, cfg.llm.provider))
     if cfg.tts.engine not in TTS_ENGINES:
         raise ConfigError("tts.engine: допустимо %s, получено %r" % (TTS_ENGINES, cfg.tts.engine))
+    sc = cfg.script
+    if sc.min_words <= 0 or sc.max_words <= sc.min_words:
+        raise ConfigError("script.max_words должно быть больше script.min_words, а оба больше нуля")
+    if not 0 < sc.min_verified_ratio <= 1:
+        raise ConfigError("script.min_verified_ratio: должно быть больше 0 и не больше 1")
+    if sc.max_attempts < 1:
+        raise ConfigError("script.max_attempts: должно быть минимум 1")
+    if sc.max_source_chars < 500:
+        raise ConfigError("script.max_source_chars: минимум 500 знаков")
+    if cfg.llm.timeout_seconds < 10:
+        raise ConfigError("llm.timeout_seconds: минимум 10 секунд")
     if not cfg.channel.language.strip():
         raise ConfigError("channel.language: не может быть пустым")
     if not cfg.topics or not all(isinstance(t, str) and t.strip() for t in cfg.topics):

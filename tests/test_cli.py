@@ -226,3 +226,85 @@ def test_voice_samples_send_requires_chat_id_before_any_synthesis(tmp_path, monk
     assert main(["--config", str(cfg), "voice-samples", "--engine", "tone", "--out-dir", str(out_dir), "--send-telegram"]) == 1
     assert "TELEGRAM_CHAT_ID" in capsys.readouterr().err
     assert not out_dir.exists()
+
+
+# ---------- script-demo ----------
+
+def _good_script_json():
+    import json
+    quotes = [
+        "Радиоуглеродный анализ показал, что пергамент изготовлен в пятнадцатом веке",
+        "Текст рукописи до сих пор не расшифрован",
+    ]
+    return json.dumps({
+        "title": "Тайна рукописи",
+        "sentences": ["Первая фраза ролика."] + ["Это важная часть истории про рукопись."] * 15,
+        "claims": [{"fact": "ф%d" % i, "quote": q} for i, q in enumerate(quotes)],
+    }, ensure_ascii=False)
+
+
+def _fake_article():
+    from vixo.wiki import Article
+    text = ("Радиоуглеродный анализ показал, что пергамент изготовлен в пятнадцатом веке. "
+            "Текст рукописи до сих пор не расшифрован, а рисунки изображают неизвестные растения.")
+    return Article("Рукопись Войнича", "https://ru.wikipedia.org/wiki/Рукопись_Войнича", text)
+
+
+def test_script_demo_sends_the_script_with_source_and_verification(tmp_path, monkeypatch, capsys):
+    from vixo import cli, telegram, wiki
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    sent = {}
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123456789:AAH_fake-token-for-tests_0123456789abc")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "987654321")
+    monkeypatch.setattr(wiki, "fetch_article", lambda topic, **kw: _fake_article())
+    monkeypatch.setattr(cli, "_make_llm", lambda config, model: (lambda prompt: _good_script_json()))
+    monkeypatch.setattr(telegram, "send_message", lambda token, chat_id, text: sent.update(chat_id=chat_id, text=text))
+    assert main(["--config", str(cfg), "script-demo", "--model", "qwen2.5:7b", "--send-telegram"]) == 0
+    assert sent["chat_id"] == 987654321
+    assert "Тайна рукописи" in sent["text"]
+    assert "Источник: https://ru.wikipedia.org/wiki/Рукопись_Войнича" in sent["text"]
+    assert "2 из 2" in sent["text"]
+    shown = capsys.readouterr()
+    assert "987654321" not in shown.out + shown.err
+
+
+def test_script_demo_needs_an_explicit_model_when_config_says_auto(tmp_path, monkeypatch, capsys):
+    from vixo import wiki
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+
+    def must_not_be_called(*a, **kw):
+        raise AssertionError("статью не нужно скачивать, пока не выбрана модель")
+
+    monkeypatch.setattr(wiki, "fetch_article", must_not_be_called)
+    assert main(["--config", str(cfg), "script-demo"]) == 1
+    assert "--model" in capsys.readouterr().err
+
+
+def test_script_demo_send_requires_chat_id_before_any_work(tmp_path, monkeypatch, capsys):
+    from vixo import wiki
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123456789:AAH_fake-token-for-tests_0123456789abc")
+    monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
+    monkeypatch.setattr(wiki, "fetch_article", lambda *a, **kw: (_ for _ in ()).throw(AssertionError("рано")))
+    assert main(["--config", str(cfg), "script-demo", "--model", "m", "--send-telegram"]) == 1
+    assert "TELEGRAM_CHAT_ID" in capsys.readouterr().err
+
+
+def test_script_demo_reports_a_missing_article(tmp_path, monkeypatch, capsys):
+    from vixo import wiki
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+
+    def not_found(topic, **kw):
+        raise wiki.WikiError("Статья не найдена: %s" % topic)
+
+    monkeypatch.setattr(wiki, "fetch_article", not_found)
+    assert main(["--config", str(cfg), "script-demo", "--model", "m", "--topic", "абвгд"]) == 1
+    assert "не найдена" in capsys.readouterr().err

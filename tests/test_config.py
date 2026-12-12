@@ -40,6 +40,9 @@ def test_overrides_apply_and_untouched_values_keep_defaults(tmp_path):
         ("colour: red\n", "colour"),  # неизвестный ключ верхнего уровня
         ("- just\n- a list\n", "mapping"),
         ("video: [unclosed\n", "config.yaml"),  # битый YAML
+        ("script:\n  min_words: 130\n  max_words: 100\n", "max_words"),
+        ("script:\n  min_verified_ratio: 1.5\n", "min_verified_ratio"),
+        ("script:\n  max_attempts: 0\n", "max_attempts"),
     ],
 )
 def test_invalid_config_is_rejected_and_names_the_problem(tmp_path, text, fragment):
