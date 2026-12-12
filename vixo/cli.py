@@ -95,12 +95,20 @@ def _cmd_status(cfg: Config) -> int:
     return 0
 
 
+def _escape_data(value: str) -> str:
+    return str(value).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def _escape_property(value: str) -> str:
+    # в заголовке аннотации двоеточие и запятая - разделители, поэтому их тоже экранируем
+    return _escape_data(value).replace(":", "%3A").replace(",", "%2C")
+
+
 def _error(title: str, message: str) -> int:
     print("Ошибка %s: %s" % (title, message), file=sys.stderr)
     if os.environ.get("GITHUB_ACTIONS") == "true":
         # Аннотация видна в карточке запуска на странице Actions (тексты ошибок не содержат секретов)
-        escaped = str(message).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-        print("::error title=%s::%s" % (title, escaped))
+        print("::error title=%s::%s" % (_escape_property(title), _escape_data(message)))
     return 1
 
 

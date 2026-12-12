@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 import urllib.error
 import urllib.request
 from typing import Any, Callable, Dict, List, Optional, Sequence
@@ -71,9 +72,10 @@ class OllamaClient:
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
 # Порядок: сначала те, у кого есть бесплатные квоты по документации Google, потом более новая «лёгкая» модель
-DEFAULT_GEMINI_MODELS = ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite")
+DEFAULT_GEMINI_MODELS = ("gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-3.1-flash-lite")
 _MODEL_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
-_FALLBACK_CODES = {404, 408, 429, 500, 502, 503, 504}  # модель недоступна или перегружена: пробуем следующую
+# модель недоступна, перегружена или закрыта для этого тарифа: повторяем с паузой, затем пробуем следующую
+_FALLBACK_CODES = {403, 404, 408, 429, 500, 502, 503, 504}
 
 
 def _gemini_post(url: str, payload: dict, timeout: float, headers: Dict[str, str]) -> Any:
@@ -99,6 +101,8 @@ class GeminiClient:
         timeout: float = 120.0,
         temperature: float = 0.4,
         post: Optional[Callable[[str, dict, float, Dict[str, str]], Any]] = None,
+        retry_delays: Sequence[float] = (3.0, 10.0),
+        sleep: Callable[[float], None] = time.sleep,
     ):
         if not (api_key or "").strip():
             raise LLMError("GEMINI_API_KEY не задан")
@@ -113,6 +117,8 @@ class GeminiClient:
         self._timeout = timeout
         self._temperature = temperature
         self._post = post or _gemini_post
+        self._retry_delays = tuple(retry_delays)
+        self._sleep = sleep
         self.label = ", ".join(names)  # после успешного ответа - имя модели, которая ответила
 
     def _clean(self, text: str) -> str:
@@ -128,19 +134,23 @@ class GeminiClient:
         headers = {"x-goog-api-key": self._key}
         failures: List[str] = []
         for model in self._models:
-            response = self._post(GEMINI_URL % model, payload, self._timeout, headers)
-            if isinstance(response, dict) and response.get("error"):
-                error = response["error"] if isinstance(response["error"], dict) else {}
-                code, status = error.get("code"), error.get("status", "")
-                if code in _FALLBACK_CODES:
-                    failures.append("%s: %s %s" % (model, code, status))
-                    continue
-                raise LLMError(self._clean("Gemini отклонила запрос (%s %s): %s"
-                                           % (code, status, str(error.get("message", ""))[:200])))
-            text = _extract_text(response)
-            if text is None:
-                failures.append("%s: пустой или заблокированный ответ" % model)
-                continue
-            self.label = model
-            return text
+            last_failure = ""
+            for attempt in range(len(self._retry_delays) + 1):
+                response = self._post(GEMINI_URL % model, payload, self._timeout, headers)
+                if isinstance(response, dict) and response.get("error"):
+                    error = response["error"] if isinstance(response["error"], dict) else {}
+                    code, status = error.get("code"), error.get("status", "")
+                    if code not in _FALLBACK_CODES:  # неверный ключ или запрос: повторы и другие модели не помогут
+                        raise LLMError(self._clean("Gemini отклонила запрос (%s %s): %s"
+                                                   % (code, status, str(error.get("message", ""))[:200])))
+                    last_failure = "%s %s" % (code, status)
+                else:
+                    text = _extract_text(response)
+                    if text is not None:
+                        self.label = model
+                        return text
+                    last_failure = "пустой или заблокированный ответ"
+                if attempt < len(self._retry_delays):
+                    self._sleep(self._retry_delays[attempt])
+            failures.append("%s: %s" % (model, last_failure))
         raise LLMError(self._clean("Ни одна модель Gemini не ответила: " + "; ".join(failures)))

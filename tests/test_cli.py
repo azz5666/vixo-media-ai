@@ -354,3 +354,12 @@ def test_script_demo_handles_several_topics_and_keeps_going_after_a_failure(tmp_
     assert "Тема: Первая тема" in sent[0]
     assert "Тема: Третья тема" in sent[1]
     assert "плохая тема" in capsys.readouterr().err
+
+
+def test_annotation_title_escapes_characters_that_would_cut_it(monkeypatch, capsys):
+    """Ловит: название темы с запятой обрезается в карточке ошибки на странице Actions."""
+    from vixo import cli
+
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    cli._error("script-demo (Грин, Хетти: тест)", "сообщение")
+    assert "::error title=script-demo (Грин%2C Хетти%3A тест)::сообщение" in capsys.readouterr().out

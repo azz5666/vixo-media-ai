@@ -84,17 +84,17 @@ def test_gemini_posts_the_prompt_with_the_key_in_a_header_not_in_the_url():
 @pytest.mark.parametrize("code, status", [(429, "RESOURCE_EXHAUSTED"), (404, "NOT_FOUND"), (503, "UNAVAILABLE")])
 def test_unavailable_model_falls_back_to_the_next_one(code, status):
     post = FakeGeminiPost([err(code, status), ok("{}")])
-    client = GeminiClient(KEY, ["gemini-a", "gemini-b"], post=post)
+    client = GeminiClient(KEY, ["gemini-a", "gemini-b"], post=post, retry_delays=(), sleep=lambda s: None)
     assert client.generate_json("x") == "{}"
     assert [model_of(c) for c in post.calls] == ["gemini-a", "gemini-b"]
     assert client.label == "gemini-b"
 
 
-@pytest.mark.parametrize("code, status", [(400, "INVALID_ARGUMENT"), (401, "UNAUTHENTICATED"), (403, "PERMISSION_DENIED")])
+@pytest.mark.parametrize("code, status", [(400, "INVALID_ARGUMENT"), (401, "UNAUTHENTICATED")])
 def test_key_and_request_errors_stop_immediately(code, status):
     """Ловит: перебор всех моделей с неверным ключом - лишние запросы и путаница в причине."""
     post = FakeGeminiPost([err(code, status), ok("{}")])
-    client = GeminiClient(KEY, ["gemini-a", "gemini-b"], post=post)
+    client = GeminiClient(KEY, ["gemini-a", "gemini-b"], post=post, retry_delays=(), sleep=lambda s: None)
     with pytest.raises(LLMError, match=str(code)):
         client.generate_json("x")
     assert len(post.calls) == 1
@@ -102,7 +102,7 @@ def test_key_and_request_errors_stop_immediately(code, status):
 
 def test_when_every_model_fails_all_failures_are_listed_without_the_key():
     post = FakeGeminiPost([err(429, "RESOURCE_EXHAUSTED"), err(404, "NOT_FOUND")])
-    client = GeminiClient(KEY, ["gemini-a", "gemini-b"], post=post)
+    client = GeminiClient(KEY, ["gemini-a", "gemini-b"], post=post, retry_delays=(), sleep=lambda s: None)
     with pytest.raises(LLMError) as info:
         client.generate_json("x")
     text = str(info.value)
@@ -113,7 +113,7 @@ def test_when_every_model_fails_all_failures_are_listed_without_the_key():
 
 def test_blocked_or_empty_answer_counts_as_a_failure_of_that_model():
     post = FakeGeminiPost([{"candidates": []}, ok("{}")])
-    client = GeminiClient(KEY, ["gemini-a", "gemini-b"], post=post)
+    client = GeminiClient(KEY, ["gemini-a", "gemini-b"], post=post, retry_delays=(), sleep=lambda s: None)
     assert client.generate_json("x") == "{}"
     assert client.label == "gemini-b"
 
@@ -142,7 +142,57 @@ def test_key_echoed_by_the_service_is_scrubbed_from_error_messages():
 
 def test_key_echoed_in_a_fallback_failure_is_scrubbed_too():
     post = FakeGeminiPost([{"error": {"code": 429, "status": "KEY " + KEY}}])
-    client = GeminiClient(KEY, ["gemini-a"], post=post)
+    client = GeminiClient(KEY, ["gemini-a"], post=post, retry_delays=(), sleep=lambda s: None)
     with pytest.raises(LLMError) as info:
         client.generate_json("x")
     assert KEY not in str(info.value)
+
+
+
+# ---------- повторы при сбоях сервиса ----------
+
+def test_overloaded_model_is_retried_with_backoff_before_falling_back():
+    """Ловит: отказ от модели после первого же «503 перегружена» - такие сбои проходят за секунды."""
+    sleeps = []
+    post = FakeGeminiPost([err(503, "UNAVAILABLE"), err(503, "UNAVAILABLE"), ok("{}")])
+    client = GeminiClient(KEY, ["gemini-a", "gemini-b"], post=post, retry_delays=(3.0, 10.0), sleep=sleeps.append)
+    assert client.generate_json("x") == "{}"
+    assert [model_of(c) for c in post.calls] == ["gemini-a", "gemini-a", "gemini-a"]
+    assert sleeps == [3.0, 10.0]
+    assert client.label == "gemini-a"
+
+
+def test_persistent_failure_moves_to_the_next_model_after_all_retries():
+    sleeps = []
+    post = FakeGeminiPost([err(503, "UNAVAILABLE")] * 3 + [ok("{}")])
+    client = GeminiClient(KEY, ["gemini-a", "gemini-b"], post=post, retry_delays=(1.0, 2.0), sleep=sleeps.append)
+    assert client.generate_json("x") == "{}"
+    assert [model_of(c) for c in post.calls] == ["gemini-a"] * 3 + ["gemini-b"]
+    assert sleeps == [1.0, 2.0]
+    assert client.label == "gemini-b"
+
+
+def test_key_errors_are_never_retried():
+    sleeps = []
+    post = FakeGeminiPost([err(401, "UNAUTHENTICATED"), ok("{}")])
+    client = GeminiClient(KEY, ["gemini-a"], post=post, retry_delays=(1.0, 2.0), sleep=sleeps.append)
+    with pytest.raises(LLMError):
+        client.generate_json("x")
+    assert len(post.calls) == 1 and sleeps == []
+
+
+def test_forbidden_for_one_model_falls_back_to_another():
+    """Ловит: обрыв всей цепочки из-за модели, недоступной на бесплатном тарифе."""
+    post = FakeGeminiPost([err(403, "PERMISSION_DENIED"), ok("{}")])
+    client = GeminiClient(KEY, ["gemini-a", "gemini-b"], post=post, retry_delays=(), sleep=lambda s: None)
+    assert client.generate_json("x") == "{}"
+    assert client.label == "gemini-b"
+
+
+def test_no_sleep_after_the_last_attempt():
+    sleeps = []
+    post = FakeGeminiPost([err(503, "UNAVAILABLE")] * 3)
+    client = GeminiClient(KEY, ["gemini-a"], post=post, retry_delays=(1.0, 2.0), sleep=sleeps.append)
+    with pytest.raises(LLMError, match="503"):
+        client.generate_json("x")
+    assert sleeps == [1.0, 2.0]
