@@ -1,0 +1,39 @@
+name: Script Gemini
+
+# Пишет сценарий по статье русской Википедии через бесплатный тариф Gemini и присылает его в Telegram.
+# Запускается только вручную: вкладка Actions -> Script Gemini -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Тема: название статьи русской Википедии"
+        required: true
+        default: "Рукопись Войнича"
+      model:
+        description: "Модели Gemini через запятую или auto"
+        required: true
+        default: "auto"
+
+permissions:
+  contents: read
+
+jobs:
+  script:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Зависимости
+        run: python -m pip install -r requirements.txt
+      - name: Сценарий по статье и отправка в Telegram
+        env:
+          TOPIC: ${{ inputs.topic }}
+          MODEL: ${{ inputs.model }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m vixo script-demo --provider gemini --topic "$TOPIC" --model "$MODEL" --send-telegram

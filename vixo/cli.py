@@ -36,7 +36,10 @@ def build_parser() -> argparse.ArgumentParser:
     v.add_argument("--send-telegram", action="store_true", help="отправить образцы в Telegram")
     sd = sub.add_parser("script-demo", help="написать сценарий по статье Википедии локальной моделью и проверить факты")
     sd.add_argument("--topic", default="Рукопись Войнича", help="тема: название статьи русской Википедии")
-    sd.add_argument("--model", default=None, help="модель Ollama, например qwen2.5:7b (по умолчанию из config.yaml)")
+    sd.add_argument("--provider", choices=("ollama", "gemini"), default=None,
+                    help="откуда брать модель: ollama (локально) или gemini (бесплатный тариф Google); по умолчанию из config.yaml")
+    sd.add_argument("--model", default=None,
+                    help="модель: для Ollama например qwen2.5:7b, для Gemini список через запятую или auto")
     sd.add_argument("--send-telegram", action="store_true", help="отправить сценарий в Telegram")
     sub.add_parser("telegram-hello", help="проверка связи: бот напишет тебе в Telegram (токен из TELEGRAM_BOT_TOKEN)")
     return parser
@@ -197,29 +200,35 @@ def _cmd_voice_samples(cfg: Config, engine_name: Optional[str], out_dir_arg: Opt
     return 0
 
 
-def _make_llm(cfg: Config, model: str):
-    client = llm.OllamaClient(cfg.llm.host, model, timeout=cfg.llm.timeout_seconds)
-    return client.generate_json
+def _make_llm(cfg: Config, provider: str, model: str):
+    if provider == "gemini":
+        names = list(llm.DEFAULT_GEMINI_MODELS) if model in ("", "auto") else model.split(",")
+        return llm.GeminiClient(os.environ.get("GEMINI_API_KEY", ""), names, timeout=cfg.llm.timeout_seconds)
+    return llm.OllamaClient(cfg.llm.host, model, timeout=cfg.llm.timeout_seconds)
 
 
-def _cmd_script_demo(cfg: Config, topic: str, model_arg: Optional[str], send: bool) -> int:
+def _cmd_script_demo(cfg: Config, topic: str, provider_arg: Optional[str], model_arg: Optional[str], send: bool) -> int:
+    provider = provider_arg or cfg.llm.provider
     model = model_arg or cfg.llm.model
-    if model == "auto":
+    if provider == "ollama" and model == "auto":
         return _error("script-demo", "Укажи модель параметром --model (например qwen2.5:7b): в config.yaml стоит auto")
+    if provider == "gemini" and not os.environ.get("GEMINI_API_KEY", "").strip():
+        return _error("Gemini", "GEMINI_API_KEY не задан: добавь ключ в секреты GitHub (или переменную окружения)")
     token, chat_id = "", 0
-    if send:  # проверяем заранее, чтобы не тратить минуты генерации впустую
+    if send:  # проверяем заранее, чтобы не тратить время и квоту модели впустую
         try:
             token, chat_id = _telegram_target()
         except telegram.TelegramError as exc:
             return _error("Telegram", str(exc))
     try:
         article = wiki.fetch_article(topic, max_chars=cfg.script.max_source_chars)
+        client = _make_llm(cfg, provider, model)
         started = time.time()
         result = scriptgen.generate_script(
-            article, _make_llm(cfg, model), cfg.script.min_words, cfg.script.max_words,
+            article, client.generate_json, cfg.script.min_words, cfg.script.max_words,
             cfg.script.min_verified_ratio, cfg.script.max_attempts,
         )
-        message = scriptgen.format_script_message(result, article, model, time.time() - started)
+        message = scriptgen.format_script_message(result, article, client.label, time.time() - started)
     except (ValueError, RuntimeError, OSError) as exc:
         return _error("script-demo", str(exc))
     except Exception as exc:  # noqa: BLE001 - граница программы: модель может упасть с исключением любого типа
@@ -250,7 +259,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "render-demo":
         return _cmd_render_demo(cfg, args.engine, args.out, args.send_telegram)
     if args.command == "script-demo":
-        return _cmd_script_demo(cfg, args.topic, args.model, args.send_telegram)
+        return _cmd_script_demo(cfg, args.topic, args.provider, args.model, args.send_telegram)
     if args.command == "voice-samples":
         return _cmd_voice_samples(cfg, args.engine, args.out_dir, args.send_telegram)
     return _cmd_status(cfg)

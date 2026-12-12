@@ -41,6 +41,7 @@ def test_overrides_apply_and_untouched_values_keep_defaults(tmp_path):
         ("- just\n- a list\n", "mapping"),
         ("video: [unclosed\n", "config.yaml"),  # битый YAML
         ("script:\n  min_words: 130\n  max_words: 100\n", "max_words"),
+        ("llm:\n  provider: openai\n", "provider"),
         ("script:\n  min_verified_ratio: 1.5\n", "min_verified_ratio"),
         ("script:\n  max_attempts: 0\n", "max_attempts"),
     ],

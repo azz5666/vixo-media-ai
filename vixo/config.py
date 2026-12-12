@@ -8,7 +8,7 @@ from typing import Any, List, Optional, Union
 import yaml
 
 AUTONOMY_MODES = ("manual_approval", "auto")
-LLM_PROVIDERS = ("ollama",)
+LLM_PROVIDERS = ("ollama", "gemini")
 TTS_ENGINES = ("silero", "piper")
 
 
