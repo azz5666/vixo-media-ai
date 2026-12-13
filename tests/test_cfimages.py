@@ -34,12 +34,12 @@ def generate(post, **kw):
 def test_request_goes_to_flux_schnell_with_the_token_in_a_header_only():
     """Ловит: токен в адресе запроса - он попадает в журналы публичного репозитория."""
     post = FakePost([ok()])
-    assert generate(post, steps=4, seed=7) == JPEG
+    assert generate(post, steps=4) == JPEG
     (url, payload, headers), = post.calls
     assert url == "https://api.cloudflare.com/client/v4/accounts/%s/ai/run/@cf/black-forest-labs/flux-1-schnell" % ACCOUNT
     assert TOKEN not in url
     assert headers["Authorization"] == "Bearer " + TOKEN
-    assert payload == {"prompt": "a dark forest", "steps": 4, "seed": 7}
+    assert payload == {"prompt": "a dark forest", "steps": 4}
 
 
 def test_png_answers_are_accepted_too():

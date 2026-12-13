@@ -209,3 +209,20 @@ def test_caption_uses_the_label_of_the_visual_source():
     result = SimpleNamespace(duration=45.0, words=97, tries=1, gen=gen, article=ARTICLE, stock_scenes=14,
                              total_scenes=16, visual_label="ИИ-картинки")
     assert "Фон: ИИ-картинки в 14 из 16 сцен" in pipeline.format_caption(result, model_label="m", voice="v")
+
+
+class NoPictureVisuals(FakeImageVisuals):
+    """Источник, у которого не получилась ни одна картинка; причину он знает."""
+    problems = ["сцена 0: Cloudflare отклонил запрос (HTTP 400): Bad input"]
+
+    def assets_for(self, scenes):
+        from vixo.visuals import SceneAsset
+        return [SceneAsset(scene, None, None, "image") for scene in scenes]
+
+
+def test_video_without_a_single_background_picture_is_an_error_with_the_reason(tmp_path):
+    """Ловит: ролик на сером градиенте уходит в Telegram как «успешный», а причина остаётся только в журнале."""
+    client = SeqClient([image_script(14)])
+    with pytest.raises(PipelineError, match="HTTP 400"):
+        pipeline.make_video(ARTICLE, client, ToneEngine(), small_cfg(), tmp_path / "video.mp4", visuals=NoPictureVisuals([]))
+    assert not (tmp_path / "video.mp4").exists()

@@ -83,6 +83,10 @@ def make_video(
         plan = scenes.plan_scenes(segments, gen.script.visuals, duration,
                                   default_query=getattr(visuals, "default_query", "cinematic mystery"))
         assets = visuals.assets_for(plan)
+        if not any(a.path is not None for a in assets):  # серый градиент вместо ролика не отдаём как успех
+            reasons = getattr(visuals, "problems", None) or []
+            raise PipelineError("Ни для одной из %d сцен не нашлось фона%s"
+                                % (len(assets), ": " + reasons[0][:300] if reasons else ""))
         render.render_with_scenes(wav, ass, plan, [a.path for a in assets], out_path,
                                   cfg.video.width, cfg.video.height, cfg.video.fps)
         stock, total, credits = sum(1 for a in assets if a.path is not None), len(assets), visuals.credits(assets)

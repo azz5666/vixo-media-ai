@@ -93,7 +93,7 @@ def pexels_source(key: str, cache_dir: Union[str, Path], default_query: str = "c
 
 
 class AiImageVisuals:
-    """Картинки по смыслу каждой фразы, нарисованные ИИ. Один стиль на весь ролик, у каждой сцены свой seed."""
+    """Картинки по смыслу каждой фразы, нарисованные ИИ. Один стиль на весь ролик; номер сцены входит в ключ кэша."""
 
     query_style = "image"  # просим у модели развёрнутые описания картинок
     scene_label = "ИИ-картинки"
@@ -103,6 +103,7 @@ class AiImageVisuals:
         self._generate = generate
         self._cache = Path(cache_dir)
         self._style = style
+        self.problems: List[str] = []  # «сцена N: причина» для сцен, у которых картинки нет
 
     def _cached(self, key: str) -> Optional[Path]:
         for suffix in (".jpg", ".png"):
@@ -120,12 +121,13 @@ class AiImageVisuals:
     def assets_for(self, scenes: Sequence[Scene]) -> List[SceneAsset]:
         assets: List[SceneAsset] = []
         exhausted = False
+        self.problems = []
         for scene in scenes:
             if exhausted:
                 assets.append(SceneAsset(scene, None, None, "image"))
                 continue
             prompt = "%s, %s" % (scene.query, self._style)
-            seed = scene.index * 7919 + 13  # разные сцены с одинаковым описанием дают разные картинки
+            seed = scene.index * 7919 + 13  # соль ключа кэша: в Cloudflare не уходит (там зерно случайное на каждый вызов)
             key = hashlib.sha1(("%s|%d" % (prompt, seed)).encode("utf-8")).hexdigest()[:16]
             path = self._cached(key)
             if path is None:
@@ -135,9 +137,11 @@ class AiImageVisuals:
                     raise  # неверные ключи: не прячем проблему серым фоном
                 except ImageRateLimitError as exc:
                     log.warning("Дневной лимит картинок исчерпан: %s", exc)
+                    self.problems.append("сцена %d: %s" % (scene.index, exc))
                     exhausted = True  # остальным сценам не тратим запросы впустую
                 except ImageError as exc:
                     log.warning("Картинка для сцены %d не получилась: %s", scene.index, exc)
+                    self.problems.append("сцена %d: %s" % (scene.index, exc))
             assets.append(SceneAsset(scene, path, None, "image"))
         return assets
 
@@ -147,7 +151,9 @@ class AiImageVisuals:
         return ["Иллюстрации созданы ИИ: FLUX.1 schnell (Cloudflare Workers AI)"]
 
 
-def flux_source(account_id: str, token: str, cache_dir: Union[str, Path], style: str, steps: int = 4) -> AiImageVisuals:
+def flux_source(account_id: str, token: str, cache_dir: Union[str, Path], style: str, steps: int = 4,
+                post: Optional[Callable] = None) -> AiImageVisuals:
     return AiImageVisuals(
-        lambda prompt, seed: cfimages.generate_image(prompt, account_id, token, steps=steps, seed=seed), cache_dir, style
+        lambda prompt, seed: cfimages.generate_image(prompt, account_id, token, steps=steps, post=post),
+        cache_dir, style,
     )

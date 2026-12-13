@@ -1,3 +1,4 @@
+import base64
 from pathlib import Path
 
 import pytest
@@ -5,7 +6,7 @@ import pytest
 from vixo import scenes
 from vixo.cfimages import ImageAuthError, ImageError, ImageRateLimitError
 from vixo.narration import Segment
-from vixo.visuals import AiImageVisuals
+from vixo.visuals import AiImageVisuals, flux_source
 
 JPEG = b"\xff\xd8\xff\xe0" + b"\x00" * 4000
 STYLE = "dark painting, no text"
@@ -96,3 +97,43 @@ def test_credits_say_that_the_pictures_are_ai_generated(tmp_path):
 def test_credits_are_empty_when_no_picture_was_made(tmp_path):
     visuals = make(Gen(fail={1: ImageError("x")}), tmp_path)
     assert visuals.credits(visuals.assets_for(plan(1))) == []
+
+
+class StrictCloudflare:
+    """Как настоящий Cloudflare для FLUX schnell: кроме prompt и steps в запросе не принимается ничего (иначе HTTP 400)."""
+
+    def __init__(self):
+        self.payloads = []
+
+    def __call__(self, url, payload, headers, timeout):
+        self.payloads.append(payload)
+        extra = sorted(set(payload) - {"prompt", "steps"})
+        if extra:
+            message = "AiError: Bad input: Error: Additional or unevaluated properties '/%s' at '/' not allowed" % extra[0]
+            return 400, {"success": False, "errors": [{"message": message}]}
+        return 200, {"success": True, "errors": [], "result": {"image": base64.b64encode(JPEG).decode()}}
+
+
+def test_every_scene_gets_a_picture_from_an_api_that_rejects_unknown_request_fields(tmp_path):
+    """Ловит: лишнее поле в запросе к Cloudflare (был seed) - HTTP 400 на каждую сцену, ролик уходит на сером градиенте."""
+    api = StrictCloudflare()
+    visuals = flux_source("0123456789abcdef0123456789abcdef", "cfut_FAKE_TOKEN_for_tests_0123456789abcdefghijklmnop",
+                          tmp_path / "img", STYLE, 4, post=api)
+    assets = visuals.assets_for(plan(3))
+    assert [a.path is not None for a in assets] == [True, True, True]
+    assert len(api.payloads) == 3
+    assert all(set(p) == {"prompt", "steps"} for p in api.payloads)
+
+
+def test_failed_pictures_are_listed_with_the_scene_and_the_reason(tmp_path):
+    """Ловит: причина сбоя видна только в журнале, а в Telegram приходит молчаливый серый фон."""
+    gen = Gen(fail={1: ImageError("фильтр"), 3: ImageError("перегрузка")})
+    visuals = make(gen, tmp_path)
+    visuals.assets_for(plan(3))
+    assert visuals.problems == ["сцена 0: фильтр", "сцена 2: перегрузка"]
+
+
+def test_exhausted_daily_limit_is_listed_once_as_the_reason(tmp_path):
+    visuals = make(Gen(fail={2: ImageRateLimitError("лимит")}), tmp_path)
+    visuals.assets_for(plan(4))
+    assert visuals.problems == ["сцена 1: лимит"]

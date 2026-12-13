@@ -94,7 +94,6 @@ def generate_image(
     account_id: Optional[str],
     token: Optional[str],
     steps: int = 4,
-    seed: Optional[int] = None,
     post: Optional[Callable[[str, dict, Dict[str, str], float], Tuple[int, Any]]] = None,
     timeout: float = 120.0,
     retry_delays: Tuple[float, ...] = (2.0, 6.0),
@@ -114,9 +113,8 @@ def generate_image(
     def clean(text: str) -> str:
         return text.replace(token, "***")
 
+    # Cloudflare принимает у этой модели только prompt и steps: любое другое поле (был seed) даёт HTTP 400
     payload: Dict[str, Any] = {"prompt": prompt, "steps": steps}
-    if seed is not None:
-        payload["seed"] = seed
     headers = {"Authorization": "Bearer " + token}
     send = post or default_post
     last = ""
