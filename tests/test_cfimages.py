@@ -140,3 +140,17 @@ def test_error_for_a_wrong_account_id_reports_the_length_but_never_the_value():
         generate(FakePost([ok()]), account_id=secret_like)
     assert "40" in str(info.value)
     assert secret_like not in str(info.value)
+
+
+@pytest.mark.parametrize(
+    "pasted",
+    ["/" + ACCOUNT, ACCOUNT + "/", '"%s"' % ACCOUNT, "'%s'" % ACCOUNT, ACCOUNT + ".", "/%s/" % ACCOUNT, " /%s/ \n" % ACCOUNT],
+)
+def test_stray_slashes_and_quotes_around_the_account_id_are_ignored(pasted):
+    """Ловит: лишний символ по краям при копировании из адресной строки (косая черта, кавычка)."""
+    assert cfimages.normalize_account_id(pasted) == ACCOUNT
+
+
+def test_a_stray_hex_character_cannot_be_guessed_away():
+    assert cfimages.normalize_account_id(ACCOUNT + "a") is None
+    assert cfimages.normalize_account_id("a" + ACCOUNT) is None

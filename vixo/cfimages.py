@@ -49,7 +49,8 @@ def default_post(url: str, payload: dict, headers: Dict[str, str], timeout: floa
 
 def normalize_account_id(value: Optional[str]) -> Optional[str]:
     """Account ID из того, что вставили: чистый ID, с пробелами, в верхнем регистре или ссылкой из адресной строки."""
-    text = (value or "").strip().lower()
+    strays = " \t\r\n/\\\"'<>.,;:"  # лишнее по краям при копировании из адресной строки
+    text = (value or "").strip(strays).lower()
     if "cloudflare.com/" in text:
         text = text.split("cloudflare.com/", 1)[1].split("/", 1)[0].split("?", 1)[0]
     return text if _ACCOUNT.match(text) else None
