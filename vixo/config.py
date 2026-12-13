@@ -68,6 +68,19 @@ class VisualsConfig:
 
 
 @dataclass
+class KidsConfig:
+    """Детский формат: стишок для малышей, своё окно длительности и мультяшный стиль картинок."""
+    min_seconds: int = 30
+    max_seconds: int = 45
+    min_words: int = 55
+    max_words: int = 90
+    max_attempts: int = 3
+    music_volume: float = 0.18  # громкость музыки относительно голоса, от 0 (нельзя) до 1
+    image_style: str = ("bright cheerful children's book illustration, cute friendly animals and toys, soft pastel colors, "
+                        "simple shapes, vertical composition, no text, no letters, no numbers, no logos, no real people")
+
+
+@dataclass
 class TTSConfig:
     engine: str = "silero"
     model: str = "v5_ru"
@@ -95,6 +108,7 @@ class Config:
     llm: LLMConfig = field(default_factory=LLMConfig)
     script: ScriptConfig = field(default_factory=ScriptConfig)
     visuals: VisualsConfig = field(default_factory=VisualsConfig)
+    kids: KidsConfig = field(default_factory=KidsConfig)
     tts: TTSConfig = field(default_factory=TTSConfig)
     paths: PathsConfig = field(default_factory=PathsConfig)
     topics: List[str] = field(default_factory=_default_topics)
@@ -114,6 +128,7 @@ _SECTIONS = {
     "llm": LLMConfig,
     "script": ScriptConfig,
     "visuals": VisualsConfig,
+    "kids": KidsConfig,
     "tts": TTSConfig,
     "paths": PathsConfig,
 }
@@ -183,6 +198,17 @@ def _validate(cfg: Config) -> None:
         raise ConfigError("visuals.image_style: не может быть пустым")
     if not 1 <= cfg.visuals.flux_steps <= 8:
         raise ConfigError("visuals.flux_steps: от 1 до 8")
+    kd = cfg.kids
+    if kd.min_seconds <= 0 or kd.max_seconds <= kd.min_seconds:
+        raise ConfigError("kids.max_seconds должно быть больше kids.min_seconds, а оба больше нуля")
+    if kd.min_words <= 0 or kd.max_words <= kd.min_words:
+        raise ConfigError("kids.max_words должно быть больше kids.min_words, а оба больше нуля")
+    if kd.max_attempts < 1:
+        raise ConfigError("kids.max_attempts: должно быть минимум 1")
+    if not 0 < kd.music_volume <= 1:
+        raise ConfigError("kids.music_volume: должно быть больше 0 и не больше 1")
+    if not kd.image_style.strip():
+        raise ConfigError("kids.image_style: не может быть пустым")
     if cfg.llm.timeout_seconds < 10:
         raise ConfigError("llm.timeout_seconds: минимум 10 секунд")
     if not cfg.channel.language.strip():

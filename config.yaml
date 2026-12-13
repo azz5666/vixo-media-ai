@@ -27,6 +27,15 @@ llm:
   host: http://localhost:11434
   model: auto            # auto = модель, которую подберёт `python -m vixo doctor`
 
+kids:                    # детский формат (make-video --format kids): стишок для малышей
+  min_seconds: 30
+  max_seconds: 45
+  min_words: 55
+  max_words: 90
+  max_attempts: 3
+  music_volume: 0.18     # музыка «шкатулка» тише голоса
+  image_style: "bright cheerful children's book illustration, cute friendly animals and toys, soft pastel colors, simple shapes, vertical composition, no text, no letters, no numbers, no logos, no real people"
+
 tts:
   engine: silero         # ВАЖНО: лицензия Silero v5_ru некоммерческая; перед монетизацией выбираем другой движок
   model: v5_ru

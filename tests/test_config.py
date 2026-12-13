@@ -70,3 +70,29 @@ def test_default_image_style_forbids_text_in_pictures(tmp_path):
     cfg = load_config(write(tmp_path, "{}\n"))
     assert "no text" in cfg.visuals.image_style
     assert cfg.visuals.flux_steps == 4
+
+
+def test_kids_defaults_match_the_design(tmp_path):
+    cfg = load_config(write(tmp_path, "{}\n"))
+    kids = cfg.kids
+    assert (kids.min_seconds, kids.max_seconds) == (30, 45)
+    assert (kids.min_words, kids.max_words, kids.max_attempts) == (55, 90, 3)
+    assert kids.music_volume == 0.18
+    assert "no text" in kids.image_style and "no real people" in kids.image_style
+
+
+@pytest.mark.parametrize(
+    "text, fragment",
+    [
+        ("kids:\n  min_seconds: 45\n  max_seconds: 30\n", "kids.max_seconds"),
+        ("kids:\n  min_words: 90\n  max_words: 55\n", "kids.max_words"),
+        ("kids:\n  music_volume: 0\n", "kids.music_volume"),
+        ("kids:\n  music_volume: 1.5\n", "kids.music_volume"),
+        ("kids:\n  image_style: \"  \"\n", "kids.image_style"),
+        ("kids:\n  max_attempts: 0\n", "kids.max_attempts"),
+    ],
+)
+def test_invalid_kids_values_are_rejected_and_name_the_problem(tmp_path, text, fragment):
+    """Ловит: детские настройки без проверки - ролик без музыки или с пустым стилем картинок."""
+    with pytest.raises(ConfigError, match=fragment):
+        load_config(write(tmp_path, text))
