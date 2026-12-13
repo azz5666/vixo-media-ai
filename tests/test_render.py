@@ -233,3 +233,79 @@ def test_full_render_mixes_pictures_and_video_clips(tmp_path):
     assert (info["width"], info["height"]) == (90, 160)
     assert info["duration"] == pytest.approx(seconds, abs=0.3)
     assert abs(frame_count(out) - round(seconds * 10)) <= 1
+
+
+# ---------- музыка под голосом ----------
+
+def compose(**over):
+    args = dict(joined="j.mp4", audio="a.wav", ass_name="subs.ass", out="o.mp4", fps=30, duration=40.0)
+    args.update(over)
+    return render.build_compose_cmd(**args)
+
+
+def graph(cmd):
+    return cmd[cmd.index("-filter_complex") + 1]
+
+
+def test_compose_without_music_keeps_two_inputs_and_no_mixing():
+    cmd = compose()
+    assert cmd.count("-i") == 2
+    assert "amix" not in graph(cmd)
+    assert "loudnorm" in graph(cmd)
+
+
+def test_compose_with_music_adds_a_third_input_and_mixes_it_quietly_under_the_voice():
+    cmd = compose(music="m.wav", music_volume=0.18)
+    g = graph(cmd)
+    assert cmd.count("-i") == 3 and cmd[cmd.index("m.wav") - 1] == "-i"
+    assert "[2:a]volume=0.18" in g
+    assert "amix=inputs=2:duration=first" in g
+    assert g.index("amix") < g.index("loudnorm")  # общая громкость выравнивается уже после смешивания
+    assert "normalize=" not in g  # у ffmpeg 6.1 на раннере такой опции нет
+
+
+@pytest.mark.parametrize("volume", [0, -0.1, 1.5])
+def test_music_volume_outside_zero_to_one_is_rejected(volume):
+    with pytest.raises(ValueError, match="музык"):
+        compose(music="m.wav", music_volume=volume)
+
+
+def audio_rms(video, start, length, ffmpeg="ffmpeg"):
+    """Среднеквадратичная громкость куска звука (0..32767)."""
+    import math
+    from array import array
+    raw = subprocess.run([ffmpeg, "-v", "error", "-ss", str(start), "-t", str(length), "-i", str(video), "-f", "s16le",
+                          "-ac", "1", "-ar", "8000", "-"], capture_output=True, check=True).stdout
+    samples = array("h")
+    samples.frombytes(raw[: len(raw) // 2 * 2])
+    return math.sqrt(sum(s * s for s in samples) / max(1, len(samples)))
+
+
+@needs_ffmpeg
+def test_music_is_audible_where_the_voice_is_silent_and_the_length_stays_the_voice_length(tmp_path):
+    """Ловит: музыка не подмешалась (тишина в паузах) или удлинила ролик сверх озвучки."""
+    from vixo.music import write_music_box
+    wav = tmp_path / "n.wav"
+    segments = build_narration(["Первая короткая фраза.", "Вторая фраза."], ToneEngine(), wav, tail=1.5)
+    seconds = render.wav_seconds(wav)
+    plan = scenes_mod.plan_scenes(segments, ["a", "b"], total=seconds)
+    ass = tmp_path / "subs.ass"
+    ass.write_text(subtitles.to_ass(subtitles.make_captions(segments, 3), 90, 160), encoding="utf-8")
+    music = write_music_box(tmp_path / "m.wav", seconds + 1.0, "тест")
+    plain = render.render_with_scenes(wav, ass, plan, [None, None], tmp_path / "plain.mp4", 90, 160, 10)
+    mixed = render.render_with_scenes(wav, ass, plan, [None, None], tmp_path / "mixed.mp4", 90, 160, 10,
+                                      music=music, music_volume=0.3)
+    quiet_start = seconds - 1.0  # хвост озвучки без голоса
+    assert audio_rms(plain, quiet_start, 0.8) < 30
+    assert audio_rms(mixed, quiet_start, 0.8) > 300
+    assert render.probe(mixed)["duration"] == pytest.approx(seconds, abs=0.3)
+
+
+def test_a_missing_music_file_is_a_render_error(tmp_path):
+    wav = tmp_path / "n.wav"
+    segments = build_narration(["Фраза."], ToneEngine(), wav)
+    ass = tmp_path / "subs.ass"
+    ass.write_text(subtitles.to_ass(subtitles.make_captions(segments, 3), 90, 160), encoding="utf-8")
+    plan = scenes_mod.plan_scenes(segments, ["a"], total=render.wav_seconds(wav))
+    with pytest.raises(render.RenderError, match="музык"):
+        render.render_with_scenes(wav, ass, plan, [None], tmp_path / "o.mp4", 90, 160, 10, music=tmp_path / "нет.wav")

@@ -243,14 +243,27 @@ def build_compose_cmd(
     fps: int,
     duration: float,
     ffmpeg: str = "ffmpeg",
+    music: Optional[Union[str, Path]] = None,
+    music_volume: float = 0.18,
 ) -> List[str]:
     if not _SAFE_NAME.match(ass_name):
         raise ValueError("Недопустимое имя файла субтитров: %r" % ass_name)
-    graph = ("[0:v]subtitles=%s,format=yuv420p[v];"
-             "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo[a]" % ass_name)
+    video = "[0:v]subtitles=%s,format=yuv420p[v];" % ass_name
+    inputs = ["-i", str(joined), "-i", str(audio)]
+    if music is None:
+        sound = "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo[a]"
+    else:
+        if not 0 < music_volume <= 1:  # так же отсекает NaN
+            raise ValueError("Громкость музыки должна быть больше 0 и не больше 1, получено %r" % (music_volume,))
+        inputs += ["-i", str(music)]
+        # голос задаёт длину ролика (duration=first), музыка тише голоса, выравниваем громкость уже после смешивания
+        sound = ("[1:a]aresample=48000,aformat=channel_layouts=stereo[v0];"
+                 "[2:a]volume=%s,aresample=48000,aformat=channel_layouts=stereo[m];"
+                 "[v0][m]amix=inputs=2:duration=first:dropout_transition=0,"
+                 "loudnorm=I=-14:TP=-1.5:LRA=11[a]" % repr(float(music_volume)))
     return [
-        ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(joined), "-i", str(audio),
-        "-filter_complex", graph, "-map", "[v]", "-map", "[a]", "-t", "%.3f" % duration, "-r", str(fps),
+        ffmpeg, "-y", "-hide_banner", "-loglevel", "error", *inputs,
+        "-filter_complex", video + sound, "-map", "[v]", "-map", "[a]", "-t", "%.3f" % duration, "-r", str(fps),
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out),
     ]
@@ -266,8 +279,10 @@ def render_with_scenes(
     height: int,
     fps: int,
     ffmpeg: str = "ffmpeg",
+    music: Optional[Union[str, Path]] = None,
+    music_volume: float = 0.18,
 ) -> Path:
-    """Видео из сцен: каждая сцена - стоковый ролик (или градиент), поверх субтитры и озвучка."""
+    """Видео из сцен: каждая сцена - стоковый ролик (или градиент), поверх субтитры и озвучка (и тихая музыка)."""
     audio_path, ass_path, out_path = Path(audio_path), Path(ass_path), Path(out_path)
     if not audio_path.is_file():
         raise RenderError("Нет файла озвучки: %s" % audio_path)
@@ -275,6 +290,10 @@ def render_with_scenes(
         raise RenderError("Нет файла субтитров: %s" % ass_path)
     if len(plan) != len(clips) or not plan:
         raise RenderError("Число сцен (%d) не совпадает с числом клипов (%d)" % (len(plan), len(clips)))
+    if music is not None:
+        music = Path(music)
+        if not music.is_file():
+            raise RenderError("Нет файла музыки: %s" % music)
     duration = _wav_seconds(audio_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     work = ass_path.parent.resolve()
@@ -286,5 +305,6 @@ def render_with_scenes(
         for scene, clip, frames in zip(plan, clips, counts)
     ]
     joined = concat_clips(parts, work / "joined.mp4", ffmpeg)
-    _run(build_compose_cmd(joined, audio_path.resolve(), ass_path.name, out_path.resolve(), fps, duration, ffmpeg), work)
+    _run(build_compose_cmd(joined, audio_path.resolve(), ass_path.name, out_path.resolve(), fps, duration, ffmpeg,
+                           music.resolve() if music is not None else None, music_volume), work)
     return out_path
