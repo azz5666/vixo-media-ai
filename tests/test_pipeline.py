@@ -1,5 +1,6 @@
 import json
 import shutil
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -226,3 +227,177 @@ def test_video_without_a_single_background_picture_is_an_error_with_the_reason(t
     with pytest.raises(PipelineError, match="HTTP 400"):
         pipeline.make_video(ARTICLE, client, ToneEngine(), small_cfg(), tmp_path / "video.mp4", visuals=NoPictureVisuals([]))
     assert not (tmp_path / "video.mp4").exists()
+
+
+# ---------- детский формат ----------
+
+CHORUS = "Весело, весело, пляшем мы вместе!"
+KIDS_BODY = [
+    "Солнышко встало, и зайка проснулся рано.",
+    "Зайка морковку нашёл у зелёной реки.",
+    "Ёжик с красным яблоком шагает по тропинке.",
+    "Мишка медовый горшочек несёт для друзей.",
+    "Рыжая лисичка машет пушистым хвостиком.",
+    "Белочка шишки на ёлке считает вслух.",
+    "Птички над домиком звонкую песенку поют.",
+    "Котик на тёплом солнышке тихо мурлычет.",
+]
+KIDS_PICTURE = "A cute friendly bunny in a sunny meadow, bright pastel colors, children's book illustration"
+
+
+def rhyme_json(body_lines):
+    """Строки стишка: после каждой второй строки повторяется припев; к каждой строке есть описание картинки."""
+    lines = []
+    for i, line in enumerate(body_lines):
+        lines.append(line)
+        if i % 2 == 1:
+            lines.append(CHORUS)
+    return json.dumps({"title": "Весёлый лес", "sentences": lines, "visuals": [KIDS_PICTURE] * len(lines)},
+                      ensure_ascii=False)
+
+
+LONG_RHYME = rhyme_json(KIDS_BODY)       # 12 строк, 68 слов
+SHORT_RHYME = rhyme_json(KIDS_BODY[:6])  # 9 строк, 54 слова
+
+
+class SlowKidsTone(ToneEngine):
+    seconds_per_char = 0.105  # LONG_RHYME звучит ~49 с: влезает в окно историй (35-55), но не в детское (30-45)
+
+
+KIDS_ARTICLE = Article("Считаем зверят", "", "")
+
+
+def real_picture(tmp_path):
+    import subprocess
+    pic = tmp_path / "pic.png"
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i",
+                    "testsrc2=size=200x200:rate=1:duration=1", "-frames:v", "1", str(pic)], check=True)
+    return pic
+
+
+@needs_ffmpeg
+def test_kids_video_takes_its_duration_window_and_word_range_from_the_kids_settings(tmp_path):
+    """Ловит: детский ролик меряется окном историй (35-55 с) - 49-секундный стишок прошёл бы с первой попытки."""
+    from vixo import narration
+    first = tmp_path / "probe.wav"
+    narration.build_narration(json.loads(LONG_RHYME)["sentences"], SlowKidsTone(), first)
+    first_seconds, first_words = render.wav_seconds(first), 68
+    assert 45 < first_seconds <= 55  # условие теста: слишком долго для детского, но в окне историй
+    client = SeqClient([LONG_RHYME, SHORT_RHYME])
+    visuals = FakeImageVisuals([real_picture(tmp_path)])
+    result = pipeline.make_video(KIDS_ARTICLE, client, SlowKidsTone(), small_cfg(), tmp_path / "out" / "video.mp4",
+                                 visuals=visuals, kind="kids")
+    low, high = pipeline.adjust_window(first_seconds, first_words, 30, 45)
+    assert "от 55 до 90 слов" in client.prompts[0]  # слова из cfg.kids, а не из cfg.script (85-125)
+    assert "от %d до %d слов" % (low, high) in client.prompts[1]  # пересчёт по детскому окну 30-45 с
+    assert result.tries == 2 and result.kind == "kids"
+    assert 30 <= result.duration <= 45
+    assert (result.gen.verified, result.gen.total) == (0, 0)
+    assert "Считаем зверят" in client.prompts[0]  # тема дошла до модели
+    assert "стишок" in client.prompts[0] and "цитат" not in client.prompts[0]  # просили стишок, а не пересказ с фактами
+
+
+@needs_ffmpeg
+def test_kids_video_mixes_in_a_quiet_music_box_track_as_long_as_the_voice_plus_one_second(tmp_path, monkeypatch):
+    """Ловит: музыка не дошла до сборки, взята громкость не из cfg.kids или файл не той длины."""
+    calls = []
+    real = render.render_with_scenes
+
+    def spy(*args, **kwargs):
+        calls.append(kwargs)
+        return real(*args, **kwargs)
+
+    cfg = config_from_dict({"video": {"width": 270, "height": 480, "fps": 10}, "kids": {"music_volume": 0.25}})
+    out = tmp_path / "out" / "video.mp4"
+    monkeypatch.setattr(render, "render_with_scenes", spy)
+    result = pipeline.make_video(KIDS_ARTICLE, SeqClient([LONG_RHYME]), ToneEngine(), cfg, out,
+                                 visuals=FakeImageVisuals([real_picture(tmp_path)]), kind="kids")
+    assert len(calls) == 1
+    assert Path(calls[0]["music"]) == out.parent / "work" / "music.wav"
+    assert calls[0]["music_volume"] == 0.25
+    narration_seconds = render.wav_seconds(out.parent / "work" / "narration.wav")
+    assert render.wav_seconds(out.parent / "work" / "music.wav") == pytest.approx(narration_seconds + 1.0, abs=0.2)
+    assert render.probe(result.video_path)["duration"] == pytest.approx(result.duration, abs=0.3)
+
+
+@needs_ffmpeg
+def test_stories_video_gets_no_music(tmp_path, monkeypatch):
+    calls = []
+    real = render.render_with_scenes
+
+    def spy(*args, **kwargs):
+        calls.append(kwargs)
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(render, "render_with_scenes", spy)
+    pipeline.make_video(ARTICLE, SeqClient([image_script(14)]), ToneEngine(), small_cfg(), tmp_path / "video.mp4",
+                        visuals=FakeImageVisuals([real_picture(tmp_path)]))
+    assert calls[0].get("music") is None
+    assert not (tmp_path / "work" / "music.wav").exists()
+
+
+def test_the_music_differs_between_topics_and_repeats_for_the_same_topic(tmp_path, monkeypatch):
+    """Ловит: музыка не зависит от темы (все ролики с одной мелодией) или меняется при каждом запуске."""
+    def fake_render(audio, ass, plan, clips, out, *args, **kwargs):
+        Path(out).write_bytes(b"x")
+        return Path(out)
+
+    monkeypatch.setattr(render, "render_with_scenes", fake_render)
+    monkeypatch.setattr(render, "probe", lambda path: {"duration": 40.0})
+
+    def music_bytes(title, folder):
+        pipeline.make_video(Article(title, "", ""), SeqClient([LONG_RHYME]), ToneEngine(), small_cfg(),
+                            tmp_path / folder / "video.mp4", visuals=FakeImageVisuals([tmp_path / "pic.png"]), kind="kids")
+        return (tmp_path / folder / "work" / "music.wav").read_bytes()
+
+    (tmp_path / "pic.png").write_bytes(b"x")
+    a1, a2 = music_bytes("Считаем зверят", "a1"), music_bytes("Считаем зверят", "a2")
+    b = music_bytes("Цвета радуги", "b")
+    assert a1 == a2
+    assert a1 != b
+
+
+def test_kids_format_without_a_picture_source_is_an_error_before_any_work(tmp_path):
+    client = SeqClient([LONG_RHYME])
+    with pytest.raises(PipelineError, match="картин"):
+        pipeline.make_video(KIDS_ARTICLE, client, ToneEngine(), small_cfg(), tmp_path / "video.mp4", kind="kids")
+    assert client.prompts == []
+
+
+def test_an_unknown_format_is_an_error_before_any_work(tmp_path):
+    client = SeqClient([LONG_RHYME])
+    with pytest.raises(PipelineError, match="формат"):
+        pipeline.make_video(KIDS_ARTICLE, client, ToneEngine(), small_cfg(), tmp_path / "video.mp4", kind="adult")
+    assert client.prompts == []
+
+
+def test_a_kids_video_without_any_picture_is_an_error_with_the_reason(tmp_path):
+    client = SeqClient([LONG_RHYME])
+    with pytest.raises(PipelineError, match="HTTP 400"):
+        pipeline.make_video(KIDS_ARTICLE, client, ToneEngine(), small_cfg(), tmp_path / "video.mp4",
+                            visuals=NoPictureVisuals([]), kind="kids")
+    assert not (tmp_path / "video.mp4").exists()
+
+
+def kids_result(**over):
+    gen = SimpleNamespace(script=SimpleNamespace(title="Весёлый лес"), verified=0, total=0, attempts=1)
+    data = dict(duration=41.4, words=68, tries=1, gen=gen, article=KIDS_ARTICLE, kind="kids",
+                stock_scenes=12, total_scenes=12, visual_label="ИИ-картинки")
+    data.update(over)
+    return SimpleNamespace(**data)
+
+
+def test_kids_caption_has_no_fact_check_or_source_lines_and_reminds_to_mark_the_video_for_kids():
+    """Ловит: детский ролик подписан «Факты подтверждены 0 из 0» и пустым «Источник:»."""
+    text = pipeline.format_caption(kids_result(), model_label="gemini-2.5-flash", voice="xenia")
+    for part in ("Весёлый лес", "Считаем зверят", "41 с", "68", "xenia", "gemini-2.5-flash",
+                 "Фон: ИИ-картинки в 12 из 12 сцен", "отметить «для детей»"):
+        assert part in text
+    assert "Факты подтверждены" not in text
+    assert "Источник:" not in text
+
+
+def test_kids_caption_stays_within_the_telegram_limit():
+    result = kids_result(article=Article("Тема " * 100, "", ""))
+    result.gen.script.title = "Очень длинное название " * 40
+    assert len(pipeline.format_caption(result, model_label="m" * 200, voice="v")) <= 1024
