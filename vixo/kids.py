@@ -6,7 +6,7 @@
 from __future__ import annotations
 
 import re
-from typing import Callable, List, Optional
+from typing import Callable, List, Optional, Tuple
 
 from vixo.narration import check_speakable
 from vixo.scriptgen import GenResult, Script, ScriptError, parse_script
@@ -36,7 +36,8 @@ def validate_rhyme(script: Script, min_words: int, max_words: int) -> List[str]:
         problems.append("Строк в стишке %d, нужно от %d до %d" % (len(lines), MIN_LINES, MAX_LINES))
     words = len(" ".join(lines).split())
     if not min_words <= words <= max_words:
-        problems.append("Слов в стишке %d, нужно от %d до %d" % (words, min_words, max_words))
+        hint = "удлини строки или добавь строки (до %d)" % MAX_LINES if words < min_words else "сократи строки"
+        problems.append("Слов в стишке %d, нужно от %d до %d: %s" % (words, min_words, max_words, hint))
     for line in lines:
         count = len(line.split())
         if count > LINE_MAX_WORDS:
@@ -57,16 +58,27 @@ def validate_rhyme(script: Script, min_words: int, max_words: int) -> List[str]:
     return problems
 
 
+def _shape(min_words: int, max_words: int) -> Tuple[int, int, int, int]:
+    """Цель для модели: (слов всего, строк, слов в строке от, слов в строке до). Складывается в окно слов."""
+    target = (min_words + max_words) // 2
+    lines = min(MAX_LINES, max(MIN_LINES, int(target / 6.0 + 0.5)))
+    per_line = target // lines
+    return target, lines, max(3, per_line - 1), min(LINE_MAX_WORDS - 1, per_line + 1)
+
+
 def build_rhyme_prompt(topic: str, min_words: int, max_words: int, problems: Optional[List[str]] = None) -> str:
     topic = " ".join(topic.split())[:120]
+    target, lines, low, high = _shape(min_words, max_words)
     prompt = (
         "Ты автор добрых стишков и песенок для малышей 2-5 лет на русском языке. Родители включают такие ролики "
         "детям, поэтому всё должно быть безопасным, добрым и понятным.\n"
         "Тема: %(topic)s.\n"
         "Напиши весёлый стишок-песенку для короткого видео (YouTube Shorts, 30-45 секунд).\n\n"
         "Правила:\n"
-        "- Строк: 8-12. Каждая строка короткая, 3-8 слов, и заканчивается точкой, восклицательным или вопросительным знаком.\n"
-        "- Во всех строках вместе от %(min)d до %(max)d слов.\n"
+        "- Строк: 8-12, лучше всего %(lines)d. В каждой строке по %(low)d-%(high)d слов, и она заканчивается точкой, "
+        "восклицательным или вопросительным знаком.\n"
+        "- Во всех строках вместе от %(min)d до %(max)d слов, цель - около %(target)d слов. Меньше %(min)d слов нельзя: "
+        "пересчитай слова перед ответом и, если их не хватает, удлини строки или добавь строки.\n"
         "- Строки рифмуются парами или через одну, ритм ровный, как в детской песенке.\n"
         "- Нужен повторяющийся припев: одна короткая строка повторяется слово в слово не меньше трёх раз.\n"
         "- Числа и счёт пиши словами по-русски (раз, два, три), без арабских цифр и латиницы.\n"
@@ -80,7 +92,7 @@ def build_rhyme_prompt(topic: str, min_words: int, max_words: int, problems: Opt
         "Ответь одним JSON-объектом строго такого вида:\n"
         '{"title": "название", "sentences": ["строка 1", "строка 2", "строка 3"], '
         '"visuals": ["картинка для строки 1", "картинка для строки 2", "картинка для строки 3"]}\n'
-    ) % {"topic": topic, "min": min_words, "max": max_words}
+    ) % {"topic": topic, "min": min_words, "max": max_words, "target": target, "lines": lines, "low": low, "high": high}
     if problems:
         prompt += "\nИсправь ошибки прошлой попытки:\n" + "\n".join("- " + p for p in problems) + "\n"
     return prompt
@@ -89,21 +101,20 @@ def build_rhyme_prompt(topic: str, min_words: int, max_words: int, problems: Opt
 def generate_rhyme(topic: str, llm: Callable[[str], str], min_words: int, max_words: int, max_attempts: int = 3) -> GenResult:
     """Просит модель написать стишок; при замечаниях возвращает их модели и пробует снова."""
     problems: Optional[List[str]] = None
-    last: List[str] = []
+    history: List[str] = []
     for attempt in range(1, max_attempts + 1):
         raw = llm(build_rhyme_prompt(topic, min_words, max_words, problems))  # ошибки связи с моделью не повторяем
         try:
             script = parse_script(raw, "image")
         except ScriptError as exc:
-            last = [str(exc)]
-            problems = last
+            problems = [str(exc)]
+            history.append("Попытка %d: %s." % (attempt, problems[0][:300]))
             continue
-        last = validate_rhyme(script, min_words, max_words)
-        if not last:
+        problems = validate_rhyme(script, min_words, max_words)
+        if not problems:
             return GenResult(script, attempt, 0, 0)
-        problems = last
-    raise ScriptError("Не удалось получить подходящий стишок за %d попыток. Последние замечания: %s"
-                      % (max_attempts, "; ".join(last)))
+        history.append("Попытка %d: %s." % (attempt, "; ".join(problems)[:400]))
+    raise ScriptError("Не удалось получить подходящий стишок за %d попыток. %s" % (max_attempts, " ".join(history)))
 
 
 def format_rhyme_message(result: GenResult, topic: str, model: str, seconds: float) -> str:

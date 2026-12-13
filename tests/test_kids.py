@@ -133,3 +133,44 @@ def test_message_for_telegram_stays_within_the_telegram_limit():
     long_lines = ["слово " * 8] * 12
     text = format_rhyme_message(GenResult(script(long_lines * 80), 1, 0, 0), "Тема", "m", 1.0)
     assert len(text) <= 4096
+
+
+# ---------- модель писала стишок короче нужного (пробный запуск в облаке: 45 слов вместо 55-90) ----------
+
+def test_the_prompt_states_a_word_target_and_line_length_that_add_up_to_the_window():
+    """Ловит: «8-12 строк по 3-8 слов» вместе с «55-90 слов» - модель пишет 10 строк по 4 слова и промахивается."""
+    prompt = build_rhyme_prompt("Цвета", 55, 90)
+    assert "около 72 слов" in prompt and "лучше всего 12" in prompt and "по 5-7 слов" in prompt
+    assert "от 55 до 90 слов" in prompt
+    assert "3-8 слов" not in prompt
+
+
+def test_the_word_target_follows_the_window_it_is_given():
+    """Ловит: цель зашита числом и не меняется, когда по скорости голоса пересчитано окно (например 47-58)."""
+    prompt = build_rhyme_prompt("Цвета", 47, 58)
+    assert "около 52 слов" in prompt and "от 47 до 58 слов" in prompt and "лучше всего 9" in prompt
+
+
+def test_too_few_words_complaint_tells_the_model_what_to_do():
+    assert any("удлини" in p for p in validate_rhyme(script(GOOD), 200, 300))
+
+
+def test_too_many_words_complaint_tells_the_model_what_to_do():
+    assert any("сократи" in p for p in validate_rhyme(script(GOOD), 1, 10))
+
+
+def test_giving_up_reports_the_complaints_of_every_attempt_not_only_the_last():
+    """Ловит: в журнале остаётся одно последнее замечание, и непонятно, что модель делала в первых попытках."""
+    answers = iter([raw(GOOD[:5]), "это не json", raw(GOOD[:3])])
+    with pytest.raises(ScriptError) as stop:
+        generate_rhyme("Цвета", lambda prompt: next(answers), LOW, HIGH, max_attempts=3)
+    text = str(stop.value)
+    assert "Попытка 1:" in text and "Строк в стишке 5" in text
+    assert "Попытка 2:" in text and "JSON" in text
+    assert "Попытка 3:" in text and "Строк в стишке 3" in text
+
+
+@pytest.mark.parametrize("low, high, lines", [(150, 250, 12), (20, 30, 8)])
+def test_the_suggested_line_count_never_leaves_the_allowed_range(low, high, lines):
+    """Ловит: при необычном окне слов модели советуют 33 строки или 4 - ролик потом не проходит проверку формы."""
+    assert "лучше всего %d" % lines in build_rhyme_prompt("Цвета", low, high)
