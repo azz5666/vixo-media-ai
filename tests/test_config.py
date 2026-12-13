@@ -42,6 +42,8 @@ def test_overrides_apply_and_untouched_values_keep_defaults(tmp_path):
         ("video: [unclosed\n", "config.yaml"),  # битый YAML
         ("script:\n  min_words: 130\n  max_words: 100\n", "max_words"),
         ("llm:\n  provider: openai\n", "provider"),
+        ("visuals:\n  flux_steps: 9\n", "flux_steps"),
+        ("visuals:\n  image_style: \"  \"\n", "image_style"),
         ("script:\n  min_verified_ratio: 1.5\n", "min_verified_ratio"),
         ("script:\n  max_attempts: 0\n", "max_attempts"),
     ],
@@ -62,3 +64,9 @@ def test_relative_paths_resolve_against_the_config_directory(tmp_path):
     cfg = load_config(write(tmp_path, "{}\n"))
     assert cfg.path(cfg.paths.db_path) == tmp_path.resolve() / "data" / "vixo.db"
     assert cfg.path("/abs/place.db").as_posix() == "/abs/place.db"
+
+
+def test_default_image_style_forbids_text_in_pictures(tmp_path):
+    cfg = load_config(write(tmp_path, "{}\n"))
+    assert "no text" in cfg.visuals.image_style
+    assert cfg.visuals.flux_steps == 4

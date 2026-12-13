@@ -255,3 +255,76 @@ def test_prompt_describes_the_retention_structure():
     for part in ("ХУК", "ЗАВЯЗКА", "НАРАСТАНИЕ", "ФИНАЛ", "на «ты»"):
         assert part in prompt
     assert "Не обманывай" in prompt
+
+
+# ---------- запросы для видеоряда ----------
+
+def test_parse_script_reads_visual_queries_aligned_with_sentences():
+    raw = json.dumps({"title": "Т", "sentences": ["Раз.", "Два.", "Три?"],
+                      "visuals": ["Crowd dancing, street!", "old coins close up", "dark forest at night"],
+                      "claims": []}, ensure_ascii=False)
+    script = scriptgen.parse_script(raw)
+    assert script.visuals == ["crowd dancing street", "old coins close up", "dark forest at night"]
+
+
+def test_missing_or_misaligned_visuals_are_padded_with_empty_queries():
+    one = scriptgen.parse_script(json.dumps({"title": "Т", "sentences": ["Раз.", "Два?"], "claims": []}, ensure_ascii=False))
+    assert one.visuals == ["", ""]
+    short = scriptgen.parse_script(json.dumps({"title": "Т", "sentences": ["Раз.", "Два?"], "visuals": ["one"],
+                                               "claims": []}, ensure_ascii=False))
+    assert short.visuals == ["one", ""]
+    long = scriptgen.parse_script(json.dumps({"title": "Т", "sentences": ["Раз?"], "visuals": ["a", "b", "c"],
+                                              "claims": []}, ensure_ascii=False))
+    assert long.visuals == ["a"]
+
+
+@pytest.mark.parametrize(
+    "raw, want",
+    [("Crowd dancing, street!", "crowd dancing street"), ("толпа на улице", ""), (None, ""), (42, ""),
+     ("one two three four five six seven eight", "one two three four five six"), ("  old   coins  ", "old coins")],
+)
+def test_clean_query_keeps_short_english_phrases_only(raw, want):
+    """Ловит: русские или километровые запросы, по которым стоковый поиск ничего не найдёт."""
+    assert scriptgen.clean_query(raw) == want
+
+
+def test_prompt_asks_for_english_visual_queries_per_sentence():
+    llm = SeqLLM([script_json()])
+    generate(llm)
+    prompt = llm.prompts[0]
+    assert '"visuals"' in prompt
+    assert "на английском" in prompt
+
+
+# ---------- описания для ИИ-картинок ----------
+
+def test_image_prompts_keep_longer_descriptions_with_commas_and_drop_the_trailing_period():
+    raw = json.dumps({"title": "Т", "sentences": ["Раз.", "Два?"],
+                      "visuals": ["A crowd of dancers in a medieval street, torches, night, fog.", "dark forest"],
+                      "claims": []}, ensure_ascii=False)
+    script = scriptgen.parse_script(raw, visual_kind="image")
+    assert script.visuals == ["A crowd of dancers in a medieval street, torches, night, fog", "dark forest"]
+
+
+def test_image_prompts_are_ascii_and_limited_to_forty_words():
+    long = " ".join("word%d" % i for i in range(60))
+    assert scriptgen.clean_image_prompt("толпа на улице") == ""
+    assert scriptgen.clean_image_prompt(None) == ""
+    assert len(scriptgen.clean_image_prompt(long).split()) == 40
+    assert scriptgen.clean_image_prompt("Старый (old) замок; castle, fog") == "old castle, fog"
+
+
+def test_image_mode_prompt_asks_for_descriptions_without_text_or_real_people():
+    """Ловит: надписи на картинках (FLUX их портит) и узнаваемые лица реальных людей."""
+    llm = SeqLLM([script_json()])
+    generate(llm, visual_kind="image")
+    prompt = llm.prompts[0]
+    assert "10-25 слов" in prompt
+    assert "без текста" in prompt
+    assert "2-4 слова" not in prompt
+
+
+def test_stock_mode_prompt_is_unchanged_by_default():
+    llm = SeqLLM([script_json()])
+    generate(llm)
+    assert "2-4 слова" in llm.prompts[0]

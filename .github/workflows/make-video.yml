@@ -1,6 +1,6 @@
 name: Make video
 
-# Собирает ролик целиком: статья Википедии -> сценарий (Gemini) -> озвучка Silero -> субтитры -> видео 9:16.
+# Собирает ролик целиком: статья Википедии -> сценарий (Gemini) -> озвучка Silero -> ИИ-картинки FLUX (Cloudflare) -> субтитры -> видео 9:16.
 # Видео и сценарий приходят в Telegram. Запускается вручную: вкладка Actions -> Make video -> Run workflow.
 on:
   workflow_dispatch:
@@ -40,9 +40,12 @@ jobs:
           TOPIC: ${{ inputs.topic }}
           MODEL: ${{ inputs.model }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -m vixo make-video --provider gemini --engine silero --model "$MODEL" --topic "$TOPIC" --send-telegram
+        run: python -m vixo make-video --provider gemini --engine silero --visuals flux --model "$MODEL" --topic "$TOPIC" --send-telegram
       - name: Сохранить видео на случай, если Telegram не принял
         if: always()
         uses: actions/upload-artifact@v7

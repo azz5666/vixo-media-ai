@@ -122,3 +122,90 @@ def test_caption_has_title_source_verification_and_stays_within_the_telegram_lim
     assert "gemini-2.5-flash" in text and "xenia" in text
     gen.script.title = "Очень длинный заголовок " * 80
     assert len(pipeline.format_caption(result, model_label="m", voice="v")) <= 1024
+
+
+# ---------- фон из стоковых видео ----------
+
+class FakeVisuals:
+    """Подмена источника кадров: возвращает пути к настоящим тестовым роликам."""
+
+    def __init__(self, clip_paths):
+        self.clip_paths = clip_paths
+        self.scenes_seen = None
+
+    def assets_for(self, scenes):
+        from vixo.visuals import SceneAsset
+        self.scenes_seen = scenes
+        assets = []
+        for i, scene in enumerate(scenes):
+            path = self.clip_paths[i % len(self.clip_paths)] if i % 2 == 0 else None  # каждая вторая сцена без ролика
+            assets.append(SceneAsset(scene, path, None))
+        return assets
+
+    def credits(self, assets):
+        return ["Автор (https://www.pexels.com/@a)"]
+
+
+def script_with_visuals(middle):
+    data = json.loads(script_json(middle))
+    data["visuals"] = ["crowd dancing street"] * (middle + 2)
+    return json.dumps(data, ensure_ascii=False)
+
+
+@needs_ffmpeg
+def test_make_video_uses_stock_scenes_and_reports_how_many_were_found(tmp_path):
+    import subprocess
+    clip = tmp_path / "stock.mp4"
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i",
+                    "testsrc2=size=180x320:rate=10:duration=4", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(clip)],
+                   check=True)
+    visuals = FakeVisuals([clip])
+    client = SeqClient([script_with_visuals(14)])
+    result = pipeline.make_video(ARTICLE, client, ToneEngine(), small_cfg(), tmp_path / "video.mp4", visuals=visuals)
+    assert len(visuals.scenes_seen) == 16  # хук + 14 фраз + финальный вопрос
+    assert visuals.scenes_seen[0].query == "crowd dancing street"
+    assert result.total_scenes == 16
+    assert result.stock_scenes == 8
+    assert result.credits == ["Автор (https://www.pexels.com/@a)"]
+    info = render.probe(result.video_path)
+    assert (info["width"], info["height"]) == (270, 480)
+    assert info["duration"] == pytest.approx(result.duration, abs=0.3)
+
+
+def test_caption_mentions_how_many_scenes_have_stock_footage():
+    gen = SimpleNamespace(script=SimpleNamespace(title="Т"), verified=2, total=2, attempts=1)
+    result = SimpleNamespace(duration=45.0, words=97, tries=1, gen=gen, article=ARTICLE, stock_scenes=14, total_scenes=16)
+    assert "Фон: стоковое видео в 14 из 16 сцен" in pipeline.format_caption(result, model_label="m", voice="v")
+
+
+class FakeImageVisuals(FakeVisuals):
+    query_style = "image"
+    scene_label = "ИИ-картинки"
+    default_query = "mysterious scene"
+
+
+def image_script(middle):
+    data = json.loads(script_json(middle))
+    data["visuals"] = ["A crowd of dancers in a medieval street, torches, night"] * (middle + 2)
+    return json.dumps(data, ensure_ascii=False)
+
+
+@needs_ffmpeg
+def test_image_source_switches_the_script_prompt_to_picture_descriptions(tmp_path):
+    import subprocess
+    pic = tmp_path / "pic.png"
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i",
+                    "testsrc2=size=200x200:rate=1:duration=1", "-frames:v", "1", str(pic)], check=True)
+    visuals = FakeImageVisuals([pic])
+    client = SeqClient([image_script(14)])
+    result = pipeline.make_video(ARTICLE, client, ToneEngine(), small_cfg(), tmp_path / "video.mp4", visuals=visuals)
+    assert "без текста" in client.prompts[0]
+    assert result.visual_label == "ИИ-картинки"
+    assert visuals.scenes_seen[0].query.startswith("A crowd of dancers")
+
+
+def test_caption_uses_the_label_of_the_visual_source():
+    gen = SimpleNamespace(script=SimpleNamespace(title="Т"), verified=2, total=2, attempts=1)
+    result = SimpleNamespace(duration=45.0, words=97, tries=1, gen=gen, article=ARTICLE, stock_scenes=14,
+                             total_scenes=16, visual_label="ИИ-картинки")
+    assert "Фон: ИИ-картинки в 14 из 16 сцен" in pipeline.format_caption(result, model_label="m", voice="v")

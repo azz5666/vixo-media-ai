@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import List, Optional, Tuple
 
 from vixo import __version__, db, doctor, llm, narration, pipeline, render, scriptgen, subtitles, telegram, wiki
+from vixo import visuals as visuals_mod
 from vixo.demo import DEMO_TEXT, VOICE_SAMPLE_TEXT
 from vixo.silero_engine import SPEAKERS
 from vixo.config import Config, ConfigError, load_config
@@ -48,6 +49,9 @@ def build_parser() -> argparse.ArgumentParser:
     mv.add_argument("--model", default=None, help="модель (Gemini: список через запятую или auto)")
     mv.add_argument("--engine", choices=("silero", "tone"), default=None, help="голос; по умолчанию из config.yaml")
     mv.add_argument("--out", default=None, help="куда сохранить mp4 (по умолчанию data/output/video.mp4)")
+    mv.add_argument("--visuals", choices=("auto", "flux", "pexels", "none"), default="auto",
+                    help="фон: flux (ИИ-картинки, нужны ключи Cloudflare), pexels (стоковые видео, нужен PEXELS_API_KEY), "
+                         "none (градиент); auto берёт flux, потом pexels, если ключи заданы")
     mv.add_argument("--send-telegram", action="store_true", help="отправить видео и сценарий в Telegram")
     sub.add_parser("telegram-hello", help="проверка связи: бот напишет тебе в Telegram (токен из TELEGRAM_BOT_TOKEN)")
     return parser
@@ -272,13 +276,24 @@ def _cmd_script_demo(cfg: Config, topics: List[str], provider_arg: Optional[str]
 
 
 def _cmd_make_video(cfg: Config, topic: str, provider_arg: Optional[str], model_arg: Optional[str],
-                    engine_name: Optional[str], out_arg: Optional[str], send: bool) -> int:
+                    engine_name: Optional[str], out_arg: Optional[str], send: bool, visuals_mode: str = "auto") -> int:
     provider = provider_arg or cfg.llm.provider
     model = model_arg or cfg.llm.model
     if provider == "ollama" and model == "auto":
         return _error("make-video", "Укажи модель параметром --model (например qwen2.5:7b): в config.yaml стоит auto")
     if provider == "gemini" and not os.environ.get("GEMINI_API_KEY", "").strip():
         return _error("Gemini", "GEMINI_API_KEY не задан: добавь ключ в секреты GitHub (или переменную окружения)")
+    pexels_key = os.environ.get("PEXELS_API_KEY", "").strip()
+    cf_account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    cf_token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    mode = visuals_mode
+    if mode == "auto":
+        mode = "flux" if cf_account and cf_token else "pexels" if pexels_key else "none"
+    if mode == "flux" and not (cf_account and cf_token):
+        missing = [n for n, v in (("CLOUDFLARE_ACCOUNT_ID", cf_account), ("CLOUDFLARE_API_TOKEN", cf_token)) if not v]
+        return _error("Cloudflare", "не заданы %s: добавь их в секреты GitHub (или переменные окружения)" % ", ".join(missing))
+    if mode == "pexels" and not pexels_key:
+        return _error("Pexels", "PEXELS_API_KEY не задан: добавь ключ в секреты GitHub (или переменную окружения)")
     token, chat_id = "", 0
     if send:  # проверяем заранее, чтобы не тратить минуты и квоту модели впустую
         try:
@@ -290,8 +305,15 @@ def _cmd_make_video(cfg: Config, topic: str, provider_arg: Optional[str], model_
         article = wiki.fetch_article(topic, max_chars=cfg.script.max_source_chars)
         client = _make_llm(cfg, provider, model)
         engine = _make_engine(engine_name or cfg.tts.engine, cfg)
+        if mode == "flux":
+            source = visuals_mod.flux_source(cf_account, cf_token, out.parent / "work" / "images",
+                                             cfg.visuals.image_style, cfg.visuals.flux_steps)
+        elif mode == "pexels":
+            source = visuals_mod.pexels_source(pexels_key, out.parent / "work" / "stock")
+        else:
+            source = None
         started = time.time()
-        result = pipeline.make_video(article, client, engine, cfg, out)
+        result = pipeline.make_video(article, client, engine, cfg, out, visuals=source)
         seconds = time.time() - started
     except (ValueError, RuntimeError, OSError) as exc:
         return _error("make-video", str(exc))
@@ -300,10 +322,13 @@ def _cmd_make_video(cfg: Config, topic: str, provider_arg: Optional[str], model_
     print("Видео готово: %s" % out)
     print("Длительность: %.1f с, слов: %d, попыток по длине: %d, факты подтверждены: %d из %d, модель: %s, время: %.0f с"
           % (result.duration, result.words, result.tries, result.gen.verified, result.gen.total, client.label, seconds))
+    if result.total_scenes:
+        print("Фон: %s в %d из %d сцен" % (result.visual_label or "стоковое видео", result.stock_scenes, result.total_scenes))
     if send:
         try:
             telegram.send_video(token, chat_id, out, caption=pipeline.format_caption(result, client.label, cfg.tts.voice))
-            telegram.send_message(token, chat_id, scriptgen.format_script_message(result.gen, article, client.label, seconds))
+            telegram.send_message(token, chat_id, scriptgen.format_script_message(
+                result.gen, article, client.label, seconds, credits=result.credits))
         except (telegram.TelegramError, ValueError) as exc:
             return _error("Telegram", str(exc))
         print("Видео и сценарий отправлены в Telegram.")
@@ -328,7 +353,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "script-demo":
         return _cmd_script_demo(cfg, args.topic or ["Рукопись Войнича"], args.provider, args.model, args.send_telegram)
     if args.command == "make-video":
-        return _cmd_make_video(cfg, args.topic, args.provider, args.model, args.engine, args.out, args.send_telegram)
+        return _cmd_make_video(cfg, args.topic, args.provider, args.model, args.engine, args.out, args.send_telegram,
+                               args.visuals)
     if args.command == "voice-samples":
         return _cmd_voice_samples(cfg, args.engine, args.out_dir, args.send_telegram)
     return _cmd_status(cfg)

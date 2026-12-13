@@ -9,7 +9,7 @@ from __future__ import annotations
 import difflib
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable, List, Optional
 
 from vixo.narration import check_speakable
@@ -31,6 +31,7 @@ class Script:
     title: str
     sentences: List[str]
     claims: List[Claim]
+    visuals: List[str] = field(default_factory=list)  # запрос для стокового видео на каждую фразу
 
 
 @dataclass
@@ -65,7 +66,24 @@ def quote_supported(source: str, quote: str, min_chars: int = 20, min_ratio: flo
 
 # ---------- разбор и проверка ----------
 
-def parse_script(raw: str) -> Script:
+def clean_query(raw: object) -> str:
+    """Запрос для стокового поиска: короткая английская фраза без знаков препинания (не больше 6 слов)."""
+    if not isinstance(raw, str):
+        return ""
+    return " ".join(re.sub(r"[^A-Za-z0-9 ]+", " ", raw).lower().split()[:6])
+
+
+
+def clean_image_prompt(raw: object) -> str:
+    """Описание картинки для ИИ: английский текст до 40 слов, без знаков, кроме запятых."""
+    if not isinstance(raw, str):
+        return ""
+    text = " ".join(re.sub(r"[^A-Za-z0-9 ,'\-]+", " ", raw).split())
+    text = re.sub(r"\s+,", ",", text)
+    return " ".join(text.split()[:40]).strip(" ,")
+
+
+def parse_script(raw: str, visual_kind: str = "stock") -> Script:
     text = raw.strip()
     fenced = re.match(r"^```(?:json)?\s*(.*?)\s*```$", text, re.S)
     if fenced:
@@ -88,10 +106,15 @@ def parse_script(raw: str) -> Script:
         if isinstance(item, dict) and isinstance(item.get("fact"), str) and isinstance(item.get("quote"), str)
     ]
     title = data.get("title")
+    raw_visuals = data.get("visuals")
+    cleaner = clean_image_prompt if visual_kind == "image" else clean_query
+    queries = [cleaner(v) for v in raw_visuals] if isinstance(raw_visuals, list) else []
+    queries = (queries + [""] * len(sentences))[:len(sentences)]  # по запросу на каждую фразу
     return Script(
         title.strip() if isinstance(title, str) and title.strip() else "Без названия",
         [" ".join(s.split()) for s in sentences],
         claims,
+        queries,
     )
 
 
@@ -138,7 +161,26 @@ def validate_script(script: Script, source: str, min_words: int, max_words: int,
 
 # ---------- запрос к модели ----------
 
-def build_prompt(article: Article, min_words: int, max_words: int, problems: Optional[List[str]] = None) -> str:
+_STOCK_RULE = (
+    "- В поле visuals для КАЖДОЙ фразы (столько же элементов, сколько в sentences) напиши запрос для поиска "
+    "стокового видео на английском, 2-4 слова: конкретная картинка, которую можно снять на камеру "
+    "(например: crowd dancing street, old coins close up, dark forest fog). "
+    "Без имён людей и названий мест."
+)
+_IMAGE_RULE = (
+    "- В поле visuals для КАЖДОЙ фразы (столько же элементов, сколько в sentences) опиши картинку-иллюстрацию "
+    "на английском, 10-25 слов: что изображено, обстановка, время суток, настроение (например: a crowd of dancers "
+    "in a medieval street at night, torches, fog, dramatic light). Картинка без текста, надписей и логотипов, без "
+    "узнаваемых реальных людей; предпочитай общий или средний план, не крупные лица."
+)
+
+
+def _visuals_rule(visual_kind: str) -> str:
+    return _IMAGE_RULE if visual_kind == "image" else _STOCK_RULE
+
+
+def build_prompt(article: Article, min_words: int, max_words: int, problems: Optional[List[str]] = None,
+                 visual_kind: str = "stock") -> str:
     prompt = (
         "Ты автор вирусных коротких видео (YouTube Shorts) на русском языке. Цель: зритель досматривает ролик до конца "
         "и хочет посмотреть ещё.\n"
@@ -167,13 +209,15 @@ def build_prompt(article: Article, min_words: int, max_words: int, problems: Opt
         "- В поле claims перечисли 4-8 главных фактов ролика (хук тоже). Для каждого в поле quote дословно скопируй из "
         "ИСТОЧНИКА фрагмент (25-200 знаков), на котором факт основан: копируй его символ в символ, без изменений. "
         "Если подходящего фрагмента в ИСТОЧНИКЕ нет, не используй этот факт.\n"
-        "- В поле title напиши короткий цепляющий, но честный заголовок до 60 знаков.\n\n"
+        "- В поле title напиши короткий цепляющий, но честный заголовок до 60 знаков.\n"
+        "%(visuals_rule)s\n\n"
         "Ответь одним JSON-объектом строго такого вида:\n"
         '{"title": "заголовок", "sentences": ["хук", "фраза 2", "последняя фраза-вопрос"], '
+        '"visuals": ["запрос для хука", "запрос для фразы 2", "запрос для последней фразы"], '
         '"claims": [{"fact": "факт своими словами", "quote": "дословная цитата из источника"}]}\n\n'
         "ИСТОЧНИК (%(url)s):\n%(text)s\n"
     ) % {"title": article.title, "min": min_words, "max": max_words, "url": article.url, "text": article.text,
-         "smin": max(1, min_words // 8), "smax": max(2, max_words // 7)}
+         "smin": max(1, min_words // 8), "smax": max(2, max_words // 7), "visuals_rule": _visuals_rule(visual_kind)}
     if problems:
         prompt += "\nИсправь ошибки прошлой попытки:\n" + "\n".join("- " + p for p in problems) + "\n"
     return prompt
@@ -186,14 +230,15 @@ def generate_script(
     max_words: int,
     min_ratio: float,
     max_attempts: int = 3,
+    visual_kind: str = "stock",
 ) -> GenResult:
     """Просит модель написать сценарий; при ошибках возвращает ей список замечаний и пробует снова."""
     problems: Optional[List[str]] = None
     last: List[str] = []
     for attempt in range(1, max_attempts + 1):
-        raw = llm(build_prompt(article, min_words, max_words, problems))  # ошибки связи с моделью не повторяем
+        raw = llm(build_prompt(article, min_words, max_words, problems, visual_kind))  # ошибки связи с моделью не повторяем
         try:
-            script = parse_script(raw)
+            script = parse_script(raw, visual_kind)
         except ScriptError as exc:
             last = [str(exc)]
             problems = last
@@ -209,7 +254,8 @@ def generate_script(
 
 # ---------- сообщение в Telegram ----------
 
-def format_script_message(result: GenResult, article: Article, model: str, seconds: float) -> str:
+def format_script_message(result: GenResult, article: Article, model: str, seconds: float,
+                          credits: Optional[List[str]] = None) -> str:
     script = result.script
     words = len(" ".join(script.sentences).split())
     head = "Сценарий (тест, Этап 3)\nТема: %s\nЗаголовок: %s\n\n" % (article.title, script.title)
@@ -218,6 +264,8 @@ def format_script_message(result: GenResult, article: Article, model: str, secon
         "Источник: %s\nМодель: %s, попыток: %d, время: %.0f с"
         % (words, result.verified, result.total, article.url, model, result.attempts, seconds)
     )
+    if credits:
+        foot += "\nКадры: " + "; ".join(credits)
     body = "\n".join(script.sentences)
     budget = 4096 - len(head) - len(foot)
     if len(body) > budget:

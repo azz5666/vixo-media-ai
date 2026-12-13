@@ -75,3 +75,161 @@ def test_wav_is_converted_to_an_m4a_container_telegram_accepts(tmp_path):
 def test_converting_a_missing_wav_is_a_render_error(tmp_path):
     with pytest.raises(render.RenderError):
         render.to_m4a(tmp_path / "nope.wav", tmp_path / "x.m4a")
+
+
+# ---------- сцены с видеоклипами ----------
+
+import subprocess  # noqa: E402
+
+from vixo import scenes as scenes_mod  # noqa: E402
+from vixo.narration import Segment  # noqa: E402
+
+
+def make_test_clip(path, size, seconds, fps=10):
+    subprocess.run(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi",
+         "-i", "testsrc2=size=%s:rate=%d:duration=%s" % (size, fps, seconds),
+         "-c:v", "libx264", "-pix_fmt", "yuv420p", str(path)],
+        check=True,
+    )
+    return path
+
+
+def frame_count(path):
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
+         "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", str(path)],
+        capture_output=True, text=True, check=True,
+    ).stdout
+    return int(out.strip())
+
+
+@needs_ffmpeg
+def test_horizontal_clip_is_cropped_to_the_vertical_frame_with_the_exact_frame_count(tmp_path):
+    src = make_test_clip(tmp_path / "wide.mp4", "320x180", 3)
+    out = render.render_scene(src, 25, tmp_path / "s.mp4", 90, 160, 10, background=None)
+    info = render.probe(out)
+    assert (info["width"], info["height"]) == (90, 160)
+    assert frame_count(out) == 25
+
+
+@needs_ffmpeg
+def test_short_clip_is_looped_to_fill_a_longer_scene(tmp_path):
+    src = make_test_clip(tmp_path / "short.mp4", "180x320", 1)  # 10 кадров
+    out = render.render_scene(src, 35, tmp_path / "s.mp4", 90, 160, 10, background=None)
+    assert frame_count(out) == 35
+
+
+@needs_ffmpeg
+def test_scene_without_a_clip_falls_back_to_the_gradient(tmp_path):
+    bg = render.make_background(tmp_path / "bg.png", 90, 160)
+    out = render.render_scene(None, 12, tmp_path / "s.mp4", 90, 160, 10, background=bg)
+    info = render.probe(out)
+    assert (info["width"], info["height"]) == (90, 160)
+    assert frame_count(out) == 12
+
+
+@needs_ffmpeg
+def test_full_render_with_scenes_matches_the_audio_length(tmp_path):
+    """Ловит: рассинхрон картинки и звука после склейки сцен."""
+    wav = tmp_path / "n.wav"
+    segments = build_narration(["Первая короткая фраза.", "Вторая фраза чуть длиннее.", "Третья."], ToneEngine(), wav)
+    seconds = render.wav_seconds(wav)
+    plan = scenes_mod.plan_scenes(segments, ["a", "b", "c"], total=seconds)
+    ass = tmp_path / "subs.ass"
+    ass.write_text(subtitles.to_ass(subtitles.make_captions(segments, 3), 90, 160), encoding="utf-8")
+    clip_a = make_test_clip(tmp_path / "a.mp4", "180x320", 5)
+    clip_b = make_test_clip(tmp_path / "b.mp4", "320x180", 5)
+    out = render.render_with_scenes(wav, ass, plan, [clip_a, None, clip_b], tmp_path / "out.mp4", 90, 160, 10)
+    info = render.probe(out)
+    assert (info["width"], info["height"]) == (90, 160)
+    assert info["has_audio"] is True
+    assert info["duration"] == pytest.approx(seconds, abs=0.3)
+    assert abs(frame_count(out) - round(seconds * 10)) <= 1
+
+
+def test_scene_and_clip_lists_of_different_length_are_rejected(tmp_path):
+    """Ловит: сдвиг роликов относительно фраз, если списки разной длины."""
+    wav = tmp_path / "n.wav"
+    segments = build_narration(["Первая фраза.", "Вторая фраза?"], ToneEngine(), wav)
+    plan = scenes_mod.plan_scenes(segments, ["a", "b"], total=render.wav_seconds(wav))
+    ass = tmp_path / "subs.ass"
+    ass.write_text(subtitles.to_ass([], 90, 160), encoding="utf-8")
+    with pytest.raises(render.RenderError, match="не совпадает"):
+        render.render_with_scenes(wav, ass, plan, [None], tmp_path / "out.mp4", 90, 160, 10)
+
+
+# ---------- картинки со сдвигом и приближением ----------
+
+def make_test_image(path, size="200x200"):
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi",
+                    "-i", "testsrc2=size=%s:rate=1:duration=1" % size, "-frames:v", "1", str(path)], check=True)
+    return path
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("motion", [0, 1, 2, 3])
+def test_image_scene_has_exact_size_and_frames_for_every_motion(tmp_path, motion):
+    """Ловит: сбой одного из четырёх вариантов движения камеры (приближение, отдаление, сдвиги)."""
+    img = make_test_image(tmp_path / "pic.png")
+    out = render.render_scene(img, 30, tmp_path / "s.mp4", 90, 160, 10, background=None, motion=motion)
+    info = render.probe(out)
+    assert (info["width"], info["height"]) == (90, 160)
+    assert frame_count(out) == 30
+
+
+def gray_frame(video, seconds, width=90, height=160):
+    """Кадр в оттенках серого как сырые байты: по ним можно честно измерить, насколько картинка изменилась."""
+    return subprocess.run(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", str(seconds), "-i", str(video), "-frames:v", "1",
+         "-f", "rawvideo", "-pix_fmt", "gray", "-s", "%dx%d" % (width, height), "-"],
+        capture_output=True, check=True,
+    ).stdout
+
+
+def mean_abs_diff(a, b):
+    assert len(a) == len(b) and a
+    return sum(abs(x - y) for x, y in zip(a, b)) / len(a)
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("motion", [0, 1, 2, 3])
+def test_every_camera_motion_really_moves_the_picture(tmp_path, motion):
+    """Ловит: «движение», которое на деле стоит на месте (разницу от сжатия видео отсекает порог)."""
+    img = make_test_image(tmp_path / "pic.png")
+    out = render.render_scene(img, 30, tmp_path / "s.mp4", 90, 160, 10, background=None, motion=motion)
+    assert mean_abs_diff(gray_frame(out, 0), gray_frame(out, 2.8)) > 4.0
+
+
+@needs_ffmpeg
+def test_a_still_video_clip_does_not_trip_the_motion_threshold(tmp_path):
+    """Контроль порога: неподвижная картинка без движения камеры должна давать малую разницу."""
+    still = tmp_path / "still.mp4"
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-loop", "1", "-framerate", "10", "-i",
+                    str(make_test_image(tmp_path / "pic.png")), "-t", "3", "-vf", "scale=90:160", "-c:v", "libx264",
+                    "-pix_fmt", "yuv420p", str(still)], check=True)
+    assert mean_abs_diff(gray_frame(still, 0), gray_frame(still, 2.8)) < 4.0
+
+
+@needs_ffmpeg
+def test_wide_picture_is_covered_not_stretched(tmp_path):
+    img = make_test_image(tmp_path / "wide.png", size="320x180")
+    out = render.render_scene(img, 10, tmp_path / "s.mp4", 90, 160, 10, background=None, motion=2)
+    assert (render.probe(out)["width"], render.probe(out)["height"]) == (90, 160)
+
+
+@needs_ffmpeg
+def test_full_render_mixes_pictures_and_video_clips(tmp_path):
+    wav = tmp_path / "n.wav"
+    segments = build_narration(["Первая короткая фраза.", "Вторая фраза чуть длиннее.", "Третья?"], ToneEngine(), wav)
+    seconds = render.wav_seconds(wav)
+    plan = scenes_mod.plan_scenes(segments, ["a", "b", "c"], total=seconds)
+    ass = tmp_path / "subs.ass"
+    ass.write_text(subtitles.to_ass(subtitles.make_captions(segments, 3), 90, 160), encoding="utf-8")
+    img = make_test_image(tmp_path / "pic.jpg")
+    clip = make_test_clip(tmp_path / "a.mp4", "180x320", 5)
+    out = render.render_with_scenes(wav, ass, plan, [img, clip, img], tmp_path / "out.mp4", 90, 160, 10)
+    info = render.probe(out)
+    assert (info["width"], info["height"]) == (90, 160)
+    assert info["duration"] == pytest.approx(seconds, abs=0.3)
+    assert abs(frame_count(out) - round(seconds * 10)) <= 1

@@ -61,6 +61,13 @@ class ScriptConfig:
 
 
 @dataclass
+class VisualsConfig:
+    # единый стиль всех ИИ-картинок ролика; «no text» нужно, потому что модель плохо рисует буквы
+    image_style: str = "dark cinematic digital painting, dramatic lighting, rich detail, vertical composition, no text, no watermark"
+    flux_steps: int = 4  # у FLUX schnell от 1 до 8 шагов; 4 - быстро и достаточно качественно
+
+
+@dataclass
 class TTSConfig:
     engine: str = "silero"
     model: str = "v5_ru"
@@ -87,6 +94,7 @@ class Config:
     budget: BudgetConfig = field(default_factory=BudgetConfig)
     llm: LLMConfig = field(default_factory=LLMConfig)
     script: ScriptConfig = field(default_factory=ScriptConfig)
+    visuals: VisualsConfig = field(default_factory=VisualsConfig)
     tts: TTSConfig = field(default_factory=TTSConfig)
     paths: PathsConfig = field(default_factory=PathsConfig)
     topics: List[str] = field(default_factory=_default_topics)
@@ -105,6 +113,7 @@ _SECTIONS = {
     "budget": BudgetConfig,
     "llm": LLMConfig,
     "script": ScriptConfig,
+    "visuals": VisualsConfig,
     "tts": TTSConfig,
     "paths": PathsConfig,
 }
@@ -170,6 +179,10 @@ def _validate(cfg: Config) -> None:
         raise ConfigError("script.max_attempts: должно быть минимум 1")
     if sc.max_source_chars < 500:
         raise ConfigError("script.max_source_chars: минимум 500 знаков")
+    if not cfg.visuals.image_style.strip():
+        raise ConfigError("visuals.image_style: не может быть пустым")
+    if not 1 <= cfg.visuals.flux_steps <= 8:
+        raise ConfigError("visuals.flux_steps: от 1 до 8")
     if cfg.llm.timeout_seconds < 10:
         raise ConfigError("llm.timeout_seconds: минимум 10 секунд")
     if not cfg.channel.language.strip():

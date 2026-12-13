@@ -442,3 +442,131 @@ def test_make_video_reports_pipeline_failures_as_errors(tmp_path, monkeypatch, c
     monkeypatch.setattr(wiki, "fetch_article", not_found)
     assert main(["--config", str(cfg), "make-video", "--model", "m", "--topic", "абвгд"]) == 1
     assert "не найдена" in capsys.readouterr().err
+
+
+# ---------- make-video: стоковый фон ----------
+
+def test_make_video_with_pexels_needs_the_key_before_any_work(tmp_path, monkeypatch, capsys):
+    from vixo import wiki
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    monkeypatch.delenv("PEXELS_API_KEY", raising=False)
+    monkeypatch.setattr(wiki, "fetch_article", lambda *a, **kw: (_ for _ in ()).throw(AssertionError("рано")))
+    assert main(["--config", str(cfg), "make-video", "--model", "m", "--visuals", "pexels"]) == 1
+    assert "PEXELS_API_KEY" in capsys.readouterr().err
+
+
+def test_make_video_with_pexels_uses_stock_scenes_and_sends_credits(tmp_path, monkeypatch, capsys):
+    import shutil
+    if shutil.which("ffmpeg") is None:
+        import pytest
+        pytest.skip("нужен ffmpeg")
+    from vixo import visuals as visuals_mod
+    from vixo.visuals import SceneAsset
+
+    class NoClipsVisuals:
+        def assets_for(self, scenes):
+            return [SceneAsset(scene, None, None) for scene in scenes]
+
+        def credits(self, assets):
+            return ["Анна (https://www.pexels.com/@anna)"]
+
+    cfg, sent = _patch_for_make_video(monkeypatch, tmp_path)
+    monkeypatch.setenv("PEXELS_API_KEY", "FAKEPEXELSKEY0123456789abcdefghijklmnopqrstu")
+    seen = {}
+    monkeypatch.setattr(visuals_mod, "pexels_source",
+                        lambda key, cache_dir, default_query="x": seen.update(key=key, cache=str(cache_dir)) or NoClipsVisuals())
+    out = tmp_path / "video.mp4"
+    assert main(["--config", str(cfg), "make-video", "--model", "m", "--engine", "tone", "--visuals", "pexels",
+                 "--out", str(out), "--send-telegram"]) == 0
+    assert seen["key"].startswith("FAKEPEXELS")
+    assert seen["cache"].startswith(str(tmp_path))
+    (chat, path, caption), = sent["video"]
+    assert "Фон: стоковое видео в 0 из" in caption
+    (_chat, text), = sent["text"]
+    assert "Кадры: Анна (https://www.pexels.com/@anna)" in text
+    shown = capsys.readouterr()
+    assert "FAKEPEXELS" not in shown.out + shown.err
+
+
+# ---------- make-video: ИИ-картинки (FLUX через Cloudflare) ----------
+
+CF_ENV = {"CLOUDFLARE_ACCOUNT_ID": "0123456789abcdef0123456789abcdef", "CLOUDFLARE_API_TOKEN": "cfut_FAKE_TOKEN_0123456789abcdef"}
+
+
+def _clear_visual_env(monkeypatch):
+    for name in ("CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "PEXELS_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+
+
+def test_make_video_with_flux_needs_both_cloudflare_secrets_before_any_work(tmp_path, monkeypatch, capsys):
+    from vixo import wiki
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    _clear_visual_env(monkeypatch)
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", CF_ENV["CLOUDFLARE_ACCOUNT_ID"])  # токена нет
+    monkeypatch.setattr(wiki, "fetch_article", lambda *a, **kw: (_ for _ in ()).throw(AssertionError("рано")))
+    assert main(["--config", str(cfg), "make-video", "--model", "m", "--visuals", "flux"]) == 1
+    assert "CLOUDFLARE_API_TOKEN" in capsys.readouterr().err
+
+
+class _NoImages:
+    query_style = "image"
+    scene_label = "ИИ-картинки"
+    default_query = "mysterious scene"
+
+    def assets_for(self, scenes):
+        from vixo.visuals import SceneAsset
+        return [SceneAsset(scene, None, None, "image") for scene in scenes]
+
+    def credits(self, assets):
+        return ["Иллюстрации созданы ИИ: FLUX.1 schnell (Cloudflare Workers AI)"]
+
+
+def test_make_video_with_flux_uses_the_image_source_and_reports_credits(tmp_path, monkeypatch, capsys):
+    import shutil
+    if shutil.which("ffmpeg") is None:
+        import pytest
+        pytest.skip("нужен ffmpeg")
+    from vixo import visuals as visuals_mod
+
+    cfg, sent = _patch_for_make_video(monkeypatch, tmp_path)
+    _clear_visual_env(monkeypatch)
+    for name, value in CF_ENV.items():
+        monkeypatch.setenv(name, value)
+    seen = {}
+    monkeypatch.setattr(visuals_mod, "flux_source",
+                        lambda account, token, cache_dir, style, steps: seen.update(account=account, style=style, steps=steps) or _NoImages())
+    out = tmp_path / "video.mp4"
+    assert main(["--config", str(cfg), "make-video", "--model", "m", "--engine", "tone", "--visuals", "flux",
+                 "--out", str(out), "--send-telegram"]) == 0
+    assert seen["account"] == CF_ENV["CLOUDFLARE_ACCOUNT_ID"]
+    assert "no text" in seen["style"] and seen["steps"] == 4
+    (_chat, _path, caption), = sent["video"]
+    assert "Фон: ИИ-картинки в 0 из" in caption
+    (_chat, text), = sent["text"]
+    assert "Кадры: Иллюстрации созданы ИИ" in text
+    shown = capsys.readouterr()
+    assert CF_ENV["CLOUDFLARE_API_TOKEN"] not in shown.out + shown.err
+
+
+def test_auto_prefers_ai_images_over_stock_footage_when_both_are_configured(tmp_path, monkeypatch):
+    import shutil
+    if shutil.which("ffmpeg") is None:
+        import pytest
+        pytest.skip("нужен ffmpeg")
+    from vixo import visuals as visuals_mod
+
+    cfg, sent = _patch_for_make_video(monkeypatch, tmp_path)
+    _clear_visual_env(monkeypatch)
+    for name, value in CF_ENV.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.setenv("PEXELS_API_KEY", "FAKEPEXELSKEY0123456789abcdefghijklmnopqrstu")
+    used = []
+    monkeypatch.setattr(visuals_mod, "flux_source", lambda *a, **kw: used.append("flux") or _NoImages())
+    monkeypatch.setattr(visuals_mod, "pexels_source", lambda *a, **kw: used.append("pexels") or _NoImages())
+    out = tmp_path / "video.mp4"
+    assert main(["--config", str(cfg), "make-video", "--model", "m", "--engine", "tone", "--out", str(out)]) == 0
+    assert used == ["flux"]
