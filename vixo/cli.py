@@ -53,7 +53,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="фон: flux (ИИ-картинки, нужны ключи Cloudflare), pexels (стоковые видео, нужен PEXELS_API_KEY), "
                          "none (градиент); auto берёт flux, потом pexels, если ключи заданы")
     mv.add_argument("--send-telegram", action="store_true", help="отправить видео и сценарий в Telegram")
-    sub.add_parser("check-secrets", help="проверить, что секреты (ключи) заданы и похожи на правильные; значения не показываются")
+    cs = sub.add_parser("check-secrets", help="проверить, что секреты (ключи) заданы и похожи на правильные; значения не показываются")
+    cs.add_argument("--online", action="store_true", help="дополнительно спросить Telegram, Google и Cloudflare, принимают ли они ключи")
     sub.add_parser("telegram-hello", help="проверка связи: бот напишет тебе в Telegram (токен из TELEGRAM_BOT_TOKEN)")
     return parser
 
@@ -124,8 +125,14 @@ def _error(title: str, message: str) -> int:
     return 1
 
 
-def _cmd_check_secrets() -> int:
+def _cmd_check_secrets(online: bool = False) -> int:
     results = secrets_check.check(os.environ)
+    if online:
+        merged = {r.name: r for r in results}
+        for r in secrets_check.check_online(os.environ):
+            if merged[r.name].ok:  # у неверно заданных остаётся понятное описание формата с длиной
+                merged[r.name] = r
+        results = [merged[name] for name, _required in secrets_check.SPECS]
     print(secrets_check.format_report(results))
     if os.environ.get("GITHUB_ACTIONS") == "true":  # аннотации видны в карточке запуска на странице Actions
         for r in results:
@@ -359,7 +366,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "telegram-hello":
         return _cmd_telegram_hello()
     if args.command == "check-secrets":
-        return _cmd_check_secrets()
+        return _cmd_check_secrets(args.online)
     try:
         cfg = _load(args.config, allow_missing=(args.command == "doctor"))
     except ConfigError as exc:

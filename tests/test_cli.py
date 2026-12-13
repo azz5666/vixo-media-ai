@@ -599,3 +599,19 @@ def test_make_video_rejects_a_malformed_cloudflare_account_id_before_any_work(tm
     assert main(["--config", str(cfg), "make-video", "--model", "m", "--visuals", "flux"]) == 1
     err = capsys.readouterr().err
     assert "CLOUDFLARE_ACCOUNT_ID" in err and "5" in err
+
+
+def test_check_secrets_online_report_has_one_line_per_secret(monkeypatch, capsys, tmp_path):
+    from tests.test_secrets_check import GOOD
+    from vixo import secrets_check
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    for name, value in GOOD.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.setattr(secrets_check, "check_online", lambda env: [
+        secrets_check.SecretResult("GEMINI_API_KEY", False, True, True, "Google не принял ключ (HTTP 400)")])
+    assert main(["--config", str(cfg), "check-secrets", "--online"]) == 1
+    out = capsys.readouterr().out
+    assert out.count("GEMINI_API_KEY") == 1
+    assert "HTTP 400" in out

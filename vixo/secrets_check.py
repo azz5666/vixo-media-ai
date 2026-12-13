@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Mapping
+from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
 
 from vixo import cfimages, telegram
 
@@ -71,3 +71,75 @@ def format_report(results: List[SecretResult]) -> str:
         note = "" if r.required else " (необязательный)"
         lines.append("%s %s%s: %s" % (label, r.name, note, r.detail))
     return "\n".join(lines)
+
+
+# ---------- проверка «вживую»: принимают ли сервисы ключи ----------
+
+_GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1"
+_CF_USER = "https://api.cloudflare.com/client/v4/user/tokens/verify"
+_CF_ACCOUNT = "https://api.cloudflare.com/client/v4/accounts/%s/tokens/verify"
+
+
+def default_get_json(url: str, headers: Dict[str, str]) -> Tuple[int, Any]:
+    from vixo import pexels
+
+    try:
+        return pexels.default_get_json(url, headers, timeout=20.0)
+    except pexels.PexelsError:
+        return 0, {}  # нет связи
+
+
+def _cf_active(status: int, data: Any) -> bool:
+    return status == 200 and isinstance(data, dict) and bool(data.get("success")) \
+        and (data.get("result") or {}).get("status") == "active"
+
+
+def check_online(
+    env: Mapping[str, str],
+    get_json: Optional[Callable[[str, Dict[str, str]], Tuple[int, Any]]] = None,
+    telegram_http: Optional[Callable[..., Any]] = None,
+) -> List[SecretResult]:
+    """Спрашивает сами сервисы, принимают ли они ключи. Пропускает заданные неверно: им незачем уходить в сеть."""
+    fetch = get_json or default_get_json
+    static = {r.name: r for r in check(env)}
+    results: List[SecretResult] = []
+
+    def usable(name: str) -> bool:
+        return static[name].ok and static[name].present
+
+    def skipped(name: str) -> SecretResult:
+        return SecretResult(name, False, True, static[name].present, "не проверялся: секрет не задан или неверного вида")
+
+    # Telegram
+    if usable("TELEGRAM_BOT_TOKEN"):
+        try:
+            username = telegram.get_me(env["TELEGRAM_BOT_TOKEN"].strip(), http=telegram_http).get("username", "?")
+            results.append(SecretResult("TELEGRAM_BOT_TOKEN", True, True, True, "Telegram принял токен, бот @%s отвечает" % username))
+        except telegram.TelegramError as exc:
+            results.append(SecretResult("TELEGRAM_BOT_TOKEN", False, True, True, "Telegram не принял токен: %s" % exc))
+    else:
+        results.append(skipped("TELEGRAM_BOT_TOKEN"))
+    # Gemini
+    if usable("GEMINI_API_KEY"):
+        status, _ = fetch(_GEMINI_URL, {"x-goog-api-key": env["GEMINI_API_KEY"].strip()})
+        ok = status == 200
+        results.append(SecretResult("GEMINI_API_KEY", ok, True, True,
+                                    "Google принял ключ" if ok else "Google не принял ключ (HTTP %d)" % status))
+    else:
+        results.append(skipped("GEMINI_API_KEY"))
+    # Cloudflare: токен пользователя или токен аккаунта
+    if usable("CLOUDFLARE_API_TOKEN"):
+        headers = {"Authorization": "Bearer " + env["CLOUDFLARE_API_TOKEN"].strip()}
+        status, data = fetch(_CF_USER, headers)
+        active = _cf_active(status, data)
+        if not active:
+            account = cfimages.normalize_account_id(env.get("CLOUDFLARE_ACCOUNT_ID"))
+            if account:
+                status, data = fetch(_CF_ACCOUNT % account, headers)
+                active = _cf_active(status, data)
+        results.append(SecretResult("CLOUDFLARE_API_TOKEN", active, True, True,
+                                    "Cloudflare принял токен, он активен" if active
+                                    else "Cloudflare не принял токен (HTTP %d)" % status))
+    else:
+        results.append(skipped("CLOUDFLARE_API_TOKEN"))
+    return results
