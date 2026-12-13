@@ -492,7 +492,7 @@ def test_make_video_with_pexels_uses_stock_scenes_and_sends_credits(tmp_path, mo
 
 # ---------- make-video: ИИ-картинки (FLUX через Cloudflare) ----------
 
-CF_ENV = {"CLOUDFLARE_ACCOUNT_ID": "0123456789abcdef0123456789abcdef", "CLOUDFLARE_API_TOKEN": "cfut_FAKE_TOKEN_0123456789abcdef"}
+CF_ENV = {"CLOUDFLARE_ACCOUNT_ID": "0123456789abcdef0123456789abcdef", "CLOUDFLARE_API_TOKEN": "cfut_FAKE_TOKEN_0123456789abcdefghijklmnopqrstuvwxyz"}
 
 
 def _clear_visual_env(monkeypatch):
@@ -615,3 +615,18 @@ def test_check_secrets_online_report_has_one_line_per_secret(monkeypatch, capsys
     out = capsys.readouterr().out
     assert out.count("GEMINI_API_KEY") == 1
     assert "HTTP 400" in out
+
+
+def test_make_video_rejects_a_malformed_cloudflare_token_before_any_work(tmp_path, monkeypatch, capsys):
+    from vixo import wiki
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    _clear_visual_env(monkeypatch)
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", CF_ENV["CLOUDFLARE_ACCOUNT_ID"])
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "a" * 33)
+    monkeypatch.setattr(wiki, "fetch_article", lambda *a, **kw: (_ for _ in ()).throw(AssertionError("рано")))
+    assert main(["--config", str(cfg), "make-video", "--model", "m", "--visuals", "flux"]) == 1
+    err = capsys.readouterr().err
+    assert "CLOUDFLARE_API_TOKEN" in err and "33" in err
+    assert "a" * 33 not in err

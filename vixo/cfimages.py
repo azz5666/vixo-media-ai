@@ -16,6 +16,7 @@ from typing import Any, Callable, Dict, Optional, Tuple
 
 URL = "https://api.cloudflare.com/client/v4/accounts/%s/ai/run/@cf/black-forest-labs/flux-1-schnell"
 _ACCOUNT = re.compile(r"^[0-9a-f]{32}$")
+_TOKEN = re.compile(r"^[A-Za-z0-9_-]{40,}$")  # настоящие токены Cloudflare: от 40 знаков, без пробелов
 _MIN_IMAGE_BYTES = 2000
 
 
@@ -56,6 +57,14 @@ def normalize_account_id(value: Optional[str]) -> Optional[str]:
     return text if _ACCOUNT.match(text) else None
 
 
+def normalize_token(value: Optional[str]) -> Optional[str]:
+    """Токен из того, что вставили: без пробелов, кавычек и приставки Bearer. Не похожее на токен - None."""
+    text = (value or "").strip(" \t\r\n\"'")
+    if text.lower().startswith("bearer"):
+        text = text[6:].strip(" \t\r\n\"'")
+    return text if _TOKEN.match(text) else None
+
+
 def _first_error(data: Any) -> str:
     errors = data.get("errors") if isinstance(data, dict) else None
     if isinstance(errors, list) and errors and isinstance(errors[0], dict):
@@ -93,12 +102,14 @@ def generate_image(
 ) -> bytes:
     pasted_length = len((account_id or "").strip())
     account_id = normalize_account_id(account_id)
-    token = (token or "").strip()
+    pasted_token_length = len((token or "").strip())
+    token = normalize_token(token)
     if account_id is None:
         raise ImageAuthError("CLOUDFLARE_ACCOUNT_ID не задан или неверен: получено %d знаков, нужно ровно 32 "
                              "(цифры и буквы a-f)" % pasted_length)
-    if not token:
-        raise ImageAuthError("CLOUDFLARE_API_TOKEN не задан")
+    if token is None:
+        raise ImageAuthError("CLOUDFLARE_API_TOKEN не задан или неверен: получено %d знаков; токен - один набор букв, "
+                             "цифр, _ и - длиной от 40 знаков, без пробелов" % pasted_token_length)
 
     def clean(text: str) -> str:
         return text.replace(token, "***")

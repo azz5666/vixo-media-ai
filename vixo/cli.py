@@ -318,6 +318,11 @@ def _cmd_make_video(cfg: Config, topic: str, provider_arg: Optional[str], model_
             return _error("Cloudflare", "CLOUDFLARE_ACCOUNT_ID неверен: получено %d знаков, нужно ровно 32 (цифры и буквы a-f). "
                                          "Проверь значение секрета" % len(cf_account))
         cf_account = account
+        token_ok = cfimages.normalize_token(cf_token)
+        if token_ok is None:
+            return _error("Cloudflare", "CLOUDFLARE_API_TOKEN неверен: получено %d знаков; токен - один набор букв, цифр, _ и - "
+                                         "длиной от 40 знаков, без пробелов. Проверь значение секрета" % len(cf_token))
+        cf_token = token_ok
     if mode == "pexels" and not pexels_key:
         return _error("Pexels", "PEXELS_API_KEY не задан: добавь ключ в секреты GitHub (или переменную окружения)")
     token, chat_id = "", 0

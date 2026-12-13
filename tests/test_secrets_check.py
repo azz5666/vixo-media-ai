@@ -42,14 +42,15 @@ def test_pexels_key_is_optional():
 @pytest.mark.parametrize(
     "name, value",
     [("TELEGRAM_BOT_TOKEN", "not-a-token"), ("TELEGRAM_CHAT_ID", "abc"), ("CLOUDFLARE_ACCOUNT_ID", "a" * 40),
-     ("CLOUDFLARE_ACCOUNT_ID", "https://dash.cloudflare.com/short/home")],
+     ("CLOUDFLARE_ACCOUNT_ID", "https://dash.cloudflare.com/short/home"),
+     ("CLOUDFLARE_API_TOKEN", "a" * 33), ("CLOUDFLARE_API_TOKEN", "has space " * 6)],
 )
 def test_malformed_values_are_reported_with_their_length(name, value):
     env = dict(GOOD)
     env[name] = value
     result = by_name(secrets_check.check(env))[name]
     assert not result.ok
-    assert str(len(value)) in result.detail
+    assert str(len(value.strip())) in result.detail  # длина считается после обрезки пробелов по краям
 
 
 def test_account_id_pasted_as_a_link_is_fine():
@@ -96,6 +97,12 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 CF_USER = "https://api.cloudflare.com/client/v4/user/tokens/verify"
 CF_ACCOUNT = "https://api.cloudflare.com/client/v4/accounts/%s/tokens/verify" % GOOD["CLOUDFLARE_ACCOUNT_ID"]
 ACTIVE = (200, {"success": True, "result": {"status": "active"}})
+
+
+def test_online_failure_for_cloudflare_mentions_the_secret_length():
+    net = FakeNet({GEMINI_URL: (200, {}), CF_USER: (400, {}), CF_ACCOUNT: (400, {})})
+    results = by_name(secrets_check.check_online(GOOD, get_json=net, telegram_http=tg_http()))
+    assert str(len(GOOD["CLOUDFLARE_API_TOKEN"])) in results["CLOUDFLARE_API_TOKEN"].detail
 
 
 def test_online_check_passes_when_all_services_accept_the_keys():

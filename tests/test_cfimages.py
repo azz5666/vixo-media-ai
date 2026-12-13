@@ -154,3 +154,26 @@ def test_stray_slashes_and_quotes_around_the_account_id_are_ignored(pasted):
 def test_a_stray_hex_character_cannot_be_guessed_away():
     assert cfimages.normalize_account_id(ACCOUNT + "a") is None
     assert cfimages.normalize_account_id("a" + ACCOUNT) is None
+
+
+# ---------- вид токена ----------
+
+@pytest.mark.parametrize("pasted", [TOKEN, "  %s\n" % TOKEN, '"%s"' % TOKEN, "Bearer " + TOKEN, "bearer  " + TOKEN])
+def test_token_pasted_with_quotes_spaces_or_a_bearer_prefix_is_cleaned(pasted):
+    assert cfimages.normalize_token(pasted) == TOKEN
+
+
+@pytest.mark.parametrize("wrong", ["", "short", "a" * 33, "a" * 39, "has space " * 6, "токен" * 10, "a" * 45 + "!"])
+def test_values_that_cannot_be_a_cloudflare_token_are_rejected(wrong):
+    """Ловит: чужое значение в секрете (например, Account ID или ссылка) - Cloudflare ответит невнятным HTTP 400."""
+    assert cfimages.normalize_token(wrong) is None
+
+
+def test_malformed_token_error_reports_the_length_but_never_the_value():
+    pasted = "a" * 33
+    post = FakePost([ok()])
+    with pytest.raises(ImageAuthError) as info:
+        generate(post, token=pasted)
+    assert "33" in str(info.value) and "CLOUDFLARE_API_TOKEN" in str(info.value)
+    assert pasted not in str(info.value)
+    assert post.calls == []

@@ -40,6 +40,9 @@ def _validate(name: str, value: str) -> str:
     elif name == "CLOUDFLARE_ACCOUNT_ID":
         if cfimages.normalize_account_id(value) is None:
             return "неверный вид (нужно ровно 32 цифры и буквы a-f; можно вставить и ссылку из адресной строки)"
+    elif name == "CLOUDFLARE_API_TOKEN":
+        if cfimages.normalize_token(value) is None:
+            return "неверный вид (один набор букв, цифр, _ и - длиной от 40 знаков, без пробелов)"
     elif len(value) < 20:
         return "слишком короткий для ключа"
     return ""
@@ -129,7 +132,7 @@ def check_online(
         results.append(skipped("GEMINI_API_KEY"))
     # Cloudflare: токен пользователя или токен аккаунта
     if usable("CLOUDFLARE_API_TOKEN"):
-        headers = {"Authorization": "Bearer " + env["CLOUDFLARE_API_TOKEN"].strip()}
+        headers = {"Authorization": "Bearer " + (cfimages.normalize_token(env["CLOUDFLARE_API_TOKEN"]) or "")}
         status, data = fetch(_CF_USER, headers)
         active = _cf_active(status, data)
         if not active:
@@ -139,7 +142,8 @@ def check_online(
                 active = _cf_active(status, data)
         results.append(SecretResult("CLOUDFLARE_API_TOKEN", active, True, True,
                                     "Cloudflare принял токен, он активен" if active
-                                    else "Cloudflare не принял токен (HTTP %d)" % status))
+                                    else "Cloudflare не принял токен (HTTP %d), в секрете %d знаков"
+                                    % (status, len(env["CLOUDFLARE_API_TOKEN"].strip()))))
     else:
         results.append(skipped("CLOUDFLARE_API_TOKEN"))
     return results
