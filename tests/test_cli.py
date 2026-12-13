@@ -1,6 +1,8 @@
 import json
 import sqlite3
 
+import pytest
+
 from vixo import db
 from vixo.cli import main
 
@@ -672,3 +674,122 @@ def test_make_video_rejects_a_malformed_cloudflare_token_before_any_work(tmp_pat
     err = capsys.readouterr().err
     assert "CLOUDFLARE_API_TOKEN" in err and "33" in err
     assert "a" * 33 not in err
+
+
+# ---------- make-video --format kids ----------
+
+KIDS_LINES = [
+    "Солнышко встало, и зайка проснулся рано.",
+    "Зайка морковку нашёл у зелёной реки.",
+    "Весело, весело, пляшем мы вместе!",
+    "Ёжик с красным яблоком шагает по тропинке.",
+    "Мишка медовый горшочек несёт для друзей.",
+    "Весело, весело, пляшем мы вместе!",
+    "Рыжая лисичка машет пушистым хвостиком.",
+    "Белочка шишки на ёлке считает вслух.",
+    "Весело, весело, пляшем мы вместе!",
+    "Птички над домиком звонкую песенку поют.",
+    "Котик на тёплом солнышке тихо мурлычет.",
+    "Весело, весело, пляшем мы вместе!",
+]
+
+
+class _KidsClient:
+    label = "fake-kids-model"
+
+    def __init__(self):
+        self.prompts = []
+
+    def generate_json(self, prompt):
+        self.prompts.append(prompt)
+        return json.dumps({"title": "Весёлый лес", "sentences": KIDS_LINES,
+                           "visuals": ["A cute bunny in a sunny meadow, bright pastel colors"] * len(KIDS_LINES)},
+                          ensure_ascii=False)
+
+
+def _never_wikipedia(monkeypatch):
+    from vixo import wiki
+    monkeypatch.setattr(wiki, "fetch_article", lambda *a, **kw: (_ for _ in ()).throw(AssertionError("Википедия не нужна")))
+
+
+def test_kids_format_makes_a_rhyme_without_wikipedia_and_sends_it(tmp_path, monkeypatch, capsys):
+    import shutil
+    if shutil.which("ffmpeg") is None:
+        import pytest
+        pytest.skip("нужен ffmpeg")
+    from vixo import cli, kids, visuals as visuals_mod
+    from vixo.config import config_from_dict
+
+    cfg, sent = _patch_for_make_video(monkeypatch, tmp_path)
+    _never_wikipedia(monkeypatch)
+    client = _KidsClient()
+    monkeypatch.setattr(cli, "_make_llm", lambda config, provider, model: client)
+    _clear_visual_env(monkeypatch)
+    for name, value in CF_ENV.items():
+        monkeypatch.setenv(name, value)
+    seen = {}
+    monkeypatch.setattr(visuals_mod, "flux_source",
+                        lambda account, token, cache_dir, style, steps: seen.update(style=style) or _OnePicture(_real_picture(tmp_path)))
+    out = tmp_path / "video.mp4"
+    assert main(["--config", str(cfg), "make-video", "--format", "kids", "--model", "m", "--engine", "tone", "--visuals", "flux",
+                 "--topic", "  Считаем   зверят\n", "--out", str(out), "--send-telegram"]) == 0
+    assert seen["style"] == config_from_dict({}).kids.image_style  # мультяшный стиль детского режима, а не стиль историй
+    assert "Считаем зверят" in client.prompts[0]
+    (_chat, _path, caption), = sent["video"]
+    assert "Тема: Считаем зверят" in caption and "Весёлый лес" in caption
+    assert "Факты подтверждены" not in caption and "Источник:" not in caption
+    assert "отметить «для детей»" in caption
+    (_chat2, text), = sent["text"]
+    assert text.startswith("Стишок для малышей (проба)") and "Зайка морковку нашёл у зелёной реки." in text
+    shown = capsys.readouterr()
+    assert "факты подтверждены" not in (shown.out + shown.err).lower()
+    assert "Видео готово" in shown.out
+    assert CF_ENV["CLOUDFLARE_API_TOKEN"] not in shown.out + shown.err
+
+
+@pytest.mark.parametrize("topic_args", [["--topic", ""], ["--topic", "   \n "], []])
+def test_kids_format_without_a_topic_is_a_clear_error_before_any_work(tmp_path, monkeypatch, capsys, topic_args):
+    """Ловит: детский ролик про «Танцевальную эпидемию» (тема по умолчанию для историй) или падение где-то глубоко."""
+    from vixo import cli, visuals as visuals_mod
+
+    cfg, sent = _patch_for_make_video(monkeypatch, tmp_path)
+    _never_wikipedia(monkeypatch)
+    monkeypatch.setattr(cli, "_make_llm", lambda *a, **kw: (_ for _ in ()).throw(AssertionError("рано")))
+    monkeypatch.setattr(visuals_mod, "flux_source", lambda *a, **kw: (_ for _ in ()).throw(AssertionError("рано")))
+    _clear_visual_env(monkeypatch)
+    for name, value in CF_ENV.items():
+        monkeypatch.setenv(name, value)
+    assert main(["--config", str(cfg), "make-video", "--format", "kids", "--model", "m", "--send-telegram"] + topic_args) == 1
+    assert "Тема" in capsys.readouterr().err
+    assert sent == {"video": [], "text": []}
+
+
+@pytest.mark.parametrize("mode", ["pexels", "none"])
+def test_kids_format_needs_ai_pictures_and_says_so_before_any_work(tmp_path, monkeypatch, capsys, mode):
+    cfg, sent = _patch_for_make_video(monkeypatch, tmp_path)
+    _never_wikipedia(monkeypatch)
+    _clear_visual_env(monkeypatch)
+    monkeypatch.setenv("PEXELS_API_KEY", "pexels-fake-key")
+    assert main(["--config", str(cfg), "make-video", "--format", "kids", "--model", "m", "--visuals", mode,
+                 "--topic", "Считаем зверят", "--send-telegram"]) == 1
+    assert "ИИ-картин" in capsys.readouterr().err
+    assert sent == {"video": [], "text": []}
+
+
+def test_stories_format_still_defaults_to_the_old_topic(tmp_path, monkeypatch, capsys):
+    from vixo import wiki
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    _clear_visual_env(monkeypatch)
+    asked = []
+    monkeypatch.setattr(wiki, "fetch_article", lambda topic, **kw: asked.append(topic) or (_ for _ in ()).throw(RuntimeError("стоп")))
+    assert main(["--config", str(cfg), "make-video", "--model", "m"]) == 1
+    assert asked == ["Танцевальная эпидемия 1518 года"]
+
+
+def test_an_unknown_format_is_rejected_by_the_parser(tmp_path, capsys):
+    cfg = make_config(tmp_path)
+    with pytest.raises(SystemExit) as stop:
+        main(["--config", str(cfg), "make-video", "--format", "adult"])
+    assert stop.value.code == 2

@@ -1,12 +1,20 @@
 name: Make video
 
 # Собирает ролик целиком: статья Википедии -> сценарий (Gemini) -> озвучка Silero -> ИИ-картинки FLUX (Cloudflare) -> субтитры -> видео 9:16.
-# Видео и сценарий приходят в Telegram. Запускается вручную: вкладка Actions -> Make video -> Run workflow.
+# Формат kids: вместо статьи - стишок-песенка для малышей на заданную тему, мультяшные картинки и тихая музыка.
+# Видео и сценарий (или стишок) приходят в Telegram. Запускается вручную: вкладка Actions -> Make video -> Run workflow.
 on:
   workflow_dispatch:
     inputs:
+      format:
+        description: "Формат: stories (истории с фактами) или kids (детский стишок)"
+        type: choice
+        options:
+          - stories
+          - kids
+        default: stories
       topic:
-        description: "Тема: название статьи русской Википедии"
+        description: "Тема: статья Википедии (истории) или тема стишка (детский)"
         required: true
         default: "Танцевальная эпидемия 1518 года"
       model:
@@ -38,6 +46,7 @@ jobs:
       - name: Собрать ролик и отправить в Telegram
         env:
           TOPIC: ${{ inputs.topic }}
+          FORMAT: ${{ inputs.format }}
           MODEL: ${{ inputs.model }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
@@ -45,7 +54,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -m vixo make-video --provider gemini --engine silero --visuals flux --model "$MODEL" --topic "$TOPIC" --send-telegram
+        run: python -m vixo make-video --provider gemini --engine silero --visuals flux --format "$FORMAT" --model "$MODEL" --topic "$TOPIC" --send-telegram
       - name: Сохранить видео на случай, если Telegram не принял
         if: always()
         uses: actions/upload-artifact@v7
