@@ -570,3 +570,32 @@ def test_auto_prefers_ai_images_over_stock_footage_when_both_are_configured(tmp_
     out = tmp_path / "video.mp4"
     assert main(["--config", str(cfg), "make-video", "--model", "m", "--engine", "tone", "--out", str(out)]) == 0
     assert used == ["flux"]
+
+
+def test_check_secrets_command_prints_lengths_not_values(monkeypatch, capsys, tmp_path):
+    from tests.test_secrets_check import GOOD
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    for name, value in GOOD.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "12345")  # заведомо неверный
+    assert main(["--config", str(cfg), "check-secrets"]) == 1
+    shown = capsys.readouterr()
+    assert "CLOUDFLARE_ACCOUNT_ID" in shown.out
+    for value in list(GOOD.values()) + ["12345"]:
+        assert value not in shown.out + shown.err
+
+
+def test_make_video_rejects_a_malformed_cloudflare_account_id_before_any_work(tmp_path, monkeypatch, capsys):
+    from vixo import wiki
+
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text("{}\n", encoding="utf-8")
+    _clear_visual_env(monkeypatch)
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "12345")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", CF_ENV["CLOUDFLARE_API_TOKEN"])
+    monkeypatch.setattr(wiki, "fetch_article", lambda *a, **kw: (_ for _ in ()).throw(AssertionError("рано")))
+    assert main(["--config", str(cfg), "make-video", "--model", "m", "--visuals", "flux"]) == 1
+    err = capsys.readouterr().err
+    assert "CLOUDFLARE_ACCOUNT_ID" in err and "5" in err

@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-from vixo import __version__, db, doctor, llm, narration, pipeline, render, scriptgen, subtitles, telegram, wiki
+from vixo import __version__, cfimages, db, doctor, llm, narration, pipeline, render, scriptgen, secrets_check, subtitles, telegram, wiki
 from vixo import visuals as visuals_mod
 from vixo.demo import DEMO_TEXT, VOICE_SAMPLE_TEXT
 from vixo.silero_engine import SPEAKERS
@@ -53,6 +53,7 @@ def build_parser() -> argparse.ArgumentParser:
                     help="фон: flux (ИИ-картинки, нужны ключи Cloudflare), pexels (стоковые видео, нужен PEXELS_API_KEY), "
                          "none (градиент); auto берёт flux, потом pexels, если ключи заданы")
     mv.add_argument("--send-telegram", action="store_true", help="отправить видео и сценарий в Telegram")
+    sub.add_parser("check-secrets", help="проверить, что секреты (ключи) заданы и похожи на правильные; значения не показываются")
     sub.add_parser("telegram-hello", help="проверка связи: бот напишет тебе в Telegram (токен из TELEGRAM_BOT_TOKEN)")
     return parser
 
@@ -121,6 +122,18 @@ def _error(title: str, message: str) -> int:
         # Аннотация видна в карточке запуска на странице Actions (тексты ошибок не содержат секретов)
         print("::error title=%s::%s" % (_escape_property(title), _escape_data(message)))
     return 1
+
+
+def _cmd_check_secrets() -> int:
+    results = secrets_check.check(os.environ)
+    print(secrets_check.format_report(results))
+    if os.environ.get("GITHUB_ACTIONS") == "true":  # аннотации видны в карточке запуска на странице Actions
+        for r in results:
+            if not r.ok and (r.required or r.present):
+                print("::error title=%s::%s" % (_escape_property(r.name), _escape_data(r.detail)))
+        summary = "; ".join("%s: %s" % (r.name, r.detail) for r in results)
+        print("::notice title=%s::%s" % (_escape_property("Секреты"), _escape_data(summary)))
+    return secrets_check.exit_code(results)
 
 
 def _cmd_telegram_hello() -> int:
@@ -292,6 +305,12 @@ def _cmd_make_video(cfg: Config, topic: str, provider_arg: Optional[str], model_
     if mode == "flux" and not (cf_account and cf_token):
         missing = [n for n, v in (("CLOUDFLARE_ACCOUNT_ID", cf_account), ("CLOUDFLARE_API_TOKEN", cf_token)) if not v]
         return _error("Cloudflare", "не заданы %s: добавь их в секреты GitHub (или переменные окружения)" % ", ".join(missing))
+    if mode == "flux":
+        account = cfimages.normalize_account_id(cf_account)
+        if account is None:
+            return _error("Cloudflare", "CLOUDFLARE_ACCOUNT_ID неверен: получено %d знаков, нужно ровно 32 (цифры и буквы a-f). "
+                                         "Проверь значение секрета" % len(cf_account))
+        cf_account = account
     if mode == "pexels" and not pexels_key:
         return _error("Pexels", "PEXELS_API_KEY не задан: добавь ключ в секреты GitHub (или переменную окружения)")
     token, chat_id = "", 0
@@ -339,6 +358,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "telegram-hello":
         return _cmd_telegram_hello()
+    if args.command == "check-secrets":
+        return _cmd_check_secrets()
     try:
         cfg = _load(args.config, allow_missing=(args.command == "doctor"))
     except ConfigError as exc:

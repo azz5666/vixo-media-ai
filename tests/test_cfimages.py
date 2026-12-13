@@ -111,3 +111,32 @@ def test_token_echoed_by_the_service_is_scrubbed_from_errors():
     with pytest.raises(ImageError) as info:
         generate(FakePost([(400, {"success": False, "errors": [{"message": "bad " + TOKEN}]})]))
     assert TOKEN not in str(info.value)
+
+
+# ---------- терпимость к тому, как вставлен Account ID ----------
+
+@pytest.mark.parametrize(
+    "pasted",
+    [ACCOUNT, ACCOUNT.upper(), "  %s\n" % ACCOUNT, "https://dash.cloudflare.com/%s/home" % ACCOUNT,
+     "dash.cloudflare.com/%s" % ACCOUNT, "https://dash.cloudflare.com/%s" % ACCOUNT.upper()],
+)
+def test_account_id_pasted_with_spaces_uppercase_or_as_a_dashboard_link_is_accepted(pasted):
+    """Ловит: вставили ссылку из адресной строки вместо чистого ID - и вся генерация падает."""
+    assert cfimages.normalize_account_id(pasted) == ACCOUNT
+    post = FakePost([ok()])
+    generate(post, account_id=pasted)
+    assert post.calls[0][0].startswith("https://api.cloudflare.com/client/v4/accounts/%s/ai/run/" % ACCOUNT)
+
+
+@pytest.mark.parametrize("wrong", ["", "abc", ACCOUNT + "0", ACCOUNT[:-1], "../../x", "https://example.com/" + ACCOUNT,
+                                   "dash.cloudflare.com/short/home"])
+def test_other_values_are_not_account_ids(wrong):
+    assert cfimages.normalize_account_id(wrong) is None
+
+
+def test_error_for_a_wrong_account_id_reports_the_length_but_never_the_value():
+    secret_like = "x" * 40
+    with pytest.raises(ImageAuthError) as info:
+        generate(FakePost([ok()]), account_id=secret_like)
+    assert "40" in str(info.value)
+    assert secret_like not in str(info.value)

@@ -47,6 +47,14 @@ def default_post(url: str, payload: dict, headers: Dict[str, str], timeout: floa
         return 0, {}  # нет связи или неверный ответ: считаем временным сбоем
 
 
+def normalize_account_id(value: Optional[str]) -> Optional[str]:
+    """Account ID из того, что вставили: чистый ID, с пробелами, в верхнем регистре или ссылкой из адресной строки."""
+    text = (value or "").strip().lower()
+    if "cloudflare.com/" in text:
+        text = text.split("cloudflare.com/", 1)[1].split("/", 1)[0].split("?", 1)[0]
+    return text if _ACCOUNT.match(text) else None
+
+
 def _first_error(data: Any) -> str:
     errors = data.get("errors") if isinstance(data, dict) else None
     if isinstance(errors, list) and errors and isinstance(errors[0], dict):
@@ -82,10 +90,12 @@ def generate_image(
     retry_delays: Tuple[float, ...] = (2.0, 6.0),
     sleep: Callable[[float], None] = time.sleep,
 ) -> bytes:
-    account_id = (account_id or "").strip()
+    pasted_length = len((account_id or "").strip())
+    account_id = normalize_account_id(account_id)
     token = (token or "").strip()
-    if not _ACCOUNT.match(account_id):
-        raise ImageAuthError("CLOUDFLARE_ACCOUNT_ID не задан или неверен (нужны 32 цифры и буквы a-f)")
+    if account_id is None:
+        raise ImageAuthError("CLOUDFLARE_ACCOUNT_ID не задан или неверен: получено %d знаков, нужно ровно 32 "
+                             "(цифры и буквы a-f)" % pasted_length)
     if not token:
         raise ImageAuthError("CLOUDFLARE_API_TOKEN не задан")
 
