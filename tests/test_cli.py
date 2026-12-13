@@ -653,6 +653,7 @@ def test_check_secrets_online_report_has_one_line_per_secret(monkeypatch, capsys
     cfg.write_text("{}\n", encoding="utf-8")
     for name, value in GOOD.items():
         monkeypatch.setenv(name, value)
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)  # в Actions печатаются ещё и строки ::error/::notice с теми же именами
     monkeypatch.setattr(secrets_check, "check_online", lambda env: [
         secrets_check.SecretResult("GEMINI_API_KEY", False, True, True, "Google не принял ключ (HTTP 400)")])
     assert main(["--config", str(cfg), "check-secrets", "--online"]) == 1
