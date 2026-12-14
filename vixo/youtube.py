@@ -68,6 +68,21 @@ def _error_text(body: bytes) -> str:
     return "нет описания"
 
 
+def _token_shape(value: str) -> str:
+    """Что лежит в YOUTUBE_REFRESH_TOKEN, не раскрывая само значение."""
+    v = (value or "").strip()
+    if v.startswith("1//"):
+        kind = "похоже на refresh token"
+    elif v.startswith("4/"):
+        kind = "это authorization code, а нужен Refresh token (1//...)"
+    elif v.startswith("ya29."):
+        kind = "это access token, а нужен Refresh token (1//...)"
+    else:
+        kind = "не похоже на refresh token (должен начинаться с 1//)"
+    extra = ", внутри есть пробел или перенос строки" if any(c.isspace() for c in v) else ""
+    return "Секрет YOUTUBE_REFRESH_TOKEN: %s, длина %d%s." % (kind, len(v), extra)
+
+
 def access_token(client_id: str, client_secret: str, refresh_token: str, http: Optional[Http] = None) -> str:
     for name, value in (("YOUTUBE_CLIENT_ID", client_id), ("YOUTUBE_CLIENT_SECRET", client_secret),
                         ("YOUTUBE_REFRESH_TOKEN", refresh_token)):
@@ -82,7 +97,8 @@ def access_token(client_id: str, client_secret: str, refresh_token: str, http: O
         hint = ""
         if b"invalid_grant" in data:
             hint = (" Токен отозван или истёк: если приложение в Google Cloud в статусе Testing, "
-                    "токен живёт 7 дней - переведите его в In production и получите токен заново.")
+                    "токен живёт 7 дней - переведите его в In production и получите токен заново. "
+                    + _token_shape(refresh_token))
         raise YouTubeError("Google не выдал доступ (HTTP %d): %s.%s" % (status, _error_text(data), hint))
     token = json.loads(data.decode("utf-8")).get("access_token")
     if not token:
