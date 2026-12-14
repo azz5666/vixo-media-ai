@@ -44,6 +44,8 @@ def test_publish_without_youtube_sends_video_to_telegram(tmp_path):
     env = {"TELEGRAM_BOT_TOKEN": "123456789:AAH_fake-token-for-tests_0123456789abc", "TELEGRAM_CHAT_ID": "42"}
     assert publish.run(EPISODES[0], video, env=env, tg_http=tg) == 0
     assert [c[0] for c in tg.calls] == ["sendVideo"]
+    payload = tg.calls[0][1]
+    assert (payload["width"], payload["height"]) == ("1080", "1920")  # иначе Telegram сплющивает вертикаль
 
 
 def test_publish_with_youtube_sends_only_a_report(tmp_path):

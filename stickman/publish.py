@@ -24,6 +24,17 @@ def _telegram_target(env):
     return token, int(chat)
 
 
+def _video_size(video):
+    """Размер и длительность для Telegram; без ffprobe - стандарт Shorts 1080x1920."""
+    try:
+        from stickman.build import probe
+        info = probe(Path(video))
+        v = next(st for st in info["streams"] if st.get("codec_type") == "video")
+        return int(v["width"]), int(v["height"]), float(info["format"]["duration"])
+    except Exception:
+        return 1080, 1920, None
+
+
 def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None) -> int:
     env = dict(os.environ if env is None else env)
     meta = load_meta(slug)
@@ -54,7 +65,9 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None) -> int:
                                   http=tg_http)
         else:
             caption = ("Эпизод «%s» готов, но не опубликован.\n%s" % (meta["title"], "\n".join(errors)))[:1024]
-            telegram.send_video(token, chat, video, caption=caption, http=tg_http)
+            width, height, duration = _video_size(video)
+            telegram.send_video(token, chat, video, caption=caption, http=tg_http,
+                                width=width, height=height, duration=duration)
     except (telegram.TelegramError, ValueError) as exc:
         print("Telegram: %s" % exc, flush=True)
         return 1

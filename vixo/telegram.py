@@ -143,8 +143,14 @@ def _send_file(token: Optional[str], chat_id: int, method: str, field: str, path
 
 
 def send_video(token: Optional[str], chat_id: int, path: Union[str, Path], caption: str = "",
-               http: Optional[Http] = None) -> Any:
+               http: Optional[Http] = None, width: Optional[int] = None, height: Optional[int] = None,
+               duration: Optional[float] = None) -> Any:
+    # Без width/height Telegram сам угадывает пропорции и часто сплющивает вертикальное видео.
     extra = {"supports_streaming": "true"}
+    if width and height:
+        extra["width"], extra["height"] = str(int(width)), str(int(height))
+    if duration:
+        extra["duration"] = str(int(round(duration)))
     if caption:
         extra["caption"] = caption[:1024]
     return _send_file(token, chat_id, "sendVideo", "video", path, "video/mp4", extra, http)
