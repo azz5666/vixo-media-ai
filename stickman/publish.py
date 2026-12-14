@@ -41,7 +41,8 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None) -> int:
         except (youtube.YouTubeError, ValueError) as exc:
             errors.append("YouTube: %s" % exc)
     else:
-        errors.append("YouTube не подключён (нет секретов YOUTUBE_*)")
+        missing = [k for k in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN") if not (env.get(k) or "").strip()]
+        errors.append("YouTube не подключён, нет секретов: " + ", ".join(missing))
     for line in published + errors:
         print(line, flush=True)
     if token is None:
