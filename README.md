@@ -43,6 +43,12 @@ vixo/cli.py          команды
 tests/               тесты
 ```
 
+## Стикмен-автопилот
+Claude 2 раза в день анализирует тренды, пишет и анимирует новый эпизод (`stickman/episodes/`), пушит его в ветку
+`claude/stickman-autopilot`, а workflow **Stickman publish** собирает видео и выкладывает в YouTube Shorts
+(или присылает в Telegram, пока YouTube не подключён). Подключение YouTube: [docs/YOUTUBE_SETUP.md](docs/YOUTUBE_SETUP.md),
+правила эпизодов: [stickman/PLAYBOOK.md](stickman/PLAYBOOK.md).
+
 ## Дальше
 
 2. Рендер-ядро: текст -> озвучка -> субтитры -> видео 9:16

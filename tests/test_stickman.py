@@ -1,0 +1,63 @@
+"""Проверки стикмен-эпизодов: метаданные, позы и кадры (без полного рендера)."""
+import json
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("PIL")
+pytest.importorskip("numpy")
+pytest.importorskip("scipy")
+
+from stickman import build, publish  # noqa: E402
+
+EPISODES = sorted(p.parent.name for p in Path(build.EPISODES).glob("*/episode.json"))
+
+
+def test_there_is_at_least_one_episode():
+    assert EPISODES
+
+
+@pytest.mark.parametrize("slug", EPISODES)
+def test_episode_meta_and_frames(slug):
+    meta = build.load_meta(slug)
+    assert len(meta["title"]) <= 100
+    ep = build.load_episode(slug)
+    assert 30 <= ep.DURATION <= 60
+    assert build.validate(ep) == int(round(ep.FPS * ep.DURATION))
+    for t in (0.0, ep.DURATION / 2, ep.DURATION - 0.05):
+        im = ep.frame(t, 108)
+        assert im.size == (108, 192) and im.mode == "RGB"
+
+
+class Tg:
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, url, payload=None, files=None):
+        self.calls.append((url.rsplit("/", 1)[-1], payload, files))
+        return {"ok": True, "result": {}}
+
+
+def test_publish_without_youtube_sends_video_to_telegram(tmp_path):
+    video = tmp_path / "v.mp4"; video.write_bytes(b"0" * 10)
+    tg = Tg()
+    env = {"TELEGRAM_BOT_TOKEN": "123456789:AAH_fake-token-for-tests_0123456789abc", "TELEGRAM_CHAT_ID": "42"}
+    assert publish.run(EPISODES[0], video, env=env, tg_http=tg) == 0
+    assert [c[0] for c in tg.calls] == ["sendVideo"]
+
+
+def test_publish_with_youtube_sends_only_a_report(tmp_path):
+    video = tmp_path / "v.mp4"; video.write_bytes(b"0" * 10)
+    tg = Tg()
+
+    def yt(method, url, headers, data=None):
+        if "oauth2" in url:
+            return 200, {}, b'{"access_token": "x"}'
+        if method == "POST":
+            return 200, {"location": "https://u/1"}, b"{}"
+        return 200, {}, json.dumps({"id": "v1", "status": {"privacyStatus": "public"}}).encode()
+    env = {"TELEGRAM_BOT_TOKEN": "123456789:AAH_fake-token-for-tests_0123456789abc", "TELEGRAM_CHAT_ID": "42",
+           "YOUTUBE_CLIENT_ID": "a", "YOUTUBE_CLIENT_SECRET": "b", "YOUTUBE_REFRESH_TOKEN": "c"}
+    assert publish.run(EPISODES[0], video, env=env, tg_http=tg, yt_http=yt) == 0
+    assert [c[0] for c in tg.calls] == ["sendMessage"]
+    assert "youtube.com/shorts/v1" in tg.calls[0][1]["text"]

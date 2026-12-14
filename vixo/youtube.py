@@ -1,0 +1,153 @@
+"""Загрузка ролика на YouTube через официальный YouTube Data API v3 (стандартная библиотека).
+
+Нужны три секрета (их создаёт владелец канала, см. docs/YOUTUBE_SETUP.md):
+  YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN.
+
+Журналы публичного репозитория видит любой: ни токены, ни адреса запросов с ними
+не попадают в тексты ошибок.
+"""
+from __future__ import annotations
+
+import json
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any, Callable, Dict, Optional, Tuple, Union
+
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+UPLOAD_URL = ("https://www.googleapis.com/upload/youtube/v3/videos"
+              "?uploadType=resumable&part=snippet,status")
+MAX_TITLE = 100
+MAX_DESCRIPTION = 5000
+MAX_TAGS_CHARS = 450
+
+# (status, headers, body) <- (method, url, headers, data)
+Http = Callable[[str, str, Dict[str, str], Optional[bytes]], Tuple[int, Dict[str, str], bytes]]
+
+
+class YouTubeError(RuntimeError):
+    """Ошибка YouTube. Текст безопасен для журналов."""
+
+
+def default_http(method: str, url: str, headers: Dict[str, str], data: Optional[bytes] = None,
+                 timeout: float = 600.0) -> Tuple[int, Dict[str, str], bytes]:
+    request = urllib.request.Request(url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as resp:
+            return resp.status, {k.lower(): v for k, v in resp.headers.items()}, resp.read()
+    except urllib.error.HTTPError as exc:
+        try:
+            body = exc.read()
+        except OSError:
+            body = b""
+        return exc.code, {k.lower(): v for k, v in (exc.headers or {}).items()}, body
+    except (OSError, ValueError):
+        raise YouTubeError("Не удалось связаться с Google (сеть)") from None
+
+
+def configured(env: Dict[str, str]) -> bool:
+    return all((env.get(k) or "").strip() for k in
+               ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"))
+
+
+def _error_text(body: bytes) -> str:
+    try:
+        data = json.loads(body.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return "нет описания"
+    err = data.get("error")
+    if isinstance(err, dict):
+        reason = ""
+        errors = err.get("errors")
+        if isinstance(errors, list) and errors and isinstance(errors[0], dict):
+            reason = errors[0].get("reason", "")
+        return ("%s %s" % (err.get("message", ""), reason)).strip()[:300]
+    if isinstance(err, str):
+        return ("%s: %s" % (err, data.get("error_description", ""))).strip(": ")[:300]
+    return "нет описания"
+
+
+def access_token(client_id: str, client_secret: str, refresh_token: str, http: Optional[Http] = None) -> str:
+    for name, value in (("YOUTUBE_CLIENT_ID", client_id), ("YOUTUBE_CLIENT_SECRET", client_secret),
+                        ("YOUTUBE_REFRESH_TOKEN", refresh_token)):
+        if not (value or "").strip():
+            raise YouTubeError("%s не задан" % name)
+    body = urllib.parse.urlencode({
+        "client_id": client_id.strip(), "client_secret": client_secret.strip(),
+        "refresh_token": refresh_token.strip(), "grant_type": "refresh_token",
+    }).encode("ascii")
+    status, _, data = (http or default_http)("POST", TOKEN_URL, {"Content-Type": "application/x-www-form-urlencoded"}, body)
+    if status != 200:
+        hint = ""
+        if b"invalid_grant" in data:
+            hint = (" Токен отозван или истёк: если приложение в Google Cloud в статусе Testing, "
+                    "токен живёт 7 дней - переведите его в In production и получите токен заново.")
+        raise YouTubeError("Google не выдал доступ (HTTP %d): %s.%s" % (status, _error_text(data), hint))
+    token = json.loads(data.decode("utf-8")).get("access_token")
+    if not token:
+        raise YouTubeError("Google не вернул access_token")
+    return token
+
+
+def build_metadata(title: str, description: str, tags, privacy: str = "public",
+                   category: str = "1", language: str = "en") -> dict:
+    title = " ".join((title or "").split())
+    if not title:
+        raise ValueError("Пустое название ролика")
+    clean_tags, total = [], 0
+    for tag in tags or []:
+        tag = str(tag).replace("<", "").replace(">", "").strip()
+        if tag and total+len(tag)+1 <= MAX_TAGS_CHARS:
+            clean_tags.append(tag); total += len(tag)+1
+    return {
+        "snippet": {
+            "title": title.replace("<", "").replace(">", "")[:MAX_TITLE],
+            "description": (description or "").replace("<", "").replace(">", "")[:MAX_DESCRIPTION],
+            "tags": clean_tags,
+            "categoryId": category,
+            "defaultLanguage": language,
+            "defaultAudioLanguage": language,
+        },
+        "status": {
+            "privacyStatus": privacy,
+            "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": False,
+        },
+    }
+
+
+def upload(token: str, path: Union[str, Path], metadata: dict, http: Optional[Http] = None) -> dict:
+    """Возобновляемая загрузка: сначала метаданные, потом файл. Возвращает ресурс видео."""
+    path = Path(path)
+    if not path.is_file():
+        raise ValueError("Файл не найден: %s" % path.name)
+    send = http or default_http
+    size = path.stat().st_size
+    headers = {
+        "Authorization": "Bearer %s" % token,
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-Upload-Content-Type": "video/mp4",
+        "X-Upload-Content-Length": str(size),
+    }
+    status, resp_headers, data = send("POST", UPLOAD_URL, headers, json.dumps(metadata).encode("utf-8"))
+    if status != 200 or not resp_headers.get("location"):
+        raise YouTubeError("YouTube не начал загрузку (HTTP %d): %s" % (status, _error_text(data)))
+    status, _, data = send("PUT", resp_headers["location"],
+                           {"Authorization": "Bearer %s" % token, "Content-Type": "video/mp4",
+                            "Content-Length": str(size)}, path.read_bytes())
+    if status not in (200, 201):
+        raise YouTubeError("YouTube не принял файл (HTTP %d): %s" % (status, _error_text(data)))
+    video = json.loads(data.decode("utf-8"))
+    if not video.get("id"):
+        raise YouTubeError("YouTube не вернул id ролика")
+    return video
+
+
+def publish(env: Dict[str, str], path: Union[str, Path], title: str, description: str, tags,
+            language: str = "en", http: Optional[Http] = None) -> dict:
+    token = access_token(env.get("YOUTUBE_CLIENT_ID", ""), env.get("YOUTUBE_CLIENT_SECRET", ""),
+                         env.get("YOUTUBE_REFRESH_TOKEN", ""), http)
+    video = upload(token, path, build_metadata(title, description, tags, language=language), http)
+    privacy = (video.get("status") or {}).get("privacyStatus", "unknown")
+    return {"id": video["id"], "url": "https://youtube.com/shorts/%s" % video["id"], "privacy": privacy}
