@@ -7,6 +7,9 @@ on:
   schedule:
     - cron: "13 4 * * *"   # 04:13 UTC каждый день
   workflow_dispatch:
+  push:   # пробная сводка при изменении самого отчёта (и регистрация workflow в GitHub)
+    branches: [claude/stickman-autopilot]
+    paths: [".github/workflows/stickman-report.yml", "stickman/report.py"]
 
 permissions:
   contents: write
