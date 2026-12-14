@@ -8,6 +8,8 @@ Instagram и TikTok подключаются отдельно (см. docs/STICKM
 from __future__ import annotations
 
 import argparse
+import datetime as dt
+import json
 import os
 import sys
 from pathlib import Path
@@ -35,17 +37,52 @@ def _video_size(video):
         return 1080, 1920, None
 
 
-def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None) -> int:
+PUBLISHED_DIR = Path(__file__).resolve().parent / "published"
+
+
+def record(slug: str, meta: dict, res: dict, out_dir: Path = PUBLISHED_DIR) -> Path:
+    """Журнал публикаций: по нему ежедневный отчёт собирает статистику."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / ("%s.json" % slug)
+    data = {"slug": slug, "title": meta["title"], "idea": meta.get("idea", ""),
+            "youtube_id": res["id"], "url": res["url"], "privacy": res["privacy"],
+            "channel_id": res.get("channel_id", ""),
+            "published_at": res.get("published_at") or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
+def report_text(meta: dict, lines) -> str:
+    text = ["✅ Новый ролик опубликован", "«%s»" % meta["title"]]
+    if meta.get("idea"):
+        text.append("Идея: %s" % meta["idea"])
+    if meta.get("duration"):
+        text.append("Длительность: %s с" % meta["duration"])
+    text.append("")
+    text.extend(lines)
+    text.append("")
+    text.append("Просмотры и лайки придут в ежедневной сводке.")
+    return "\n".join(text)[:4000]
+
+
+def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_dir: Path = PUBLISHED_DIR) -> int:
     env = dict(os.environ if env is None else env)
     meta = load_meta(slug)
     token, chat = _telegram_target(env)
     published = []
     errors = []
+    already = published_dir / ("%s.json" % slug)
+    if already.exists():
+        # Повторный запуск не должен плодить дубликаты на канале.
+        rec = json.loads(already.read_text(encoding="utf-8"))
+        print("Уже опубликован: %s - повторно не загружаю" % rec.get("url"), flush=True)
+        return 0
     if youtube.configured(env):
         try:
             res = youtube.publish(env, video, meta["title"], meta["description"], meta.get("tags", []),
                                   meta.get("language", "en"), http=yt_http)
             published.append("YouTube: %s (%s)" % (res["url"], res["privacy"]))
+            record(slug, meta, res, published_dir)
             if res["privacy"] != "public":
                 published.append("YouTube оставил ролик приватным: приложению Google нужна проверка (аудит), "
                                  "см. docs/YOUTUBE_SETUP.md")
@@ -61,8 +98,7 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None) -> int:
         return 0 if published else 1
     try:
         if published:
-            telegram.send_message(token, chat, "Новый эпизод «%s»\n%s" % (meta["title"], "\n".join(published + errors)),
-                                  http=tg_http)
+            telegram.send_message(token, chat, report_text(meta, published + errors), http=tg_http)
         else:
             caption = ("Эпизод «%s» готов, но не опубликован.\n%s" % (meta["title"], "\n".join(errors)))[:1024]
             width, height, duration = _video_size(video)

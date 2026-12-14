@@ -8,6 +8,9 @@
 - Работайте в ветке `claude/stickman-autopilot` (`git fetch origin claude/stickman-autopilot && git checkout claude/stickman-autopilot`).
 - `pip install pillow numpy scipy pytest pyyaml`, `ffmpeg` должен быть в системе.
 - Прочитайте `stickman/episodes/first_cup/episode.py` — это эталон структуры, стиля, анимации и звука.
+- Обновите ветку: `git pull --rebase origin claude/stickman-autopilot` (workflow дописывает туда журналы).
+- Прочитайте `stickman/stats/latest.json` (если есть): какие эпизоды набрали больше просмотров и лайков
+  на ролик — усиливайте то, что работает (тип крючка, сеттинг, юмор), и не повторяйте провальные приёмы.
 - Прочитайте все `stickman/episodes/*/episode.json` (поля `idea`, `research`): повторяться нельзя
   ни сюжетом, ни местом, ни шуткой. Не больше 2 эпизодов подряд в одном сеттинге.
 

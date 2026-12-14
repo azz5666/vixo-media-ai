@@ -42,7 +42,8 @@ def test_configured_needs_all_three_secrets():
 def test_publish_runs_token_then_resumable_upload(video):
     http = FakeHttp()
     res = youtube.publish(ENV, video, "Title #Shorts", "Desc", ["a", "b"], http=http)
-    assert res == {"id": "abc123", "url": "https://youtube.com/shorts/abc123", "privacy": "public"}
+    assert {k: res[k] for k in ("id", "url", "privacy")} == {
+        "id": "abc123", "url": "https://youtube.com/shorts/abc123", "privacy": "public"}
     methods = [c[0] for c in http.calls]
     assert methods == ["POST", "POST", "PUT"]
     meta = json.loads(http.calls[1][3])

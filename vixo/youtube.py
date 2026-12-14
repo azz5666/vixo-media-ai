@@ -166,4 +166,52 @@ def publish(env: Dict[str, str], path: Union[str, Path], title: str, description
                          env.get("YOUTUBE_REFRESH_TOKEN", ""), http)
     video = upload(token, path, build_metadata(title, description, tags, language=language), http)
     privacy = (video.get("status") or {}).get("privacyStatus", "unknown")
-    return {"id": video["id"], "url": "https://youtube.com/shorts/%s" % video["id"], "privacy": privacy}
+    snippet = video.get("snippet") or {}
+    return {"id": video["id"], "url": "https://youtube.com/shorts/%s" % video["id"], "privacy": privacy,
+            "channel_id": snippet.get("channelId", ""), "published_at": snippet.get("publishedAt", "")}
+
+
+API_URL = "https://www.googleapis.com/youtube/v3/"
+
+
+def _get_json(path: str, params: Dict[str, str], api_key: str, http: Optional[Http]) -> dict:
+    if not (api_key or "").strip():
+        raise YouTubeError("YOUTUBE_API_KEY не задан")
+    query = urllib.parse.urlencode(dict(params, key=api_key.strip()))
+    status, _, data = (http or default_http)("GET", API_URL + path + "?" + query, {"Accept": "application/json"}, None)
+    if status != 200:
+        # В тексте нет адреса запроса: в нём ключ.
+        raise YouTubeError("YouTube не отдал статистику (HTTP %d): %s" % (status, _error_text(data)))
+    return json.loads(data.decode("utf-8"))
+
+
+def video_stats(api_key: str, ids, http: Optional[Http] = None) -> Dict[str, dict]:
+    """Публичная статистика роликов по API-ключу: просмотры, лайки, комментарии."""
+    out: Dict[str, dict] = {}
+    ids = [i for i in ids if i]
+    for start in range(0, len(ids), 50):
+        data = _get_json("videos", {"part": "snippet,statistics,status", "id": ",".join(ids[start:start + 50])},
+                         api_key, http)
+        for item in data.get("items", []):
+            st = item.get("statistics") or {}
+            out[item["id"]] = {
+                "title": (item.get("snippet") or {}).get("title", ""),
+                "channel_id": (item.get("snippet") or {}).get("channelId", ""),
+                "published_at": (item.get("snippet") or {}).get("publishedAt", ""),
+                "privacy": (item.get("status") or {}).get("privacyStatus", ""),
+                "views": int(st.get("viewCount", 0) or 0),
+                "likes": int(st.get("likeCount", 0) or 0),
+                "comments": int(st.get("commentCount", 0) or 0),
+            }
+    return out
+
+
+def channel_stats(api_key: str, channel_id: str, http: Optional[Http] = None) -> dict:
+    data = _get_json("channels", {"part": "snippet,statistics", "id": channel_id}, api_key, http)
+    items = data.get("items") or []
+    if not items:
+        return {}
+    st = items[0].get("statistics") or {}
+    return {"title": (items[0].get("snippet") or {}).get("title", ""),
+            "subscribers": None if st.get("hiddenSubscriberCount") else int(st.get("subscriberCount", 0) or 0),
+            "views": int(st.get("viewCount", 0) or 0), "videos": int(st.get("videoCount", 0) or 0)}

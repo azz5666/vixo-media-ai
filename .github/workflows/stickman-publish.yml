@@ -16,7 +16,7 @@ on:
         default: "first_cup"
 
 permissions:
-  contents: read
+  contents: write  # журнал публикаций stickman/published/*.json
 
 concurrency:
   group: stickman-publish
@@ -78,6 +78,18 @@ jobs:
             python -m stickman.build "$s" --out data/output/stickman
             python -m stickman.publish "$s" --video "data/output/stickman/$s.mp4"
           done
+      - name: Записать журнал публикаций
+        if: always() && steps.pick.outputs.slugs != ''
+        run: |
+          git add stickman/published || true
+          if git diff --cached --quiet; then echo "Новых записей нет"; exit 0; fi
+          git -c user.name="vixo-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Published: $(git diff --cached --name-only | xargs -n1 basename | sed 's/.json//' | tr '\n' ' ')"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i * 5))
+          done
+          echo "Не удалось сохранить журнал" && exit 1
       - name: Сохранить видео (на 7 дней)
         if: always() && steps.pick.outputs.slugs != ''
         uses: actions/upload-artifact@v7

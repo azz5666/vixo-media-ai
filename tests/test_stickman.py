@@ -42,7 +42,8 @@ def test_publish_without_youtube_sends_video_to_telegram(tmp_path):
     video = tmp_path / "v.mp4"; video.write_bytes(b"0" * 10)
     tg = Tg()
     env = {"TELEGRAM_BOT_TOKEN": "123456789:AAH_fake-token-for-tests_0123456789abc", "TELEGRAM_CHAT_ID": "42"}
-    assert publish.run(EPISODES[0], video, env=env, tg_http=tg) == 0
+    assert publish.run(EPISODES[0], video, env=env, tg_http=tg, published_dir=tmp_path / "pub") == 0
+    assert not (tmp_path / "pub").exists()
     assert [c[0] for c in tg.calls] == ["sendVideo"]
     payload = tg.calls[0][1]
     assert (payload["width"], payload["height"]) == ("1080", "1920")  # иначе Telegram сплющивает вертикаль
@@ -60,6 +61,22 @@ def test_publish_with_youtube_sends_only_a_report(tmp_path):
         return 200, {}, json.dumps({"id": "v1", "status": {"privacyStatus": "public"}}).encode()
     env = {"TELEGRAM_BOT_TOKEN": "123456789:AAH_fake-token-for-tests_0123456789abc", "TELEGRAM_CHAT_ID": "42",
            "YOUTUBE_CLIENT_ID": "a", "YOUTUBE_CLIENT_SECRET": "b", "YOUTUBE_REFRESH_TOKEN": "c"}
-    assert publish.run(EPISODES[0], video, env=env, tg_http=tg, yt_http=yt) == 0
+    assert publish.run(EPISODES[0], video, env=env, tg_http=tg, yt_http=yt, published_dir=tmp_path / "pub") == 0
     assert [c[0] for c in tg.calls] == ["sendMessage"]
     assert "youtube.com/shorts/v1" in tg.calls[0][1]["text"]
+    rec = json.loads((tmp_path / "pub" / ("%s.json" % EPISODES[0])).read_text())
+    assert rec["youtube_id"] == "v1"
+
+
+def test_publish_skips_already_published_episode(tmp_path):
+    video = tmp_path / "v.mp4"; video.write_bytes(b"0" * 10)
+    pub = tmp_path / "pub"; pub.mkdir()
+    (pub / ("%s.json" % EPISODES[0])).write_text('{"url": "https://youtube.com/shorts/x"}')
+    tg = Tg()
+    env = {"TELEGRAM_BOT_TOKEN": "123456789:AAH_fake-token-for-tests_0123456789abc", "TELEGRAM_CHAT_ID": "42",
+           "YOUTUBE_CLIENT_ID": "a", "YOUTUBE_CLIENT_SECRET": "b", "YOUTUBE_REFRESH_TOKEN": "c"}
+
+    def yt(*a, **k):
+        raise AssertionError("не должен загружать повторно")
+    assert publish.run(EPISODES[0], video, env=env, tg_http=tg, yt_http=yt, published_dir=pub) == 0
+    assert tg.calls == []
