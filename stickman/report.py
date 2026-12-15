@@ -64,7 +64,11 @@ def build(published, stats, channel, previous, now: dt.datetime, api_error: str 
         lines.append("Канал «%s»" % channel.get("title", ""))
         if subs is not None:
             lines.append("Подписчики: %d%s" % (subs, _delta(subs, prev_ch.get("subscribers"))))
-        lines.append("Всего просмотров: %d%s" % (channel["views"], _delta(channel["views"], prev_ch.get("views"))))
+        # Счётчик просмотров канала YouTube обновляет с задержкой в сутки и больше (и может не учитывать
+        # Shorts), поэтому показываем его, только когда он не меньше суммы по роликам.
+        shorts_total = sum(v["views"] for v in stats.values()) if stats else 0
+        if channel.get("views") and channel["views"] >= shorts_total:
+            lines.append("Всего просмотров канала: %d%s" % (channel["views"], _delta(channel["views"], prev_ch.get("views"))))
     if api_error:
         lines.append("")
         lines.append("Статистика недоступна: %s" % api_error)
