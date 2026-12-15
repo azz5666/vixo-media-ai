@@ -1,0 +1,86 @@
+name: Stickman preview
+
+# Собирает новые эпизоды стикмен-сериала (картинка и звук считаются кодом, без платных сервисов)
+# и публикует их: YouTube Shorts, если заданы секреты YOUTUBE_*, иначе видео уходит в Telegram.
+# Запускается сам, когда в ветку claude/stickman-autopilot приходит новый stickman/episodes/<slug>/episode.json,
+# или вручную: вкладка Actions -> Stickman publish -> Run workflow (указать slug эпизода).
+# Пробный показ: эпизод из ветки claude/stickman-preview собирается и приходит в Telegram вместе с разбором
+# продюсера. На YouTube НЕ публикуется (секретов YouTube здесь нет вовсе).
+on:
+  push:
+    branches: [claude/stickman-preview]
+    paths: ["stickman/episodes/**/episode.json", "stickman/episodes/**/REVIEW.md"]
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "slug эпизода"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stickman-preview
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Системные пакеты
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - name: Зависимости
+        run: python -m pip install -r requirements.txt -r requirements-stickman.txt
+      - name: Какие эпизоды публиковать
+        id: pick
+        env:
+          INPUT_EPISODE: ${{ inputs.episode }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$INPUT_EPISODE" ]; then
+            slugs="$INPUT_EPISODE"
+          else
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+              base=$(git merge-base origin/claude/stickman-autopilot HEAD)
+            else
+              base="$BEFORE"
+            fi
+            slugs=$(git diff --name-only --diff-filter=AM "$base" HEAD -- 'stickman/episodes/*/*' | cut -d/ -f3 | sort -u | tr '\n' ' ')
+          fi
+          for s in $slugs; do
+            case "$s" in *[!a-z0-9_]*) echo "Недопустимое имя эпизода"; exit 1;; esac
+          done
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+          echo "Эпизоды: ${slugs:-нет}"
+      - name: Тесты конвейера
+        run: python -m pytest -q tests/test_youtube.py tests/test_stickman.py
+      - name: Собрать и показать в Telegram
+        if: steps.pick.outputs.slugs != ''
+        env:
+          SLUGS: ${{ steps.pick.outputs.slugs }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -e
+          for s in $SLUGS; do
+            python -m stickman.build "$s" --out data/output/stickman
+            python -m stickman.publish "$s" --preview --video "data/output/stickman/$s.mp4"
+          done
+      - name: Сохранить видео (на 7 дней)
+        if: always() && steps.pick.outputs.slugs != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: stickman-preview
+          path: data/output/stickman/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore

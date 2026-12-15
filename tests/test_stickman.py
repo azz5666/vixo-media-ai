@@ -80,3 +80,14 @@ def test_publish_skips_already_published_episode(tmp_path):
         raise AssertionError("не должен загружать повторно")
     assert publish.run(EPISODES[0], video, env=env, tg_http=tg, yt_http=yt, published_dir=pub) == 0
     assert tg.calls == []
+
+
+def test_preview_sends_video_and_never_publishes(tmp_path):
+    video = tmp_path / "v.mp4"; video.write_bytes(b"0" * 10)
+    tg = Tg()
+    env = {"TELEGRAM_BOT_TOKEN": "123456789:AAH_fake-token-for-tests_0123456789abc", "TELEGRAM_CHAT_ID": "42",
+           "YOUTUBE_CLIENT_ID": "a", "YOUTUBE_CLIENT_SECRET": "b", "YOUTUBE_REFRESH_TOKEN": "c"}
+    assert publish.preview(EPISODES[0], video, env=env, tg_http=tg) == 0
+    kinds = [c[0] for c in tg.calls]
+    assert kinds[0] == "sendVideo" and kinds[-1] == "sendMessage"
+    assert "не опубликован" in tg.calls[0][1]["caption"]

@@ -116,12 +116,46 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_
     return 0
 
 
+def preview(slug: str, video: Path, env=None, tg_http=None) -> int:
+    """Показать эпизод владельцу без публикации: видео + разбор продюсера (REVIEW.md) в Telegram."""
+    env = dict(os.environ if env is None else env)
+    meta = load_meta(slug)
+    token, chat = _telegram_target(env)
+    if token is None:
+        print("Telegram не настроен", flush=True)
+        return 1
+    prod = meta.get("producer") or {}
+    head = ["👀 Пробный ролик (не опубликован)", "«%s»" % meta["title"]]
+    if meta.get("duration"):
+        head.append("Длительность: %s с" % meta["duration"])
+    if prod.get("score"):
+        head.append("Оценка продюсера: %s/10, кругов приёмки: %s" % (prod["score"], prod.get("rounds", 1)))
+    if prod.get("rewatch"):
+        head.append("Пересмотр: %s" % prod["rewatch"])
+    review_path = Path(__file__).resolve().parent / "episodes" / slug / "REVIEW.md"
+    review = review_path.read_text(encoding="utf-8").strip() if review_path.is_file() else ""
+    try:
+        width, height, duration = _video_size(video)
+        telegram.send_video(token, chat, video, caption="\n".join(head)[:1024], http=tg_http,
+                            width=width, height=height, duration=duration)
+        chunks = [review[i:i + 3900] for i in range(0, len(review), 3900)] or []
+        for i, chunk in enumerate(chunks[:4]):
+            telegram.send_message(token, chat, ("🎬 Разбор продюсера\n\n" if i == 0 else "") + chunk, http=tg_http)
+        telegram.send_message(token, chat, "Чтобы выложить этот ролик на YouTube, напишите Claude: «публикуй %s»." % slug,
+                              http=tg_http)
+    except (telegram.TelegramError, ValueError) as exc:
+        print("Telegram: %s" % exc, flush=True)
+        return 1
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m stickman.publish")
     ap.add_argument("slug")
     ap.add_argument("--video", required=True)
+    ap.add_argument("--preview", action="store_true", help="только показать в Telegram, не публиковать")
     a = ap.parse_args(argv)
-    sys.exit(run(a.slug, Path(a.video)))
+    sys.exit(preview(a.slug, Path(a.video)) if a.preview else run(a.slug, Path(a.video)))
 
 
 if __name__ == "__main__":
