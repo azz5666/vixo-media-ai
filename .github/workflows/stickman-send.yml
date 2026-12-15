@@ -1,0 +1,47 @@
+name: Stickman send to Telegram
+
+# Собирает указанные эпизоды и присылает их владельцу в Telegram (видео + подпись), чтобы выложить вручную.
+# Actions -> Stickman send to Telegram -> Run workflow.
+on:
+  push:   # регистрация workflow в GitHub; при push ничего не отправляет
+    branches: [claude/stickman-autopilot]
+    paths: [".github/workflows/stickman-send.yml"]
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "эпизоды через пробел"
+        required: true
+        default: "first_cup dead_bulb five_more_minutes gift_wrap"
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Системные пакеты
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - name: Зависимости
+        run: python -m pip install -r requirements.txt -r requirements-stickman.txt
+      - name: Собрать и отправить
+        env:
+          EPISODES: ${{ inputs.episodes }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -e
+          for s in $EPISODES; do
+            case "$s" in *[!a-z0-9_]*) echo "Недопустимое имя эпизода"; exit 1;; esac
+          done
+          for s in $EPISODES; do python -m stickman.build "$s" --out data/output/stickman; done
+          python -m stickman.send $EPISODES --dir data/output/stickman
