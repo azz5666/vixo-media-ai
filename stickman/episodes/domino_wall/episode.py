@@ -53,7 +53,7 @@ class Dom:
         self.seg, self.x, self.base, self.h, self.d = seg, x, base, h, d
         self.w = max(5., .2*h)
         self.t0 = None          # time it starts to fall
-        self.T = TS*math.sqrt(h/30.)
+        self.T = (TS if seg == 'F' else TS*.6)*math.sqrt(h/30.)
         self.next = None
         self.phi = 0.           # contact angle with the next domino (deg)
         self.rest = 86.
@@ -107,7 +107,7 @@ for r in (FLOOR_ROW, S1_ROW, S2_ROW, S3_ROW):
 ALL = FLOOR_ROW+S1_ROW+S2_ROW+S3_ROW
 for i, dm in enumerate(ALL):
     dm.col = hue(i, len(ALL))
-SHELL_DOM = FLOOR_ROW[9]
+SHELL_DOM = min(FLOOR_ROW, key=lambda d: abs(d.x-462))   # ends up right by his nose
 SHELL_DOM.kind = 'shell'
 STALL = 6                     # S3_ROW[STALL] leans on S3_ROW[STALL+1], which only wobbles
 
@@ -117,10 +117,17 @@ T_INHALE, T_SNEEZE = 0.0, .55
 FLOOR_ROW[0].t0 = T_SNEEZE+.06
 
 
-def run(rowd, i0=0):
-    for a in rowd[i0:-1]:
+HOLDS = {}                    # domino -> (contact time, go time): it wobbles, then falls
+
+
+def run(rowd, i0=0, holds=None):
+    for i, a in enumerate(rowd[i0:-1], i0):
         if a.next.t0 is None:
-            a.next.t0 = a.contact_time()
+            tc = a.contact_time()
+            delay = (holds or {}).get(i+1, 0.)
+            a.next.t0 = tc+delay
+            if delay:
+                HOLDS[a.next] = (tc, tc+delay)
 
 
 run(FLOOR_ROW)
@@ -135,7 +142,8 @@ _down = math.sqrt(2*(SHELVES['S1'][0]-BALL_R-BALL_PEAK_Y)/G)
 T_BALL_LAND = T_LAUNCH+_up+_down
 BALL_LAND_X = 488.
 S1_ROW[0].t0 = T_BALL_LAND+(BALL_LAND_X-BALL_R-(S1_ROW[0].x+S1_ROW[0].w/2))/90.
-run(S1_ROW)
+run(S1_ROW, holds={10: .6})
+NEAR1 = HOLDS[S1_ROW[10]]
 
 
 def drop_time(upper, lower_board):
@@ -147,7 +155,8 @@ def drop_time(upper, lower_board):
 
 S1_ROW[-1].rest = 112.
 T_S1_EDGE, S2_ROW[0].t0 = drop_time(S1_ROW[-1], 'S2')
-run(S2_ROW)
+run(S2_ROW, holds={9: .85})
+NEAR2 = HOLDS[S2_ROW[9]]
 S2_ROW[-1].rest = 112.
 T_S2_EDGE, S3_ROW[0].t0 = drop_time(S2_ROW[-1], 'S3')
 for a in S3_ROW[:STALL]:
@@ -165,8 +174,9 @@ T_TIP = T_TEETER+1.45
 T_BONK = T_TIP+.5
 T_DAZE1 = T_BONK+1.35
 T_THUMB = T_DAZE1
-T_FALL = T_THUMB+1.35
-DURATION = round(T_FALL+.95, 2)
+T_FALL = T_THUMB+1.25
+T_SNIFF = T_FALL+.62           # lying by the shell... "Ah..." — and the loop starts over
+DURATION = round(T_FALL+1.15, 2)
 STALL_D = S3_ROW[STALL]
 STALL_N = S3_ROW[STALL+1]
 
@@ -175,6 +185,10 @@ def angle(dm, t):
     """Current lean angle of a domino (deg from vertical, towards its direction)."""
     if dm is FINAL:
         return final_angle(t)
+    if dm in HOLDS and t < dm.t0:
+        tc, _ = HOLDS[dm]
+        q = t-tc
+        return 13*math.exp(-1.2*q)*abs(math.sin(q*9)) if q > 0 else 0.
     if dm is STALL_N and t < T_HIT:
         q = t-T_STALL
         return 4.5*math.exp(-3*q)*abs(math.sin(q*9)) if q > 0 else 0.
@@ -259,6 +273,14 @@ def keys():
         (T_BALL_LAND+.4, KS(STAND, -92, (104, 482), (28, 480), -16)),
         (T_BALL_LAND+.8, CHEER),
         (T_BALL_LAND+1.4, LOOKUP),
+        (NEAR1[0]+.1, HANDS_HEAD),
+        (NEAR1[1]+.15, HANDS_HEAD),
+        (NEAR1[1]+.45, CHEER),
+        (NEAR1[1]+.9, LOOKUP),
+        (NEAR2[0]+.1, KS(STAND, -90, (86, 560), (36, 560), -12)),
+        (NEAR2[1]+.1, KS(STAND, -90, (86, 556), (36, 556), -12)),
+        (NEAR2[1]+.4, CHEER),
+        (NEAR2[1]+.8, LOOKUP),
         (T_S2_EDGE-.2, LOOKUP),
         (T_S2_EDGE+.3, KS(STAND, -91, (100, 520), (30, 600), -14)),
         (S3_ROW[STALL].t0, KS(STAND, -91, (100, 520), (30, 600), -14)),
@@ -302,11 +324,13 @@ def keys():
 
 KEYS = keys()
 
-EXPR = [(0, 'tired'), (T_SNEEZE-.08, 'shock'), (T_SNEEZE, 'sleep'), (T_SNEEZE+.3, 'shock'),
+EXPR0 = [(0, 'tired'), (T_SNEEZE-.08, 'shock'), (T_SNEEZE, 'sleep'), (T_SNEEZE+.3, 'shock'),
         (T_SEESAW-.1, 'sad'), (T_LAUNCH+.1, 'shock'), (T_BALL_LAND, 'grin'), (T_BALL_LAND+1.4, 'happy'),
         (T_STALL+.3, 'sad'), (T_STALL+.8, 'angry'), (T_WIND, 'smug'), (T_HIT, 'grin'),
         (T_TEETER, 'shock'), (T_BONK, 'sleep'), (T_BONK+.35, 'tired'), (T_THUMB+.2, 'happy'),
-        (T_FALL, 'sleep')]
+        (T_FALL, 'sleep'), (NEAR1[0]+.1, 'shock'), (NEAR1[1]+.2, 'grin'), (NEAR1[1]+.9, 'happy'),
+        (NEAR2[0]+.1, 'sad'), (NEAR2[1]+.15, 'grin'), (NEAR2[1]+.8, 'happy')]
+EXPR = sorted(EXPR0, key=lambda e: e[0])
 
 LOOK = [(0, (.8, .9)), (T_SNEEZE+.3, (1, .5)), (T_LAUNCH, (1, -.6)), (T_BALL_LAND, (.6, -1)),
         (T_S1_EDGE, (-.6, -1)), (T_S2_EDGE, (.8, -1)), (T_STALL, (1, -.8)), (T_PICK-.2, (1, .8)),
@@ -569,28 +593,53 @@ def thumb(p, t, s):
 
 # ================================================================ camera, frame
 
+def wave_x(rowd, t):
+    x = rowd[0].x
+    for dm in rowd:
+        if dm.t0 is not None and dm.t0 <= t:
+            x = dm.x
+    return x
+
+
 def cam_keys():
-    return [
+    k = [
         (0.0, (2.35, 150, 690)),
         (T_SNEEZE+.3, (2.35, 160, 700)),
-        (T_SNEEZE+.8, (1.6, 205, 690)),
-        (T_SEESAW-.5, (1.5, 290, 690)),
-        (T_SEESAW, (1.5, 380, 690)),
-        (T_LAUNCH+.35, (1.3, 400, 420)),
-        (T_BALL_LAND, (1.3, 400, 260)),
-        (T_BALL_LAND+.8, (1.0, 270, 400)),
-        (T_S2_EDGE, (1.0, 270, 480)),
-        (T_STALL-.2, (1.0, 270, 480)),
-        (T_STALL+.4, (1.45, 220, 560)),
-        (T_HIT+.6, (1.45, 220, 560)),
-        (T_TEETER-.6, (1.3, 200, 520)),
-        (T_TEETER+.3, (2.0, 110, 520)),
-        (T_BONK, (2.1, 100, 540)),
-        (T_THUMB, (2.25, 100, 560)),
-        (T_FALL, (2.0, 140, 600)),
-        (T_FALL+.55, (1.7, 290, 690)),
-        (DURATION, (1.7, 300, 700)),
+        (T_SNEEZE+.75, (1.3, 205, 640)),
+        (T_SEESAW-.25, (1.3, 225, 640)),
+        (T_SEESAW+.15, (1.0, 270, 480)),
+        (T_BALL_LAND+.3, (1.0, 270, 480)),
     ]
+    cut = .001
+    close = (2.0, 135, 560)
+
+    def follow(rowd, y, t0, t1, z=1.7):
+        t = t0
+        while t < t1:
+            k.append((t, (z, max(262, wave_x(rowd, t)+rowd[0].d*25), y)))
+            t += .25
+        k.append((t1, (z, max(262, wave_x(rowd, t1)+rowd[0].d*25), y)))
+    follow(S1_ROW, 235, T_BALL_LAND+.3+cut, NEAR1[0]+.1)
+    k.extend([(NEAR1[0]+.1+cut, close), (NEAR1[1]+.35, close)])
+    follow(S1_ROW, 235, NEAR1[1]+.35+cut, T_S1_EDGE-.1)
+    k.extend([(T_S1_EDGE-.1+cut, (1.45, 170, 300)), (S2_ROW[0].t0+.25, (1.45, 170, 300))])
+    follow(S2_ROW, 365, S2_ROW[0].t0+.25+cut, NEAR2[0]+.1)
+    k.extend([(NEAR2[0]+.1+cut, close), (NEAR2[1]+.35, close)])
+    follow(S2_ROW, 365, NEAR2[1]+.35+cut, T_S2_EDGE-.1)
+    k.extend([
+        (T_S2_EDGE-.1+cut, (1.45, 380, 430)),
+        (S3_ROW[0].t0+.3, (1.4, 360, 470)),
+        (S3_ROW[STALL].t0, (1.3, 212, 560)),
+        (T_HIT+.6, (1.3, 212, 560)),
+        (T_TEETER-.6, (1.3, 220, 540)),
+        (T_TEETER+.3, (1.8, 150, 560)),
+        (T_BONK, (1.9, 142, 560)),
+        (T_THUMB, (1.95, 139, 560)),
+        (T_FALL, (2.0, 160, 600)),
+        (T_FALL+.55, (1.8, 330, 700)),
+        (DURATION, (1.9, 360, 720)),
+    ])
+    return k
 
 
 CAM = cam_keys()
@@ -653,12 +702,13 @@ def frame(t, width=1080):
 
 CARDS = [
     dict(start=.05, end=T_SNEEZE, hit=.3, lines=[(150, 62, [('Ah… ', WHITE), ('AH…', GOLD)], 0)]),
-    dict(start=T_SNEEZE+.3, end=T_SNEEZE+1.6, hit=T_SNEEZE+.5, lines=[(150, 70, [('NO NO NO!', GOLD)], 0)]),
-    dict(start=T_LAUNCH+.15, end=T_BALL_LAND+.7, hit=T_BALL_LAND, lines=[(120, 72, [('WHOA.', GOLD)], 0)]),
-    dict(start=T_STALL+.4, end=T_REL, hit=T_STALL+.8, lines=[(130, 62, [('Come ', WHITE), ('on…', GOLD)], 0)]),
-    dict(start=T_HIT+.05, end=T_HIT+1.1, hit=T_HIT+.2, lines=[(130, 76, [('YES!', GOLD)], 0)]),
-    dict(start=T_TEETER+.25, end=T_TIP+.1, hit=T_TEETER+.6, lines=[(130, 66, [('Uh-oh.', GOLD)], 0)]),
-    dict(start=T_THUMB+.3, end=DURATION, hit=T_THUMB+.6, lines=[(130, 66, [('Worth it.', GOLD)], 0)]),
+    dict(start=T_SNEEZE+.3, end=T_SNEEZE+1.6, hit=T_SNEEZE+.5, lines=[(330, 76, [('NOOO!', GOLD)], 0)]),
+    dict(start=T_LAUNCH+.15, end=T_BALL_LAND+.3, hit=T_BALL_LAND, lines=[(72, 72, [('WHOA.', GOLD)], 0)]),
+    dict(start=T_STALL+.4, end=T_REL, hit=T_STALL+.8, lines=[(520, 62, [('Come ', WHITE), ('on…', GOLD)], 0)]),
+    dict(start=T_HIT+.05, end=T_HIT+1.1, hit=T_HIT+.2, lines=[(520, 76, [('YES!', GOLD)], 0)]),
+    dict(start=T_TEETER+.25, end=T_TIP+.1, hit=T_TEETER+.6, lines=[(70, 66, [('Uh-oh.', GOLD)], 0)]),
+    dict(start=T_THUMB+.3, end=T_FALL+.1, hit=T_THUMB+.6, lines=[(140, 66, [('Worth it.', GOLD)], 0)]),
+    dict(start=T_SNIFF, end=DURATION+.2, hit=T_SNIFF+.3, lines=[(150, 62, [('Ah… ', WHITE)], 0)]),
 ]
 
 # ================================================================ sound
@@ -705,6 +755,10 @@ def build_effects():
     fx = np.zeros((S.N, 2))
     add(fx, inhale(T_SNEEZE), 0.0, .55, -.2, 'inhale before the sneeze', 'foley')
     add(fx, sneeze(), T_SNEEZE, .7, 0, 'ACHOO (non-verbal burst)', 'foley')
+    add(fx, inhale(DURATION-T_SNIFF+.1), T_SNIFF, .45, .2, 'inhale again by the shell: loops into the opening sneeze', 'foley')
+    for tc, tg in (NEAR1, NEAR2):
+        for k in range(int((tg-tc)/.16)):
+            add(fx, wood_click(.03, 2200), tc+.08+k*.16, .15, 0, 'near-stall wobble' if k == 0 else None, 'foley')
     bases = {'F': 60, 'S1': 72, 'S2': 67, 'S3': 69}
     for row_ in (FLOOR_ROW, S1_ROW, S2_ROW, S3_ROW):
         for i, dm in enumerate(row_):
