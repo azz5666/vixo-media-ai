@@ -1,0 +1,88 @@
+name: Reference video
+
+# Разбор чужого ролика-образца: метаданные (YouTube API), раскадровка, склейки, субтитры.
+# Результат коммитится в ветку claude/reference-videos (references/<id>/), чтобы Claude мог его прочитать.
+on:
+  push:   # регистрация workflow; при push ничего не делает
+    branches: [claude/stickman-autopilot]
+    paths: [".github/workflows/reference-video.yml"]
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "id ролика YouTube (11 символов)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  analyze:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: claude/stickman-autopilot
+      - name: Проверить id
+        env:
+          VID: ${{ inputs.video }}
+        run: |
+          echo "$VID" | grep -Eq '^[A-Za-z0-9_-]{11}$' || { echo "Неверный id"; exit 1; }
+          echo "VID=$VID" >> "$GITHUB_ENV"
+      - name: Инструменты
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          python -m pip install -q yt-dlp
+      - name: Метаданные (YouTube Data API)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          mkdir -p "out/$VID"
+          curl -sS -o "out/$VID/meta.json" -G "https://www.googleapis.com/youtube/v3/videos" \
+            --data-urlencode "part=snippet,contentDetails,statistics" --data-urlencode "id=$VID" \
+            --data-urlencode "key=$YOUTUBE_API_KEY" || true
+          python - <<'PY'
+          import json, os
+          p = "out/%s/meta.json" % os.environ["VID"]
+          try:
+              d = json.load(open(p))
+              it = d["items"][0]
+              keep = {"title": it["snippet"]["title"], "channel": it["snippet"]["channelTitle"],
+                      "published": it["snippet"]["publishedAt"], "description": it["snippet"]["description"],
+                      "tags": it["snippet"].get("tags", []), "duration": it["contentDetails"]["duration"],
+                      "stats": it.get("statistics", {})}
+          except Exception as exc:
+              keep = {"error": "metadata unavailable: %s" % type(exc).__name__}
+          json.dump(keep, open(p, "w"), ensure_ascii=False, indent=2)
+          PY
+      - name: Видео и субтитры
+        continue-on-error: true
+        run: |
+          cd "out/$VID"
+          yt-dlp -q --no-playlist -f "bv*[height<=720]+ba/b[height<=720]/b" --merge-output-format mp4 \
+            -o "video.%(ext)s" "https://www.youtube.com/watch?v=$VID" 2>&1 | tail -3 || true
+          yt-dlp -q --skip-download --write-auto-subs --write-subs --sub-langs "en.*,ru.*" --sub-format vtt \
+            -o "subs" "https://www.youtube.com/watch?v=$VID" 2>&1 | tail -3 || true
+      - name: Раскадровка, склейки, звук
+        continue-on-error: true
+        run: |
+          cd "out/$VID"
+          [ -f video.mp4 ] || { echo "Видео не скачалось"; exit 0; }
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json video.mp4 > probe.json
+          ffmpeg -v error -i video.mp4 -t 3 -vf "fps=4,scale=240:-2,tile=6x2" -frames:v 1 first3s.jpg
+          ffmpeg -v error -i video.mp4 -vf "fps=1,scale=200:-2,tile=6x5" sheet-%02d.jpg
+          ffmpeg -v error -i video.mp4 -vf "select='gt(scene,0.3)',showinfo" -an -f null - 2>&1 \
+            | grep -o 'pts_time:[0-9.]*' | cut -d: -f2 > cuts.txt || true
+          ffmpeg -v error -i video.mp4 -af ebur128=framelog=quiet -f null - 2>&1 | tail -12 > loudness.txt || true
+          ffmpeg -v error -i video.mp4 -af "silencedetect=n=-35dB:d=0.4" -f null - 2>&1 | grep silence > silences.txt || true
+          rm -f video.mp4
+      - name: Сохранить в ветку claude/reference-videos
+        run: |
+          git config user.name "vixo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin claude/reference-videos && git checkout -q -B ref origin/claude/reference-videos || git checkout -q --orphan ref
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p references && rm -rf "references/$VID" && mv "out/$VID" "references/$VID"
+          git add "references/$VID"
+          git commit -qm "Reference: $VID" && git push -q origin HEAD:claude/reference-videos
