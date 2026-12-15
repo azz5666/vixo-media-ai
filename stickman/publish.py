@@ -58,6 +58,11 @@ def report_text(meta: dict, lines) -> str:
         text.append("Идея: %s" % meta["idea"])
     if meta.get("duration"):
         text.append("Длительность: %s с" % meta["duration"])
+    prod = meta.get("producer") or {}
+    if prod.get("score"):
+        text.append("Оценка продюсера: %s/10 (кругов приёмки: %s)" % (prod["score"], prod.get("rounds", 1)))
+    if prod.get("rewatch"):
+        text.append("Пересмотр: %s" % prod["rewatch"])
     text.append("")
     text.extend(lines)
     text.append("")
