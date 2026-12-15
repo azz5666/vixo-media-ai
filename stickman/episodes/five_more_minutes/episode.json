@@ -1,0 +1,30 @@
+{
+  "slug": "five_more_minutes",
+  "title": "Five more minutes… ⏰❄️ #Shorts",
+  "description": "6:00. Snooze. Snooze again. Fine — today is a big day! …then he opens the window.\n\nWatch it twice: the end is the beginning.\n\nOriginal 2D stickman animation, made with code.\n\n#shorts #stickman #animation #mondaymood #winter #relatable #loop",
+  "tags": [
+    "stickman",
+    "animation",
+    "alarm clock",
+    "snooze",
+    "winter morning",
+    "relatable",
+    "loop",
+    "funny",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "duration": 24,
+  "made": "2026-12-15",
+  "idea": "Hook: an alarm is already ringing and a hand slaps it. Snooze x3, the clock jumps onto him, he gets up for a 'big day', opens the window into a blizzard, goes back to bed — 'Tomorrow.' The clock spins straight to 6:00 and rings: the last frame is the first, a seamless loop.",
+  "research": "December 2026: relatable winter-morning struggle (not leaving a warm bed, cold outside) is a seasonal theme (aivideocut.com winter 2025-26, dailydot January memes, tmj4 'refuses to get out of bed'). Character-driven loopable animation memes spread well and Shorts feed drives ~61% of views (blog.youtube culture & trends, blog.mean.ceo Dec 2026, anijam.ai). New setting vs first_cup (seaside café) and dead_bulb (snowy yard): bedroom at dawn.",
+  "producer": {
+    "score": 7.0,
+    "rounds": 3,
+    "passed": false,
+    "rewatch": "бесшовная петля (последний кадр = первый) + календарь «MON», который отрывается и снова «MON»",
+    "notes": "3 круга: 7.5 → 7.3 → 7.0. Сильное: правило трёх, петля. Слабое: герой в кровати без лица читается как мяч, финальный поворот не считывается без звука, провисания темпа. Опубликован по прямой команде владельца («публикуй five_more_minutes»), несмотря на отказ продюсера.",
+    "owner_override": true
+  }
+}

@@ -82,8 +82,10 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_
         rec = json.loads(already.read_text(encoding="utf-8"))
         print("Уже опубликован: %s - повторно не загружаю" % rec.get("url"), flush=True)
         return 0
-    if (meta.get("producer") or {}).get("passed") is False:
-        # Продюсер не принял ролик: на канал он не идёт, даже если попал в ветку автопилота.
+    prod = meta.get("producer") or {}
+    if prod.get("passed") is False and not prod.get("owner_override"):
+        # Продюсер не принял ролик: на канал он не идёт, если владелец сам не велел выложить
+        # (owner_override: true — только по прямой команде владельца «публикуй <slug>»).
         print("Продюсер не принял ролик (%s/10) - не публикую" % meta["producer"].get("score"), flush=True)
         if token is not None:
             telegram.send_message(token, chat, "⛔ «%s» не опубликован: не прошёл приёмку продюсера (%s/10)."
