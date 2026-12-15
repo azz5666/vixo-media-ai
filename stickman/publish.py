@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 from stickman.build import load_meta
-from vixo import telegram, youtube
+from vixo import instagram, telegram, youtube
 
 
 def _telegram_target(env):
@@ -40,16 +40,74 @@ def _video_size(video):
 PUBLISHED_DIR = Path(__file__).resolve().parent / "published"
 
 
-def record(slug: str, meta: dict, res: dict, out_dir: Path = PUBLISHED_DIR) -> Path:
-    """Журнал публикаций: по нему ежедневный отчёт собирает статистику."""
+def _load_record(slug: str, out_dir: Path) -> dict:
+    try:
+        return json.loads((out_dir / ("%s.json" % slug)).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_record(slug: str, data: dict, out_dir: Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / ("%s.json" % slug)
-    data = {"slug": slug, "title": meta["title"], "idea": meta.get("idea", ""),
-            "youtube_id": res["id"], "url": res["url"], "privacy": res["privacy"],
-            "channel_id": res.get("channel_id", ""),
-            "published_at": res.get("published_at") or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return path
+
+
+def _now() -> str:
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def record(slug: str, meta: dict, res: dict, out_dir: Path = PUBLISHED_DIR) -> Path:
+    """Журнал публикаций: по нему ежедневный отчёт собирает статистику."""
+    data = _load_record(slug, out_dir)
+    data.update({"slug": slug, "title": meta["title"], "idea": meta.get("idea", ""),
+                 "youtube_id": res["id"], "url": res["url"], "privacy": res["privacy"],
+                 "channel_id": res.get("channel_id", ""),
+                 "published_at": res.get("published_at") or _now()})
+    return _save_record(slug, data, out_dir)
+
+
+def record_instagram(slug: str, meta: dict, res: dict, out_dir: Path = PUBLISHED_DIR) -> Path:
+    data = _load_record(slug, out_dir)
+    data.setdefault("slug", slug)
+    data.setdefault("title", meta["title"])
+    data.setdefault("idea", meta.get("idea", ""))
+    data.update({"instagram_id": res["id"], "instagram_url": res.get("url", ""),
+                 "instagram_at": _now()})
+    data.setdefault("published_at", data["instagram_at"])
+    return _save_record(slug, data, out_dir)
+
+
+def github_video_url(slug: str, video: Path, env: dict, http=None) -> str:
+    """Запасной путь для Instagram: кладёт ролик в GitHub Release (публичный репозиторий) и даёт ссылку."""
+    http = http or youtube.default_http
+    repo, token = env.get("GITHUB_REPOSITORY", ""), env.get("GITHUB_TOKEN", "")
+    if not repo or not token:
+        raise instagram.InstagramError("нет GITHUB_TOKEN/GITHUB_REPOSITORY для ссылки на видео")
+    head = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"}
+    tag = "video-" + slug
+    status, _, body = http("GET", "https://api.github.com/repos/%s/releases/tags/%s" % (repo, tag), head, None)
+    if status == 200:
+        rel = json.loads(body)
+    else:
+        data = json.dumps({"tag_name": tag, "name": "Видео: " + slug, "prerelease": True,
+                           "body": "Файл ролика для публикации в Instagram."}).encode()
+        status, _, body = http("POST", "https://api.github.com/repos/%s/releases" % repo,
+                               dict(head, **{"Content-Type": "application/json"}), data)
+        if status not in (200, 201):
+            raise instagram.InstagramError("GitHub не создал релиз для видео: HTTP %s" % status)
+        rel = json.loads(body)
+    name = "%s.mp4" % slug
+    for asset in rel.get("assets", []):
+        if asset.get("name") == name:
+            return asset["browser_download_url"]
+    status, _, body = http("POST", "https://uploads.github.com/repos/%s/releases/%s/assets?name=%s"
+                           % (repo, rel["id"], name), dict(head, **{"Content-Type": "video/mp4"}),
+                           Path(video).read_bytes())
+    if status not in (200, 201):
+        raise instagram.InstagramError("GitHub не принял файл видео: HTTP %s" % status)
+    return json.loads(body)["browser_download_url"]
 
 
 def report_text(meta: dict, lines) -> str:
@@ -70,17 +128,19 @@ def report_text(meta: dict, lines) -> str:
     return "\n".join(text)[:4000]
 
 
-def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_dir: Path = PUBLISHED_DIR) -> int:
+def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_dir: Path = PUBLISHED_DIR,
+        ig_http=None, ig_sleep=None, platforms=("youtube", "instagram")) -> int:
     env = dict(os.environ if env is None else env)
     meta = load_meta(slug)
     token, chat = _telegram_target(env)
     published = []
     errors = []
-    already = published_dir / ("%s.json" % slug)
-    if already.exists():
-        # Повторный запуск не должен плодить дубликаты на канале.
-        rec = json.loads(already.read_text(encoding="utf-8"))
-        print("Уже опубликован: %s - повторно не загружаю" % rec.get("url"), flush=True)
+    rec = _load_record(slug, published_dir)
+    # Повторный запуск не должен плодить дубликаты: каждая площадка — один раз.
+    want_yt = "youtube" in platforms and not rec.get("youtube_id")
+    want_ig = "instagram" in platforms and instagram.configured(env) and not rec.get("instagram_id")
+    if not want_yt and not want_ig:
+        print("Уже опубликован: %s - повторно не загружаю" % (rec.get("url") or rec.get("instagram_url")), flush=True)
         return 0
     prod = meta.get("producer") or {}
     if prod.get("passed") is False and not prod.get("owner_override"):
@@ -91,7 +151,9 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_
             telegram.send_message(token, chat, "⛔ «%s» не опубликован: не прошёл приёмку продюсера (%s/10)."
                                   % (meta["title"], meta["producer"].get("score")), http=tg_http)
         return 1
-    if youtube.configured(env):
+    if not want_yt:
+        pass
+    elif youtube.configured(env):
         try:
             res = youtube.publish(env, video, meta["title"], meta["description"], meta.get("tags", []),
                                   meta.get("language", "en"), http=yt_http)
@@ -105,6 +167,17 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_
     else:
         missing = [k for k in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN") if not (env.get(k) or "").strip()]
         errors.append("YouTube не подключён, нет секретов: " + ", ".join(missing))
+    if want_ig:
+        try:
+            kw = {"http": ig_http} if ig_http else {}
+            if ig_sleep:
+                kw["sleep"] = ig_sleep
+            res = instagram.publish(env, video, instagram.caption_for(meta["title"], meta.get("description", "")),
+                                    video_url=lambda: github_video_url(slug, video, env), **kw)
+            published.append("Instagram: %s" % (res["url"] or "опубликован"))
+            record_instagram(slug, meta, res, published_dir)
+        except (instagram.InstagramError, OSError, ValueError, KeyError) as exc:
+            errors.append("Instagram: %s" % exc)
     for line in published + errors:
         print(line, flush=True)
     if token is None:
@@ -167,8 +240,11 @@ def main(argv=None):
     ap.add_argument("slug")
     ap.add_argument("--video", required=True)
     ap.add_argument("--preview", action="store_true", help="только показать в Telegram, не публиковать")
+    ap.add_argument("--only", choices=("youtube", "instagram"), help="публиковать только на одну площадку")
     a = ap.parse_args(argv)
-    sys.exit(preview(a.slug, Path(a.video)) if a.preview else run(a.slug, Path(a.video)))
+    if a.preview:
+        sys.exit(preview(a.slug, Path(a.video)))
+    sys.exit(run(a.slug, Path(a.video), platforms=(a.only,) if a.only else ("youtube", "instagram")))
 
 
 if __name__ == "__main__":

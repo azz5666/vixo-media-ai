@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 from stickman.publish import PUBLISHED_DIR, _telegram_target
-from vixo import telegram, youtube
+from vixo import instagram, telegram, youtube
 
 STATS_DIR = Path(__file__).resolve().parent / "stats"
 PER_DAY = 2
@@ -48,7 +48,8 @@ def _delta(now: int, before) -> str:
     return " (+%d)" % d if d > 0 else ""
 
 
-def build(published, stats, channel, previous, now: dt.datetime, api_error: str = "") -> str:
+def build(published, stats, channel, previous, now: dt.datetime, api_error: str = "",
+          ig_stats=None, ig_note: str = "") -> str:
     day_ago = now - dt.timedelta(hours=24)
     fresh = [r for r in published if (_parse(r.get("published_at", "")) or now) >= day_ago]
     prev_videos = (previous or {}).get("videos", {})
@@ -95,12 +96,27 @@ def build(published, stats, channel, previous, now: dt.datetime, api_error: str 
                 lines.append("   ⚠️ статус: %s" % s["privacy"])
         if len(order) > 15:
             lines.append("…и ещё %d" % (len(order) - 15))
+    if ig_stats:
+        prev_ig = (previous or {}).get("instagram", {})
+        lines.append("")
+        lines.append("Instagram Reels:")
+        for r in published:
+            m = ig_stats.get(r.get("instagram_id"))
+            if not m:
+                continue
+            p = prev_ig.get(r["instagram_id"], {})
+            views = ("👁 %d%s · " % (m["views"], _delta(m["views"], p.get("views")))) if m.get("views") is not None else ""
+            lines.append("• %s\n   %s👍 %d%s · 💬 %d%s" % (
+                (r.get("title") or r.get("slug"))[:60], views,
+                m["likes"], _delta(m["likes"], p.get("likes")), m["comments"], _delta(m["comments"], p.get("comments"))))
+    if ig_note:
+        lines.append(ig_note)
     if not published:
         lines.append("Пока нет опубликованных роликов.")
     return "\n".join(lines)[:4000]
 
 
-def run(env=None, http=None, tg_http=None, dry_run=False, published_dir: Path = PUBLISHED_DIR,
+def run(env=None, http=None, tg_http=None, dry_run=False, ig_http=None, published_dir: Path = PUBLISHED_DIR,
         stats_dir: Path = STATS_DIR, now=None) -> int:
     env = dict(os.environ if env is None else env)
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -123,11 +139,18 @@ def run(env=None, http=None, tg_http=None, dry_run=False, published_dir: Path = 
                 channel = youtube.channel_stats(key, channel_id, http)
         except youtube.YouTubeError as exc:
             api_error = str(exc)
-    text = build(published, stats, channel, previous, now, api_error)
+    ig_stats, ig_note = {}, ""
+    ig_token = (env.get("INSTAGRAM_ACCESS_TOKEN") or "").strip()
+    ig_ids = [r.get("instagram_id") for r in published if r.get("instagram_id")]
+    if ig_token and ig_ids:
+        ig_stats = instagram.media_stats(ig_token, ig_ids, ig_http)
+        if not ig_stats:
+            ig_note = "\n⚠️ Instagram: статистика не получена (токен истёк? см. docs/INSTAGRAM_SETUP.md)"
+    text = build(published, stats, channel, previous, now, api_error, ig_stats, ig_note)
     print(text, flush=True)
-    if stats and not dry_run:
+    if (stats or ig_stats) and not dry_run:
         stats_dir.mkdir(parents=True, exist_ok=True)
-        snap = {"taken_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "channel": channel,
+        snap = {"taken_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "channel": channel, "instagram": ig_stats,
                 "videos": {vid: dict(s, slug=next((r["slug"] for r in published if r.get("youtube_id") == vid), ""))
                            for vid, s in stats.items()}}
         body = json.dumps(snap, ensure_ascii=False, indent=2) + "\n"

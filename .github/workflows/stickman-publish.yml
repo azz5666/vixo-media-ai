@@ -1,7 +1,8 @@
 name: Stickman publish
 
 # Собирает новые эпизоды стикмен-сериала (картинка и звук считаются кодом, без платных сервисов)
-# и публикует их: YouTube Shorts, если заданы секреты YOUTUBE_*, иначе видео уходит в Telegram.
+# и публикует их: YouTube Shorts (секреты YOUTUBE_*) и Instagram Reels (секрет INSTAGRAM_ACCESS_TOKEN);
+# если ни одна площадка не подключена, видео уходит в Telegram.
 # Запускается сам, когда в ветку claude/stickman-autopilot приходит новый stickman/episodes/<slug>/episode.json,
 # или вручную: вкладка Actions -> Stickman publish -> Run workflow (указать slug эпизода).
 on:
@@ -11,9 +12,14 @@ on:
   workflow_dispatch:
     inputs:
       episode:
-        description: "slug эпизода (папка в stickman/episodes)"
+        description: "slug эпизода (папка в stickman/episodes); можно несколько через пробел"
         required: true
         default: "first_cup"
+      only:
+        description: "куда публиковать"
+        type: choice
+        options: [all, youtube, instagram]
+        default: all
 
 permissions:
   contents: write  # журнал публикаций stickman/published/*.json
@@ -62,7 +68,7 @@ jobs:
           echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
           echo "Эпизоды: ${slugs:-нет}"
       - name: Тесты конвейера
-        run: python -m pytest -q tests/test_youtube.py tests/test_stickman.py
+        run: python -m pytest -q tests/test_youtube.py tests/test_instagram.py tests/test_stickman.py
       - name: Собрать и опубликовать
         if: steps.pick.outputs.slugs != ''
         env:
@@ -70,13 +76,18 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}   # запасной путь Instagram: ссылка на видео в GitHub Release
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ONLY: ${{ inputs.only }}
         run: |
           set -e
+          only=""
+          case "$ONLY" in youtube|instagram) only="--only $ONLY";; esac
           for s in $SLUGS; do
             python -m stickman.build "$s" --out data/output/stickman
-            python -m stickman.publish "$s" --video "data/output/stickman/$s.mp4"
+            python -m stickman.publish "$s" --video "data/output/stickman/$s.mp4" $only
           done
       - name: Записать журнал публикаций
         if: always() && steps.pick.outputs.slugs != ''

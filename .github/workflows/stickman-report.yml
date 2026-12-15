@@ -7,9 +7,6 @@ on:
   schedule:
     - cron: "13 4 * * *"   # 04:13 UTC каждый день
   workflow_dispatch:
-  push:   # пробная сводка при изменении самого отчёта (и регистрация workflow в GitHub)
-    branches: [claude/stickman-autopilot]
-    paths: [".github/workflows/stickman-report.yml", "stickman/report.py"]
 
 permissions:
   contents: write
@@ -29,9 +26,15 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Продлить токен Instagram
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: python -m stickman.ig_token
       - name: Сводка
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m stickman.report
