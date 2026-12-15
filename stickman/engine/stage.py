@@ -58,10 +58,130 @@ def actor_layer(size, s, zoom, off):
     return im
 
 
-def draw_actor(im, s, zoom, off, halo=(246, 240, 222), strength=.7, costume=None):
+INK = '#23232b'
+SKIN_SHADE = '#dcd8cc'
+EXPRESSIONS = ('neutral', 'happy', 'grin', 'sad', 'angry', 'shock', 'sleep', 'smug', 'tired')
+
+
+def blink_amount(t, seed=0.):
+    """0 = eyes open, 1 = closed. A quick blink every ~3.3 s, phase-shifted per character."""
+    if t is None:
+        return 0.
+    q = ((t+seed) % 3.3)/.14
+    return math.sin(math.pi*q) if 0 < q < 1 else 0.
+
+
+def draw_hands(p, s):
+    """Round palms with a small thumb so the hands read as hands, not stumps."""
+    for key, el in (('farhand', 'farelbow'), ('hand', 'elbow')):
+        hx, hy = s[key]
+        ex, ey = s[el]
+        d = math.hypot(hx-ex, hy-ey) or 1.
+        ux, uy = (hx-ex)/d, (hy-ey)/d
+        cx, cy = hx+ux*2.5, hy+uy*2.5
+        p.ellipse((cx-8, cy-8, cx+8, cy+8), CORE)
+        # thumb on the upper side of the hand
+        nx, ny = -uy, ux
+        if ny > 0:
+            nx, ny = -nx, -ny
+        tx, ty = cx+nx*7+ux*1.5, cy+ny*7+uy*1.5
+        p.ellipse((tx-3.6, ty-3.6, tx+3.6, ty+3.6), CORE)
+
+
+def draw_face(p, s):
+    """Eyes, brows, nose with nostrils and a mouth on the head, turned to where the actor faces.
+
+    s['expr'] picks the expression (see EXPRESSIONS); s['t'] (seconds) enables blinking;
+    s['look'] = (dx, dy) in -1..1 shifts the pupils."""
+    hx, hy = s['head']
+    sx, sy = s['shoulder']
+    d = math.hypot(hx-sx, hy-sy) or 1.
+    ux, uy = (hx-sx)/d, (hy-sy)/d                      # up along the neck
+    f = 1 if s.get('facing', 1) >= 0 else -1
+    fx, fy = -uy*f, ux*f                                 # forward (towards the face side)
+    if fx*f < 0:
+        fx, fy = -fx, -fy
+
+    def at(fw, up):
+        return hx+fx*fw+ux*up, hy+fy*fw+uy*up
+    expr = s.get('expr', 'neutral')
+    blink = 1. if expr == 'sleep' else blink_amount(s.get('t'), s.get('blink_seed', 0.))
+    lx, ly = s.get('look', (0., 0.))
+    # nose: a soft bump past the front of the head, with a nostril
+    nx, ny = at(33, -10.0)
+    p.ellipse((nx-6.5, ny-5.5, nx+6.5, ny+5.5), CORE)
+    p.line([(nx+6.5*math.cos(k*math.pi/10), ny+5.5*math.sin(k*math.pi/10)) for k in range(-6, 7)], SKIN_SHADE, 1.1)
+    ox, oy = at(33, -13.0)
+    p.ellipse((ox-1.6, oy-1.3, ox+1.6, oy+1.3), '#9b958a')
+    # eyes
+    for fw, size in ((8, .9), (22, 1.)):
+        ex, ey = at(fw, -2)
+        w, h = 5.4*size, 7.4*size
+        if expr == 'shock':
+            w, h = 6.6*size, 8.8*size
+        close = max(blink, .55 if expr in ('tired', 'smug') else 0.)
+        if close > .85:
+            if expr in ('happy', 'grin'):
+                p.line([(ex-w, ey+1), (ex, ey-3), (ex+w, ey+1)], INK, 1.8)
+            else:
+                p.line([(ex-w, ey+1), (ex+w, ey+1)], INK, 1.8)
+            continue
+        hh = h*(1-close)
+        p.ellipse((ex-w-1.2, ey-h-1.2, ex+w+1.2, ey+h+1.2), '#ffffff')
+        px, py = ex+fx*1.2+lx*1.8, ey-hh*.15+ly*2.2
+        p.ellipse((px-w*.72, py-min(hh, h*.8), px+w*.72, py+min(hh, h*.8)), INK)
+        p.ellipse((px+.8-1.2, py-hh*.45-1.2, px+.8+1.2, py-hh*.45+1.2), '#ffffff')
+        if close > 0:
+            # eyelid coming down
+            p.rect((ex-w-1.5, ey-h-2, ex+w+1.5, ey-h+2*h*close), CORE)
+            p.line([(ex-w-1, ey-h+2*h*close), (ex+w+1, ey-h+2*h*close)], INK, 1.4)
+        # brows
+        bx, by = at(fw, 9.5)
+        if expr == 'angry':
+            tilt = (3 if fw < 15 else -3)
+        elif expr in ('sad', 'tired'):
+            tilt = (-3 if fw < 15 else 3)
+        else:
+            tilt = 0
+        lift = 3 if expr == 'shock' else (-1 if expr == 'angry' else 0)
+        b0 = (bx-fx*5+ux*(lift+tilt), by-fy*5+uy*(lift+tilt))
+        b1 = (bx+fx*5+ux*(lift-tilt), by+fy*5+uy*(lift-tilt))
+        if expr in ('angry', 'sad', 'shock', 'tired', 'smug'):
+            p.line([b0, b1], INK, 2.0)
+    # mouth
+    mx, my = at(16, -22.0)
+    if expr in ('happy', 'smug'):
+        p.line([at(8, -19.0), at(16, -24.0), at(25, -19.0)], INK, 2.0)
+    elif expr == 'grin':
+        p.poly([at(6, -18.0), at(26, -18.0), at(22, -25.0), at(16, -27.0), at(10, -25.0)], INK)
+        p.poly([at(8, -18.5), at(24, -18.5), at(22, -21.0), at(10, -21.0)], '#ffffff')
+    elif expr == 'sad':
+        p.line([at(9, -25.0), at(16, -20.5), at(24, -25.0)], INK, 2.0)
+    elif expr == 'angry':
+        p.line([at(9, -23.0), at(16, -21.0), at(23, -23.0)], INK, 2.2)
+    elif expr == 'shock':
+        p.ellipse((mx-4.5, my-5.5, mx+4.5, my+5.5), INK)
+        p.ellipse((mx-2.2, my-1, mx+2.2, my+3.5), '#c4555a')
+    elif expr == 'sleep':
+        p.ellipse((mx-2.6, my-2.2, mx+2.6, my+2.2), INK)
+    elif expr == 'tired':
+        p.line([at(10, -22.0), at(16, -23.0), at(22, -21.0)], INK, 1.8)
+    else:
+        p.line([at(10, -21.5), at(16, -22.5), at(22, -21.0)], INK, 1.9)
+    if expr in ('happy', 'grin'):
+        for fw in (3, 27):
+            cx, cy = at(fw, -14)
+            p.ellipse((cx-4, cy-2.5, cx+4, cy+2.5), '#f2a4a0', a=.55)
+
+
+def draw_actor(im, s, zoom, off, halo=(246, 240, 222), strength=.7, costume=None, face=True):
     layer = actor_layer(im.size, s, zoom, off)
+    lp = Painter(layer, zoom, off)
+    draw_hands(lp, s)
     if costume:
-        costume(Painter(layer, zoom, off), s)
+        costume(lp, s)
+    if face and s.get('face', True):
+        draw_face(lp, s)
     box = layer.getbbox()
     if not box:
         return

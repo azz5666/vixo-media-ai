@@ -118,3 +118,21 @@ def test_owner_can_override_producer_rejection(tmp_path, monkeypatch):
     env = {"TELEGRAM_BOT_TOKEN": "123456789:AAH_fake-token-for-tests_0123456789abc", "TELEGRAM_CHAT_ID": "42"}
     assert publish.run(EPISODES[0], video, env=env, tg_http=tg, published_dir=tmp_path / "pub") == 0
     assert tg.calls[0][0] == "sendVideo"
+
+
+def test_actor_has_a_face_and_expressions_differ():
+    import stickman.engine  # noqa: F401
+    from PIL import Image
+    from stage import K, finish_state, draw_actor, EXPRESSIONS
+    from performance import sample
+    import numpy as np
+    shots = {}
+    for expr in EXPRESSIONS:
+        im = Image.new('RGB', (540, 960), '#000000')
+        s = finish_state(sample(0, [(0, K((270, 672), -90, (330, 560), (255, 680), ((280, 816), (260, 816)), 0, 1))]), 1)
+        s['expr'], s['t'] = expr, 1.0
+        draw_actor(im, s, 2., (270-270*2., 480-560*2.))
+        shots[expr] = np.asarray(im)
+    assert (shots['neutral'] < 60).any()          # dark face features are drawn on the white head
+    for expr in EXPRESSIONS[1:]:
+        assert (shots[expr] != shots['neutral']).any(), expr
