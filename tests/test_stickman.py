@@ -91,3 +91,19 @@ def test_preview_sends_video_and_never_publishes(tmp_path):
     kinds = [c[0] for c in tg.calls]
     assert kinds[0] == "sendVideo" and kinds[-1] == "sendMessage"
     assert "не опубликован" in tg.calls[0][1]["caption"]
+
+
+def test_publish_refuses_episode_rejected_by_producer(tmp_path, monkeypatch):
+    video = tmp_path / "v.mp4"; video.write_bytes(b"0" * 10)
+    meta = publish.load_meta(EPISODES[0])
+    meta["producer"] = {"score": 7.0, "rounds": 3, "passed": False}
+    monkeypatch.setattr(publish, "load_meta", lambda slug: meta)
+    tg = Tg()
+    env = {"TELEGRAM_BOT_TOKEN": "123456789:AAH_fake-token-for-tests_0123456789abc", "TELEGRAM_CHAT_ID": "42",
+           "YOUTUBE_CLIENT_ID": "a", "YOUTUBE_CLIENT_SECRET": "b", "YOUTUBE_REFRESH_TOKEN": "c"}
+
+    def yt(*a, **k):
+        raise AssertionError("отклонённый продюсером ролик не публикуется")
+    assert publish.run(EPISODES[0], video, env=env, tg_http=tg, yt_http=yt, published_dir=tmp_path / "pub") == 1
+    assert [c[0] for c in tg.calls] == ["sendMessage"]
+    assert "не прошёл приёмку" in tg.calls[0][1]["text"]

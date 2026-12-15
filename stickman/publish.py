@@ -82,6 +82,13 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_
         rec = json.loads(already.read_text(encoding="utf-8"))
         print("Уже опубликован: %s - повторно не загружаю" % rec.get("url"), flush=True)
         return 0
+    if (meta.get("producer") or {}).get("passed") is False:
+        # Продюсер не принял ролик: на канал он не идёт, даже если попал в ветку автопилота.
+        print("Продюсер не принял ролик (%s/10) - не публикую" % meta["producer"].get("score"), flush=True)
+        if token is not None:
+            telegram.send_message(token, chat, "⛔ «%s» не опубликован: не прошёл приёмку продюсера (%s/10)."
+                                  % (meta["title"], meta["producer"].get("score")), http=tg_http)
+        return 1
     if youtube.configured(env):
         try:
             res = youtube.publish(env, video, meta["title"], meta["description"], meta.get("tags", []),
@@ -130,6 +137,10 @@ def preview(slug: str, video: Path, env=None, tg_http=None) -> int:
         head.append("Длительность: %s с" % meta["duration"])
     if prod.get("score"):
         head.append("Оценка продюсера: %s/10, кругов приёмки: %s" % (prod["score"], prod.get("rounds", 1)))
+    if prod.get("passed") is False:
+        head.append("❌ Приёмку продюсера не прошёл — публиковать не рекомендую")
+    elif prod.get("passed"):
+        head.append("✅ Приёмку продюсера прошёл")
     if prod.get("rewatch"):
         head.append("Пересмотр: %s" % prod["rewatch"])
     review_path = Path(__file__).resolve().parent / "episodes" / slug / "REVIEW.md"
