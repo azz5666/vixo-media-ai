@@ -1,0 +1,41 @@
+{
+  "taken_at": "2026-12-15T12:35:49Z",
+  "channel": {
+    "title": "One Minute Stick",
+    "subscribers": 1,
+    "views": 0,
+    "videos": 3
+  },
+  "videos": {
+    "AAvTWbNT9YA": {
+      "title": "The same guest. Every morning. ☕🐚 #Shorts",
+      "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
+      "published_at": "2026-12-14T23:06:19Z",
+      "privacy": "public",
+      "views": 1108,
+      "likes": 15,
+      "comments": 2,
+      "slug": "first_cup"
+    },
+    "2eFfnrfkMXI": {
+      "title": "One dead bulb ruined everything… 🎄💡 #Shorts",
+      "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
+      "published_at": "2026-12-15T08:54:28Z",
+      "privacy": "public",
+      "views": 623,
+      "likes": 12,
+      "comments": 1,
+      "slug": "dead_bulb"
+    },
+    "4Q4UPY5FTGQ": {
+      "title": "Five more minutes… ⏰❄️ #Shorts",
+      "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
+      "published_at": "2026-12-15T12:16:18Z",
+      "privacy": "public",
+      "views": 147,
+      "likes": 0,
+      "comments": 0,
+      "slug": "five_more_minutes"
+    }
+  }
+}
