@@ -71,7 +71,7 @@ def test_publish_with_youtube_sends_only_a_report(tmp_path):
 def test_publish_skips_already_published_episode(tmp_path):
     video = tmp_path / "v.mp4"; video.write_bytes(b"0" * 10)
     pub = tmp_path / "pub"; pub.mkdir()
-    (pub / ("%s.json" % EPISODES[0])).write_text('{"url": "https://youtube.com/shorts/x"}')
+    (pub / ("%s.json" % EPISODES[0])).write_text('{"youtube_id": "x", "url": "https://youtube.com/shorts/x"}')
     tg = Tg()
     env = {"TELEGRAM_BOT_TOKEN": "123456789:AAH_fake-token-for-tests_0123456789abc", "TELEGRAM_CHAT_ID": "42",
            "YOUTUBE_CLIENT_ID": "a", "YOUTUBE_CLIENT_SECRET": "b", "YOUTUBE_REFRESH_TOKEN": "c"}
