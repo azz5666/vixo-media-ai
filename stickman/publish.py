@@ -15,7 +15,8 @@ import sys
 from pathlib import Path
 
 from stickman.build import load_meta
-from vixo import instagram, telegram, youtube
+from stickman import secrets
+from vixo import instagram, telegram, tiktok, youtube
 
 
 def _telegram_target(env):
@@ -79,6 +80,17 @@ def record_instagram(slug: str, meta: dict, res: dict, out_dir: Path = PUBLISHED
     return _save_record(slug, data, out_dir)
 
 
+def record_tiktok(slug: str, meta: dict, res: dict, out_dir: Path = PUBLISHED_DIR) -> Path:
+    data = _load_record(slug, out_dir)
+    data.setdefault("slug", slug)
+    data.setdefault("title", meta["title"])
+    data.setdefault("idea", meta.get("idea", ""))
+    data.update({"tiktok_publish_id": res["publish_id"], "tiktok_mode": res["mode"],
+                 "tiktok_status": res["status"], "tiktok_post_id": res.get("post_id", ""), "tiktok_at": _now()})
+    data.setdefault("published_at", data["tiktok_at"])
+    return _save_record(slug, data, out_dir)
+
+
 def github_video_url(slug: str, video: Path, env: dict, http=None) -> str:
     """Запасной путь для Instagram: кладёт ролик в GitHub Release (публичный репозиторий) и даёт ссылку."""
     http = http or youtube.default_http
@@ -129,7 +141,8 @@ def report_text(meta: dict, lines) -> str:
 
 
 def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_dir: Path = PUBLISHED_DIR,
-        ig_http=None, ig_sleep=None, platforms=("youtube", "instagram")) -> int:
+        ig_http=None, ig_sleep=None, platforms=("youtube", "instagram", "tiktok"), tt_http=None,
+        tt_sleep=None) -> int:
     env = dict(os.environ if env is None else env)
     meta = load_meta(slug)
     token, chat = _telegram_target(env)
@@ -139,7 +152,8 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_
     # Повторный запуск не должен плодить дубликаты: каждая площадка — один раз.
     want_yt = "youtube" in platforms and not rec.get("youtube_id")
     want_ig = "instagram" in platforms and instagram.configured(env) and not rec.get("instagram_id")
-    if not want_yt and not want_ig:
+    want_tt = "tiktok" in platforms and tiktok.configured(env) and not rec.get("tiktok_publish_id")
+    if not want_yt and not want_ig and not want_tt:
         print("Уже опубликован: %s - повторно не загружаю" % (rec.get("url") or rec.get("instagram_url")), flush=True)
         return 0
     prod = meta.get("producer") or {}
@@ -178,6 +192,27 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_
             record_instagram(slug, meta, res, published_dir)
         except (instagram.InstagramError, OSError, ValueError, KeyError) as exc:
             errors.append("Instagram: %s" % exc)
+    if want_tt:
+        caption = instagram.caption_for(meta["title"], meta.get("description", "")).replace("#reels", "#fyp")
+        try:
+            kw = {"http": tt_http} if tt_http else {}
+            if tt_sleep:
+                kw["sleep"] = tt_sleep
+            res = tiktok.upload(env, video, caption, **kw)
+            if res["refresh_token"] and not secrets.set_secret("TIKTOK_REFRESH_TOKEN", res["refresh_token"], env):
+                errors.append("TikTok выдал новый ключ, но сохранить его не удалось (нужен секрет GH_SECRETS_TOKEN)")
+            if res["mode"] == "draft":
+                published.append("TikTok: черновик во «Входящих» — откройте TikTok → уведомления/Входящие → "
+                                 "нажмите на видео → вставьте подпись → «Опубликовать».\nПодпись для TikTok:\n%s"
+                                 % caption[:900])
+            else:
+                published.append("TikTok: опубликован (%s)%s" % (
+                    {"SELF_ONLY": "виден только вам — до аудита TikTok", "PUBLIC_TO_EVERYONE": "публично"}
+                    .get(res["privacy"], res["privacy"]),
+                    "" if res["status"] in ("PUBLISH_COMPLETE", "") else ", статус: %s" % res["status"]))
+            record_tiktok(slug, meta, res, published_dir)
+        except (tiktok.TikTokError, OSError, ValueError, KeyError) as exc:
+            errors.append("TikTok: %s" % exc)
     for line in published + errors:
         print(line, flush=True)
     if token is None:
@@ -240,11 +275,11 @@ def main(argv=None):
     ap.add_argument("slug")
     ap.add_argument("--video", required=True)
     ap.add_argument("--preview", action="store_true", help="только показать в Telegram, не публиковать")
-    ap.add_argument("--only", choices=("youtube", "instagram"), help="публиковать только на одну площадку")
+    ap.add_argument("--only", choices=("youtube", "instagram", "tiktok"), help="публиковать только на одну площадку")
     a = ap.parse_args(argv)
     if a.preview:
         sys.exit(preview(a.slug, Path(a.video)))
-    sys.exit(run(a.slug, Path(a.video), platforms=(a.only,) if a.only else ("youtube", "instagram")))
+    sys.exit(run(a.slug, Path(a.video), platforms=(a.only,) if a.only else ("youtube", "instagram", "tiktok")))
 
 
 if __name__ == "__main__":

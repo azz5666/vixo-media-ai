@@ -1,7 +1,7 @@
 name: Stickman publish
 
 # Собирает новые эпизоды стикмен-сериала (картинка и звук считаются кодом, без платных сервисов)
-# и публикует их: YouTube Shorts (секреты YOUTUBE_*) и Instagram Reels (секрет INSTAGRAM_ACCESS_TOKEN);
+# и публикует их: YouTube Shorts (секреты YOUTUBE_*), Instagram Reels (INSTAGRAM_ACCESS_TOKEN), TikTok (TIKTOK_*);
 # если ни одна площадка не подключена, видео уходит в Telegram.
 # Запускается сам, когда в ветку claude/stickman-autopilot приходит новый stickman/episodes/<slug>/episode.json,
 # или вручную: вкладка Actions -> Stickman publish -> Run workflow (указать slug эпизода).
@@ -18,7 +18,7 @@ on:
       only:
         description: "куда публиковать"
         type: choice
-        options: [all, youtube, instagram]
+        options: [all, youtube, instagram, tiktok]
         default: all
 
 permissions:
@@ -68,7 +68,7 @@ jobs:
           echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
           echo "Эпизоды: ${slugs:-нет}"
       - name: Тесты конвейера
-        run: python -m pytest -q tests/test_youtube.py tests/test_instagram.py tests/test_stickman.py
+        run: python -m pytest -q tests/test_youtube.py tests/test_instagram.py tests/test_tiktok.py tests/test_stickman.py
       - name: Собрать и опубликовать
         if: steps.pick.outputs.slugs != ''
         env:
@@ -77,6 +77,12 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_MODE: ${{ vars.TIKTOK_MODE }}         # draft (по умолчанию) или direct
+          TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}   # после аудита: PUBLIC_TO_EVERYONE
+          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}  # сохранить новый ключ TikTok, если он сменился
           GITHUB_TOKEN: ${{ github.token }}   # запасной путь Instagram: ссылка на видео в GitHub Release
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -84,7 +90,7 @@ jobs:
         run: |
           set -e
           only=""
-          case "$ONLY" in youtube|instagram) only="--only $ONLY";; esac
+          case "$ONLY" in youtube|instagram|tiktok) only="--only $ONLY";; esac
           for s in $SLUGS; do
             python -m stickman.build "$s" --out data/output/stickman
             python -m stickman.publish "$s" --video "data/output/stickman/$s.mp4" $only

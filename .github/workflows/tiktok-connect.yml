@@ -1,0 +1,31 @@
+name: TikTok connect
+
+# Один раз: меняет одноразовый код входа TikTok (секрет TIKTOK_AUTH_CODE) на постоянный ключ
+# (секрет TIKTOK_REFRESH_TOKEN). Инструкция: docs/TIKTOK_SETUP.md.
+on:
+  workflow_dispatch:
+  push:   # регистрация workflow в GitHub; без секрета TIKTOK_AUTH_CODE ничего не делает
+    branches: [claude/stickman-autopilot]
+    paths: [".github/workflows/tiktok-connect.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Подключить TikTok
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_AUTH_CODE: ${{ secrets.TIKTOK_AUTH_CODE }}
+          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m stickman.tiktok_connect

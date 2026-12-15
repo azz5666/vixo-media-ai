@@ -7,20 +7,18 @@
 from __future__ import annotations
 
 import os
-import subprocess
 import sys
 
+from stickman import secrets
 from vixo import instagram
 
 
 def main() -> int:
     token = (os.environ.get("INSTAGRAM_ACCESS_TOKEN") or "").strip()
-    gh = (os.environ.get("GH_SECRETS_TOKEN") or "").strip()
-    repo = os.environ.get("GITHUB_REPOSITORY", "")
     if not token:
         print("Instagram не подключён - продлевать нечего")
         return 0
-    if not gh:
+    if not secrets.can_write():
         print("Нет секрета GH_SECRETS_TOKEN: токен Instagram не продлевается сам (живёт 60 дней)")
         return 0
     try:
@@ -28,10 +26,7 @@ def main() -> int:
     except instagram.InstagramError as exc:
         print("Продлить токен Instagram не удалось: %s" % exc)
         return 0
-    proc = subprocess.run(["gh", "secret", "set", "INSTAGRAM_ACCESS_TOKEN", "--repo", repo],
-                          input=new.encode(), env=dict(os.environ, GH_TOKEN=gh),
-                          stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-    if proc.returncode != 0:
+    if not secrets.set_secret("INSTAGRAM_ACCESS_TOKEN", new):
         print("GitHub не дал обновить секрет (проверьте права GH_SECRETS_TOKEN: Secrets - Read and write)")
         return 0
     print("Токен Instagram продлён ещё на %d дней" % (expires // 86400))
