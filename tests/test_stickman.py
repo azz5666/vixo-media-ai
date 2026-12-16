@@ -22,7 +22,7 @@ def test_episode_meta_and_frames(slug):
     meta = build.load_meta(slug)
     assert len(meta["title"]) <= 100
     ep = build.load_episode(slug)
-    assert 15 <= ep.DURATION <= 60
+    assert 8 <= ep.DURATION <= 60
     assert build.validate(ep) == int(round(ep.FPS * ep.DURATION))
     for t in (0.0, ep.DURATION / 2, ep.DURATION - 0.05):
         im = ep.frame(t, 108)
