@@ -21,8 +21,27 @@
     "min_hours_between_publications": 5
   },
   "trends": {
-    "queries": ["stickman animation", "funny animation shorts", "money tips", "side hustle", "small business story", "entrepreneur funny"],
+    "queries": [
+      "stickman animation",
+      "funny animation shorts",
+      "money tips",
+      "side hustle",
+      "small business story",
+      "entrepreneur funny"
+    ],
     "max_queries": 6,
-    "days": 7
+    "days": 7,
+    "language": "en",
+    "region": "US"
+  },
+  "formats": {
+    "stick_vs": {
+      "min_seconds": 8,
+      "max_seconds": 18
+    },
+    "business": {
+      "min_seconds": 30,
+      "max_seconds": 60
+    }
   }
 }

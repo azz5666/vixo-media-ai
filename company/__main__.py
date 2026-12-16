@@ -10,6 +10,7 @@
     python -m company decision "<текст>" [--by board]
     python -m company trends                      # собрать тренды YouTube (нужен YOUTUBE_API_KEY; в workflow)
     python -m company ideas ideas.json            # Trend Hunter: проверить и сохранить идеи
+    python -m company script <slug>               # проверить сценарий (и его соответствие эпизоду)
 """
 from __future__ import annotations
 
@@ -18,7 +19,7 @@ import json
 import os
 import sys
 
-from company import cycle, journal, memory, settings, trends
+from company import cycle, journal, memory, script, settings, trends
 
 
 def cmd_status(_a) -> int:
@@ -109,6 +110,16 @@ def cmd_ideas(a) -> int:
     return 0
 
 
+def cmd_script(a) -> int:
+    errs = script.check_episode(a.slug)
+    if errs:
+        print("Сценарий не принят:\n- " + "\n- ".join(errs), file=sys.stderr)
+        return 2
+    journal.log("story_writer", "script_ok", episode=a.slug)
+    print("Сценарий в порядке: %s" % a.slug)
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="python -m company", description="Пульт AI-компании")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -145,6 +156,9 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("file")
     p.add_argument("--date", default="")
     p.set_defaults(fn=cmd_ideas)
+    p = sub.add_parser("script")
+    p.add_argument("slug")
+    p.set_defaults(fn=cmd_script)
     return ap
 
 

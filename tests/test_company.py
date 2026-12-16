@@ -174,3 +174,31 @@ def test_ideas_need_evidence_or_hypothesis(tmp_path, cfg):
     p = trends.attach_ideas([hyp, good], tdir)
     saved = json.loads(p.read_text())
     assert saved["ideas"][0]["potential"] == 70
+
+
+# --- Этап 3: сценарист ---
+from company import script  # noqa: E402
+
+
+def test_reference_script_is_valid():
+    assert script.check_episode("ketchup_last_drop") == []
+
+
+def test_script_validation_catches_gaps(cfg):
+    sc = json.loads(script.path_for("ketchup_last_drop").read_text(encoding="utf-8"))
+    bad = json.loads(json.dumps(sc))
+    del bad["next_hook"]
+    bad["scenes"][2]["start"] = 2.0
+    bad["scenes"][0]["sound"] = ""
+    errs = script.validate(bad, cfg)
+    assert any("next_hook" in e for e in errs)
+    assert any("сцена 3" in e for e in errs)
+    assert any("сцена 1" in e for e in errs)
+    long = dict(sc, format="stick_vs", duration=40)
+    assert any("вне окна" in e for e in script.validate(long, cfg))
+
+
+def test_missing_script_reported(tmp_path):
+    eps = tmp_path / "stickman" / "episodes"
+    (eps / "x").mkdir(parents=True)
+    assert "сценарист не сдал" in script.check_episode("x", eps)[0]

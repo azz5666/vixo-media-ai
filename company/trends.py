@@ -43,14 +43,16 @@ def collect(env: dict, cfg: dict = None, http=None, now: dt.datetime = None) -> 
     tcfg = cfg["trends"]
     after = (now - dt.timedelta(days=tcfg["days"])).strftime("%Y-%m-%dT%H:%M:%SZ")
     out = {"date": now.strftime("%Y-%m-%d"), "taken_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-           "source": "YouTube Data API v3 (search.list order=viewCount, videoDuration=short ≤ 4 мин; videos.list)",
+           "source": "YouTube Data API v3 (search.list order=viewCount, videoDuration=short ≤ 4 мин, язык %s, регион %s; videos.list)"
+                     % (tcfg.get("language") or "любой", tcfg.get("region") or "любой"),
            "period_days": tcfg["days"], "unavailable": dict(UNAVAILABLE), "queries": [], "errors": [], "ideas": []}
     if not key:
         out["errors"].append("нет секрета YOUTUBE_API_KEY — данные не собраны")
         return out
     for q in tcfg["queries"][:tcfg["max_queries"]]:
         try:
-            ids = youtube.search_videos(key, q, after, 15, http=http)
+            ids = youtube.search_videos(key, q, after, 15, http=http, language=tcfg.get("language", ""),
+                                        region=tcfg.get("region", ""))
             stats = youtube.video_stats(key, ids, http=http)
         except youtube.YouTubeError as exc:
             out["errors"].append("%s: %s" % (q, exc))

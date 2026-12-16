@@ -1,0 +1,18 @@
+{
+  "title": "Stick vs Ketchup #1",
+  "format": "stick_vs",
+  "idea": "Stick needs one last drop of ketchup for his fries; the bottle fights back.",
+  "message": "The harder you force it, the bigger the mess — and the universe always gets the last word.",
+  "trend_ref": "",
+  "duration": 10.2,
+  "continuity": "Первая серия «Stick vs». Задаёт тон: каждая победа Stick тут же оборачивается новой бедой. Ракушка — на полке.",
+  "scenes": [
+    {"start": 0.0, "end": 1.05, "action": "Крупно: дрожащая бутылка над тарелкой, капля висит на носике. Pfft — пусто.", "emotion": "neutral → shock", "dialogue": "Caption: LAST DROP. / STICK vs KETCHUP #1", "visual": "Крупный план лица и бутылки, кухня тёплая, тарелка с картошкой.", "sound": "Стинг на 0.0, «pfft» пустой бутылки."},
+    {"start": 1.05, "end": 2.45, "action": "Трясёт бутылку всё сильнее, лампа над столом качается (надорванный шнур виден).", "emotion": "angry", "dialogue": "Stick: «хм!» (без слов)", "visual": "Средний план, лампа в кадре — закладка финала.", "sound": "Тряска, рык героя."},
+    {"start": 2.45, "end": 4.0, "action": "Заглядывает в горлышко — SPLAT в лицо.", "emotion": "shock", "dialogue": "Caption: NOPE.", "visual": "Кетчуп на лбу (не похож на кровь).", "sound": "Мокрый шлепок."},
+    {"start": 4.0, "end": 5.9, "action": "Ставит бутылку на пол, прыгает и топает — взрыв кетчупа по всей кухне, кроме тарелки.", "emotion": "angry → tired", "dialogue": "Caption: FINE.", "visual": "Вся кухня красная, тарелка чистая.", "sound": "Музыка обрывается на топе, бум."},
+    {"start": 5.9, "end": 8.65, "action": "Тишина; последняя капля стекает с лампы точно на одну картошку. Он берёт её и откусывает.", "emotion": "tired → grin", "dialogue": "Caption: Perfect.", "visual": "Капля в центре кадра, крупно.", "sound": "Тишина, «плинк» капли, мягкий пэд."},
+    {"start": 8.65, "end": 10.2, "action": "Надорванный шнур рвётся — лампа в кетчупе падает ему на голову.", "emotion": "grin → shock", "dialogue": "", "visual": "Белая вспышка, конец сразу после удара.", "sound": "Щелчок, clunk, wah-wah."}
+  ],
+  "next_hook": "Stick vs <следующий предмет> #2 — бытовой предмет снова сильнее."
+}
