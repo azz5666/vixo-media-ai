@@ -1,0 +1,29 @@
+{
+  "slug": "vending_kick",
+  "title": "The vending machine had instructions all along 🍫👟 #Shorts",
+  "description": "Stuck snack. Tap, shake, kick — nothing. Then he reads the sticker.\nLook at the bottom of the machine from the very first second.\n\nOriginal 2D stickman animation, made with code.\n\n#shorts #stickman #animation #vendingmachine #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "vending machine",
+    "stuck snack",
+    "relatable",
+    "funny",
+    "loop",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "duration": 20.4,
+  "made": "2026-12-16",
+  "idea": "Hook: the snack tips and stops on the edge. Tap, shake, kick (ouch); a second snack jams on the first. He slumps and sees the 'KICK HERE' boot sticker at the bottom that was there from frame 0: one toe tap, everything drops; the change clinks out and he puts it right back in (loop).",
+  "research": "Best performers per stats 16.12 (first_cup 1361/20, dead_bulb 1186/24, gift_wrap 1230/12): one object, one clear everyday problem, standing hero with a face, twist + loop. Stuck-snack vending machine is a universally relatable, wordless problem. New setting: hallway.",
+  "producer": {
+    "score": 7.4,
+    "rounds": 5,
+    "passed": true,
+    "rewatch": "наклейка KICK с ботинком видна и блестит с первого кадра + петля: монета → снова застряло",
+    "concepts": "Автомат со снеками (выбран, лучший формат по статистике) · блин на потолке (доработка, 7.0–7.2) · дверь PUSH/PULL (7.2)",
+    "notes": "Круги 6.8 → 6.9 → 7.4 → 7.4 → 7.1; опубликована версия 4-го круга (7.4, все пункты ≥6). Bar 7.0 per owner 16.12."
+  }
+}
