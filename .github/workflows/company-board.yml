@@ -1,0 +1,44 @@
+name: Company board report
+
+# Когда автопилот пушит отчёт совета директоров (company/board/YYYY-MM-DD.md) — краткая версия в Telegram.
+on:
+  push:
+    branches: [claude/stickman-autopilot]
+    paths: ["company/board/20*.md"]
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Отправить отчёт совета
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then BEFORE="$AFTER~1"; fi
+          f=$(git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- 'company/board/20*.md' | sort | tail -1)
+          [ -n "$f" ] || { echo "нет нового отчёта"; exit 0; }
+          python -m company board-save "$f"
+          python - "$f" <<'PY'
+          import os, sys
+          from company import board
+          from vixo import telegram
+          text = board.telegram_text(open(sys.argv[1], encoding="utf-8").read())
+          print(text)
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          if token and chat.lstrip("-").isdigit():
+              telegram.send_message(token, int(chat), text)
+          PY

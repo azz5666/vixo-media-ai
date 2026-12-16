@@ -202,3 +202,95 @@ def test_missing_script_reported(tmp_path):
     eps = tmp_path / "stickman" / "episodes"
     (eps / "x").mkdir(parents=True)
     assert "сценарист не сдал" in script.check_episode("x", eps)[0]
+
+
+# --- Этап 4: критик ---
+import shutil  # noqa: E402
+
+from company import board, critic, guard  # noqa: E402
+
+
+def _report(score_share=1.0, fixes=None):
+    return {"format": "stick_vs", "summary": "s",
+            "scores": {k: {"score": int(m * score_share), "comment": "c"} for k, _, m in critic.RUBRIC},
+            "fixes": fixes if fixes is not None else []}
+
+
+def _episode_copy(tmp_path):
+    eps = tmp_path / "stickman" / "episodes"
+    shutil.copytree(script.EPISODES / "ketchup_last_drop", eps / "ketchup_last_drop",
+                    ignore=shutil.ignore_patterns("__pycache__"))
+    return eps
+
+
+def test_rubric_sums_to_100():
+    assert sum(m for _, _, m in critic.RUBRIC) == 100
+
+
+def test_critic_pass_and_record(tmp_path, mem, cfg):
+    eps = _episode_copy(tmp_path)
+    res = critic.record("ketchup_last_drop", _report(0.9), eps, mem, cfg)
+    assert res["passed"] and res["total"] >= 75
+    meta = json.loads((eps / "ketchup_last_drop" / "episode.json").read_text(encoding="utf-8"))
+    assert meta["critic"]["passed"] is True and meta["critic"]["rounds"] == 1
+    assert journal.read("critic", mem)[-1]["episode"] == "ketchup_last_drop"
+
+
+def test_critic_fail_requires_fixes_and_weak_item_blocks(tmp_path, mem, cfg):
+    eps = _episode_copy(tmp_path)
+    with pytest.raises(ValueError, match="fixes"):
+        critic.record("ketchup_last_drop", _report(0.6), eps, mem, cfg)
+    rep = _report(1.0, fixes=["0.0 с: поднять подпись"])
+    rep["scores"]["hook"]["score"] = 5          # 100-10 = 90 баллов, но крючок < половины
+    res = critic.record("ketchup_last_drop", rep, eps, mem, cfg)
+    assert res["total"] == 90 and not res["passed"] and res["weak"] == ["hook"]
+
+
+def test_critic_auto_checks(tmp_path, mem, cfg):
+    eps = _episode_copy(tmp_path)
+    (eps / "ketchup_last_drop" / "script.json").unlink()
+    res = critic.record("ketchup_last_drop", _report(1.0, fixes=["x"]), eps, mem, cfg)
+    assert res["points"]["script_match"] == 0 and res["auto"]
+    with pytest.raises(ValueError, match="score"):
+        bad = _report(1.0)
+        bad["scores"]["visual"]["score"] = 99
+        critic.record("ketchup_last_drop", bad, eps, mem, cfg)
+
+
+# --- Этап 5: совет директоров и защита ---
+BOARD_OK = """# Совет директоров — 2026-12-17
+## 1. Что было сделано
+Вышел Stick vs Fly #2.
+## 2. Что получилось хорошо
+Кадр 0.
+## 3. Какие проблемы обнаружены
+Нет данных удержания.
+## 4. Какие идеи предложены
+Stick vs Price Tag.
+## 5. Какие решения приняты
+Держать 10–15 с до 23.12.
+## 6. Что необходимо сделать дальше
+Собрать 48-часовые цифры.
+## План производства на сутки
+06:17 — Stick vs Alarm #3.
+"""
+
+
+def test_board_report_validation(tmp_path, mem):
+    assert board.validate(BOARD_OK) == []
+    broken = BOARD_OK.replace("## 3. Какие проблемы обнаружены\nНет данных удержания.\n", "")
+    assert any("проблемы" in e for e in board.validate(broken))
+    p = tmp_path / "2026-12-17.md"
+    p.write_text(BOARD_OK, encoding="utf-8")
+    assert board.save(p, mem) == []
+    tg = board.telegram_text(BOARD_OK)
+    assert "Держать 10–15 с" in tg and "План производства" in tg and "Кадр 0" not in tg
+
+
+def test_guard_flags_code_but_not_episodes():
+    files = ["stickman/episodes/x/episode.py", "company/memory/critic.jsonl", "company/board/2026-12-17.md",
+             "stickman/publish.py", "company/config.json", ".github/workflows/stickman-publish.yml",
+             "stickman/PRODUCER.md"]
+    assert guard.protected(files) == ["stickman/publish.py", "company/config.json",
+                                      ".github/workflows/stickman-publish.yml", "stickman/PRODUCER.md"]
+    assert "git revert" in guard.alert_text(["a.py"], ["abc msg"])

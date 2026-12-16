@@ -11,6 +11,11 @@
     python -m company trends                      # собрать тренды YouTube (нужен YOUTUBE_API_KEY; в workflow)
     python -m company ideas ideas.json            # Trend Hunter: проверить и сохранить идеи
     python -m company script <slug>               # проверить сценарий (и его соответствие эпизоду)
+    python -m company critic-pack <slug> --out DIR  # материалы для независимого критика
+    python -m company critic <slug> report.json     # записать вердикт критика (100 баллов)
+    python -m company board-pack --out DIR        # материалы совета директоров
+    python -m company board-save company/board/<дата>.md  # проверить и зарегистрировать отчёт совета
+    python -m company board-telegram <файл>       # краткая версия отчёта (для workflow)
 """
 from __future__ import annotations
 
@@ -19,7 +24,7 @@ import json
 import os
 import sys
 
-from company import cycle, journal, memory, script, settings, trends
+from company import board, critic, cycle, journal, memory, script, settings, trends
 
 
 def cmd_status(_a) -> int:
@@ -120,6 +125,53 @@ def cmd_script(a) -> int:
     return 0
 
 
+def cmd_critic_pack(a) -> int:
+    out = critic.pack(a.slug, a.out)
+    print("Материалы для критика: %s" % out)
+    print("Шкала:\n" + critic.rubric_text())
+    return 0
+
+
+def cmd_critic(a) -> int:
+    if not settings.enabled("critic"):
+        print("Критик выключен владельцем — вердикт не нужен")
+        return 0
+    with open(a.report, encoding="utf-8") as fh:
+        rep = json.load(fh)
+    try:
+        res = critic.record(a.slug, rep)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    print("Критик: %d/100 (порог %d) — %s, круг %d" % (res["total"], res["threshold"],
+                                                     "ПРИНЯТ" if res["passed"] else "НА ДОРАБОТКУ", res["rounds"]))
+    for x in res["auto"]:
+        print("  авто: " + x)
+    for f in res["fixes"]:
+        print("  - " + f)
+    return 0 if res["passed"] else 4
+
+
+def cmd_board_pack(a) -> int:
+    print("Материалы совета: %s" % board.pack(a.out))
+    return 0
+
+
+def cmd_board_save(a) -> int:
+    errs = board.save(a.file)
+    if errs:
+        print("Отчёт совета не принят:\n- " + "\n- ".join(errs), file=sys.stderr)
+        return 2
+    print("Отчёт совета принят: %s" % a.file)
+    return 0
+
+
+def cmd_board_telegram(a) -> int:
+    with open(a.file, encoding="utf-8") as fh:
+        sys.stdout.write(board.telegram_text(fh.read()))
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="python -m company", description="Пульт AI-компании")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -159,6 +211,23 @@ def parser() -> argparse.ArgumentParser:
     p = sub.add_parser("script")
     p.add_argument("slug")
     p.set_defaults(fn=cmd_script)
+    p = sub.add_parser("critic-pack")
+    p.add_argument("slug")
+    p.add_argument("--out", required=True)
+    p.set_defaults(fn=cmd_critic_pack)
+    p = sub.add_parser("critic")
+    p.add_argument("slug")
+    p.add_argument("report")
+    p.set_defaults(fn=cmd_critic)
+    p = sub.add_parser("board-pack")
+    p.add_argument("--out", required=True)
+    p.set_defaults(fn=cmd_board_pack)
+    p = sub.add_parser("board-save")
+    p.add_argument("file")
+    p.set_defaults(fn=cmd_board_save)
+    p = sub.add_parser("board-telegram")
+    p.add_argument("file")
+    p.set_defaults(fn=cmd_board_telegram)
     return ap
 
 

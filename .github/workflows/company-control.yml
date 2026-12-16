@@ -1,0 +1,52 @@
+name: Company control
+
+# Ручное управление владельца с телефона: Actions → Company control → Run workflow.
+# Включить/выключить любого агента или всю публикацию. Изменение коммитится в company/config.json.
+on:
+  push:   # регистрация workflow в GitHub; при push ничего не меняет
+    branches: [claude/stickman-autopilot]
+    paths: [".github/workflows/company-control.yml"]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "что переключить"
+        type: choice
+        options: [publishing, trend_hunter, story_writer, producer, critic, board]
+      state:
+        description: "включить или выключить"
+        type: choice
+        options: ["off", "on"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stickman-publish
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: claude/stickman-autopilot
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Переключить
+        env:
+          TARGET: ${{ inputs.target }}
+          STATE: ${{ inputs.state }}
+        run: |
+          python -m company agent "$STATE" "$TARGET"
+          git add company/config.json company/memory/log
+          git -c user.name="vixo-owner-control" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Owner control: $TARGET $STATE"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin claude/stickman-autopilot && git push -q origin HEAD:claude/stickman-autopilot && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

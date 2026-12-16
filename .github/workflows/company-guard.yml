@@ -1,0 +1,49 @@
+name: Company guard
+
+# Каждый пуш в ветку автопилота: если изменены код, workflows, пульт компании (company/config.json)
+# или стандарты — владельцу приходит уведомление в Telegram со списком файлов и коммитов.
+on:
+  push:
+    branches: [claude/stickman-autopilot]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Проверить изменения
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            BEFORE="$AFTER~1"
+          fi
+          git diff --name-only "$BEFORE" "$AFTER" > /tmp/files.txt
+          git log --format='%h %an: %s' "$BEFORE..$AFTER" > /tmp/commits.txt
+          python - <<'PY'
+          import os
+          from company import guard
+          from vixo import telegram
+          files = guard.protected(open("/tmp/files.txt").read().split())
+          if not files:
+              print("Защищённые файлы не менялись")
+              raise SystemExit(0)
+          text = guard.alert_text(files, open("/tmp/commits.txt").read().splitlines())
+          print(text)
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          if token and chat.lstrip("-").isdigit():
+              telegram.send_message(token, int(chat), text)
+          PY
