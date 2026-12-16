@@ -1,0 +1,40 @@
+name: Company trends
+
+# Разведчик трендов вручную (каждый день он и так запускается внутри «Stickman report»).
+# Собирает только реальные данные YouTube Data API и сохраняет в company/memory/trends/.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stickman-publish
+  cancel-in-progress: false
+
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: claude/stickman-autopilot
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Тренды
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python -m company trends
+      - name: Сохранить
+        run: |
+          git add company/memory/trends company/memory/log || true
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="vixo-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Trends: $(date -u +%F)"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin claude/stickman-autopilot && git push -q origin HEAD:claude/stickman-autopilot && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

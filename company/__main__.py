@@ -8,14 +8,17 @@
     python -m company step <agent> [--episode slug] [--note ...]
     python -m company log <agent> <event> [--note ...]
     python -m company decision "<текст>" [--by board]
+    python -m company trends                      # собрать тренды YouTube (нужен YOUTUBE_API_KEY; в workflow)
+    python -m company ideas ideas.json            # Trend Hunter: проверить и сохранить идеи
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 
-from company import cycle, journal, memory, settings
+from company import cycle, journal, memory, settings, trends
 
 
 def cmd_status(_a) -> int:
@@ -80,6 +83,32 @@ def cmd_decision(a) -> int:
     return 0
 
 
+def cmd_trends(_a) -> int:
+    if not settings.enabled("trend_hunter"):
+        print("Разведчик трендов выключен — пропускаю")
+        return 0
+    data = trends.collect(dict(os.environ))
+    p = trends.save(data)
+    n = sum(len(q["videos"]) for q in data["queries"])
+    journal.log("trend_hunter", "collect", videos=n, errors=data["errors"])
+    print("Тренды: %d запросов, %d роликов → %s" % (len(data["queries"]), n, p.relative_to(settings.ROOT)))
+    for e in data["errors"]:
+        print("  ! " + e)
+    return 0 if data["queries"] or not data["errors"] else 1
+
+
+def cmd_ideas(a) -> int:
+    with open(a.file, encoding="utf-8") as fh:
+        ideas = json.load(fh)
+    try:
+        p = trends.attach_ideas(ideas, date=a.date)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    print("Идеи сохранены → %s" % p.relative_to(settings.ROOT))
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="python -m company", description="Пульт AI-компании")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -111,6 +140,11 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("text")
     p.add_argument("--by", default="board")
     p.set_defaults(fn=cmd_decision)
+    sub.add_parser("trends").set_defaults(fn=cmd_trends)
+    p = sub.add_parser("ideas")
+    p.add_argument("file")
+    p.add_argument("--date", default="")
+    p.set_defaults(fn=cmd_ideas)
     return ap
 
 
@@ -118,7 +152,7 @@ def main(argv=None) -> int:
     a = parser().parse_args(argv)
     try:
         return a.fn(a)
-    except (settings.ConfigError, cycle.CycleError) as exc:
+    except (settings.ConfigError, cycle.CycleError, OSError, json.JSONDecodeError) as exc:
         print("Ошибка: %s" % exc, file=sys.stderr)
         return 2
 

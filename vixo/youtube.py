@@ -215,3 +215,15 @@ def channel_stats(api_key: str, channel_id: str, http: Optional[Http] = None) ->
     return {"title": (items[0].get("snippet") or {}).get("title", ""),
             "subscribers": None if st.get("hiddenSubscriberCount") else int(st.get("subscriberCount", 0) or 0),
             "views": int(st.get("viewCount", 0) or 0), "videos": int(st.get("videoCount", 0) or 0)}
+
+
+def search_videos(api_key: str, query: str, published_after: str, max_results: int = 15,
+                  http: Optional[Http] = None) -> list:
+    """Поиск коротких роликов (videoDuration=short — до 4 мин) по запросу, самые просматриваемые за период.
+
+    Стоит 100 единиц квоты (из 10 000 в сутки). Возвращает id роликов; цифры — через video_stats.
+    """
+    data = _get_json("search", {"part": "snippet", "type": "video", "videoDuration": "short", "order": "viewCount",
+                                "q": query, "publishedAfter": published_after,
+                                "maxResults": str(max(1, min(int(max_results), 50)))}, api_key, http)
+    return [(it.get("id") or {}).get("videoId") for it in data.get("items", []) if (it.get("id") or {}).get("videoId")]

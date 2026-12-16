@@ -121,3 +121,56 @@ def test_memory_index_from_real_repo(mem):
     assert "first_cup" in slugs and "ketchup_last_drop" in slugs
     assert idx["series"]["Stick vs Ketchup"]["next"] >= 2
     assert "Память компании" in memory.context(idx, mem)
+
+
+# --- Этап 2: разведчик трендов ---
+from company import trends  # noqa: E402
+
+
+def _fake_youtube(calls):
+    def http(method, url, headers, body):
+        calls.append(url)
+        if "/search?" in url:
+            items = [{"id": {"videoId": "v1"}}, {"id": {"videoId": "v2"}}]
+            return 200, {}, json.dumps({"items": items}).encode()
+        items = [
+            {"id": "v1", "snippet": {"title": "Side hustle fail", "channelId": "c1", "publishedAt": "2026-12-15T00:00:00Z"},
+             "statistics": {"viewCount": "200000", "likeCount": "9000"}, "status": {"privacyStatus": "public"}},
+            {"id": "v2", "snippet": {"title": "Side hustle money", "channelId": "c2", "publishedAt": "2026-12-10T00:00:00Z"},
+             "statistics": {"viewCount": "100000", "likeCount": "1000"}, "status": {"privacyStatus": "public"}},
+        ]
+        return 200, {}, json.dumps({"items": items}).encode()
+    return http
+
+
+def test_trends_collect_real_numbers_only(cfg):
+    calls = []
+    now = dt.datetime(2026, 12, 17, 4, tzinfo=UTC)
+    data = trends.collect({"YOUTUBE_API_KEY": "k"}, cfg, _fake_youtube(calls), now)
+    q = data["queries"][0]
+    assert q["videos"][0]["id"] == "v1" and q["videos"][0]["views_per_day"] == int(200000 / (52 / 24))
+    assert "side" in q["top_title_words"] and "hustle" in q["top_title_words"]
+    assert "tiktok" in data["unavailable"] and data["ideas"] == []
+    assert not any("key=k" in e for e in data["errors"])
+
+
+def test_trends_without_key_reports_error(cfg):
+    data = trends.collect({}, cfg, None, dt.datetime(2026, 12, 17, tzinfo=UTC))
+    assert data["queries"] == [] and "YOUTUBE_API_KEY" in data["errors"][0]
+
+
+def test_ideas_need_evidence_or_hypothesis(tmp_path, cfg):
+    data = trends.collect({"YOUTUBE_API_KEY": "k"}, cfg, _fake_youtube([]), dt.datetime(2026, 12, 17, tzinfo=UTC))
+    tdir = tmp_path / "trends"
+    trends.save(data, tdir)
+    good = {"title": "Stick's side hustle", "potential": 70, "relevance": "высокая", "difficulty": "medium",
+            "audience": "25-44", "why": "2 из топ-10 про side hustle", "evidence": ["https://youtube.com/shorts/v1"]}
+    fake = dict(good, evidence=["https://youtube.com/shorts/invented"])
+    hyp = dict(good, evidence=[], hypothesis=True, potential=40)
+    with pytest.raises(ValueError, match="нет в собранных"):
+        trends.attach_ideas([fake], tdir)
+    with pytest.raises(ValueError, match="potential"):
+        trends.attach_ideas([dict(good, potential=500)], tdir)
+    p = trends.attach_ideas([hyp, good], tdir)
+    saved = json.loads(p.read_text())
+    assert saved["ideas"][0]["potential"] == 70
