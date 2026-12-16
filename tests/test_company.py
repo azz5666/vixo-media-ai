@@ -294,3 +294,19 @@ def test_guard_flags_code_but_not_episodes():
     assert guard.protected(files) == ["stickman/publish.py", "company/config.json",
                                       ".github/workflows/stickman-publish.yml", "stickman/PRODUCER.md"]
     assert "git revert" in guard.alert_text(["a.py"], ["abc msg"])
+
+
+def test_series_counter_adds_real_likes(tmp_path):
+    from company import series
+    ep = tmp_path / "eps" / "a1"
+    ep.mkdir(parents=True)
+    (ep / "episode.json").write_text(json.dumps({"slug": "a1", "series": {
+        "name": "Stick Inc.", "episode": 1, "counter_end": -3, "next": "THE LOAN"}}), encoding="utf-8")
+    stats = tmp_path / "latest.json"
+    stats.write_text(json.dumps({"taken_at": "T", "videos": {"x": {"slug": "a1", "likes": 41}}}), encoding="utf-8")
+    r = series.next_episode(episodes=tmp_path / "eps", stats=stats)
+    assert (r["episode"], r["counter_start"], r["next_title_hint"]) == (2, 38, "THE LOAN")
+    r = series.next_episode(episodes=tmp_path / "eps", stats=tmp_path / "missing.json")
+    assert r["counter_start"] == -3 and "нет данных" in r["why"]
+    assert series.money(-3) == "-$3" and series.money(1234) == "$1,234"
+    assert series.next_episode(episodes=tmp_path / "none", stats=stats)["episode"] == 1

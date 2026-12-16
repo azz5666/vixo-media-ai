@@ -16,6 +16,7 @@
     python -m company board-pack --out DIR        # материалы совета директоров
     python -m company board-save company/board/<дата>.md  # проверить и зарегистрировать отчёт совета
     python -m company board-telegram <файл>       # краткая версия отчёта (для workflow)
+    python -m company series                      # Stick Inc.: номер следующей серии и старт счётчика (лайки)
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ import json
 import os
 import sys
 
-from company import board, critic, cycle, journal, memory, script, settings, trends
+from company import board, critic, cycle, journal, memory, script, series, settings, trends
 
 
 def cmd_status(_a) -> int:
@@ -225,10 +226,16 @@ def parser() -> argparse.ArgumentParser:
     p = sub.add_parser("board-save")
     p.add_argument("file")
     p.set_defaults(fn=cmd_board_save)
+    sub.add_parser("series").set_defaults(fn=cmd_series)
     p = sub.add_parser("board-telegram")
     p.add_argument("file")
     p.set_defaults(fn=cmd_board_telegram)
     return ap
+
+
+def cmd_series(_a) -> int:
+    print(json.dumps(series.next_episode(), ensure_ascii=False, indent=1))
+    return 0
 
 
 def main(argv=None) -> int:
