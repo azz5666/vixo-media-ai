@@ -17,6 +17,7 @@ from pathlib import Path
 from stickman.build import load_meta
 from stickman import secrets
 from vixo import instagram, telegram, tiktok, youtube
+from company import gate as company_gate
 
 
 def _telegram_target(env):
@@ -164,6 +165,13 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_
         if token is not None:
             telegram.send_message(token, chat, "⛔ «%s» не опубликован: не прошёл приёмку продюсера (%s/10)."
                                   % (meta["title"], meta["producer"].get("score")), http=tg_http)
+        return 1
+    ok, why = company_gate.check(meta)
+    if not ok:
+        # Пульт AI-компании: владелец выключил публикацию или критик не принял ролик.
+        print("Не публикую: %s" % why, flush=True)
+        if token is not None:
+            telegram.send_message(token, chat, "⛔ «%s» не опубликован: %s." % (meta["title"], why), http=tg_http)
         return 1
     if not want_yt:
         pass

@@ -1,0 +1,28 @@
+{
+  "_comment": "Пульт AI-компании. Меняет только владелец (кнопка Actions → Company control или прямая правка). Агенты этот файл не трогают: изменения отслеживает Company guard.",
+  "agents": {
+    "trend_hunter": true,
+    "story_writer": true,
+    "producer": true,
+    "critic": true,
+    "board": true
+  },
+  "publishing": true,
+  "critic": {
+    "pass_total": 75,
+    "min_share_per_criterion": 0.5,
+    "enforce_from": "2026-12-17"
+  },
+  "limits": {
+    "rounds_per_episode": 5,
+    "episodes_per_cycle": 3,
+    "steps_per_cycle": 40,
+    "lock_ttl_minutes": 180,
+    "min_hours_between_publications": 5
+  },
+  "trends": {
+    "queries": ["stickman animation", "funny animation shorts", "money tips", "side hustle", "small business story", "entrepreneur funny"],
+    "max_queries": 6,
+    "days": 7
+  }
+}
