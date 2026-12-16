@@ -22,7 +22,7 @@ from typography import draw_titles as _draw_titles
 from stage import keyed, K, finish_state, draw_actor, shell, clamp_camera
 
 
-FPS, DURATION = 60, 10.0
+FPS, DURATION = 60, 10.2
 F = -1
 GROUND = 816
 COUNTER = (40, 652, 344, 816)
@@ -38,8 +38,9 @@ T_PEEK, T_SPLAT = 2.45, 3.15
 T_THROW, T_LAND_B = 4.0, 4.35      # bottle hits the floor
 T_CROUCH, T_APEX, T_STOMP = 4.55, 4.95, 5.25
 T_STILL = 5.9
-T_DRIP0, T_DRIP1 = 6.9, 7.55      # drop leaves the lamp / hits the fry
-T_GRIN, T_PICK, T_BITE = 7.85, 8.35, 8.9
+T_DRIP0, T_DRIP1 = 7.0, 7.6       # drop leaves the lamp / hits the fry
+T_GRIN, T_PICK, T_BITE = 7.85, 8.2, 8.65
+T_SNAP, T_CRASH = 9.05, 9.5        # the ketchup-heavy lamp snaps off and lands on his head
 BOTTLE_FLOOR = (336, 806)
 
 H = (410, 672)
@@ -94,7 +95,10 @@ def keys():
         (T_GRIN, KF((396, 672), -92, (360, 650), (420, 652), ((384, 816), (408, 816)), -8)),
         (T_PICK, KF((396, 672), -96, (FRY[0]+14, FRY[1]+2), (420, 652), ((384, 816), (408, 816)), -14)),
         (T_BITE-.2, KF((396, 672), -90, (362, 542), (420, 652), ((384, 816), (408, 816)), 2)),
-        (DURATION, KF((396, 672), -90, (366, 548), (420, 652), ((384, 816), (408, 816)), 4)),
+        (T_SNAP, KF((396, 672), -88, (366, 548), (420, 652), ((384, 816), (408, 816)), -16)),
+        (T_CRASH, KF((396, 676), -88, (366, 552), (420, 652), ((384, 816), (408, 816)), -16)),
+        (T_CRASH+.12, KF((398, 712), -96, (372, 610), (436, 640), ((380, 816), (414, 816)), 10)),
+        (DURATION, KF((398, 704), -94, (372, 604), (436, 636), ((380, 816), (414, 816)), 8)),
     ]
     k.sort(key=lambda x: x[0])
     return k
@@ -104,10 +108,10 @@ KEYS = keys()
 
 EXPR = [(0, 'angry'), (T_PFFT[0]+.1, 'sad'), (T_SHAKE0, 'angry'), (T_PEEK, 'neutral'), (T_SPLAT, 'shock'),
         (T_SPLAT+.5, 'angry'), (T_APEX, 'angry'), (T_STOMP, 'shock'), (T_STILL, 'sad'), (T_DRIP1, 'shock'),
-        (T_GRIN, 'grin'), (T_BITE, 'happy')]
+        (T_GRIN, 'grin'), (T_BITE, 'happy'), (T_SNAP+.05, 'shock'), (T_CRASH+.1, 'tired')]
 LOOK = [(0, (-1, .6)), (T_SHAKE0, (-1, .4)), (T_PEEK, (-1, 0)), (T_SPLAT+.4, (1, 0)), (T_THROW, (-1, .7)),
         (T_STOMP, (0, 1)), (T_STILL, (-1, .2)), (T_DRIP0, (-1, -1)), (T_DRIP0+.35, (-1, .6)), (T_GRIN, (1, -.1)),
-        (T_PICK, (-1, .4)), (T_BITE-.2, (-1, 0))]
+        (T_PICK, (-1, .4)), (T_BITE-.2, (-1, 0)), (T_SNAP+.05, (-.4, -1)), (T_CRASH+.1, (1, .2))]
 
 
 def track(t, ks):
@@ -128,7 +132,7 @@ def hero(t):
 
 # ================================================================ props
 
-def bottle(p, x, y, ang, sq=0., s=1.):
+def bottle(p, x, y, ang, sq=0., s=1.35):
     """Squeeze bottle; (x, y) = grip centre, ang = nozzle direction in degrees (90 = straight down)."""
     a = math.radians(ang)
     ux, uy = math.cos(a), math.sin(a)          # towards the nozzle
@@ -155,6 +159,8 @@ def blob(p, x, y, r, c=RED, a=1., seed=0):
         rr = r*(.85+.3*rng.random())
         pts.append((x+rr*math.cos(ang), y+rr*math.sin(ang)))
     p.poly(pts, c, a=a)
+    if r > 6:
+        p.ellipse((x-r*.45, y-r*.5, x-r*.1, y-r*.25), '#ff8f80', a=.75*a)
     for k in range(int(rng.integers(2, 5))):
         ang = rng.random()*2*math.pi
         d = r*(1.3+rng.random()*.6)
@@ -181,9 +187,33 @@ def fries(p, red_fry=0.):
         p.ellipse((fx+4-6*red_fry, fy-26-5*red_fry, fx+4+6*red_fry, fy-26+5*red_fry), RED)
 
 
-def lamp(p, t):
-    x, y = LAMP
-    p.line([(x, -40), (x, y-40)], '#55575c', 2)
+def lamp_pos(t, s=None):
+    if t < T_SNAP:
+        sw = 4*math.sin((t-8.7)*14) if t > 8.7 else 0.
+        return LAMP[0]+sw, LAMP[1], 0.
+    hx, hy = s['head'] if s else (390, 500)
+    if t < T_CRASH:
+        q = (t-T_SNAP)/(T_CRASH-T_SNAP)
+        return mix(LAMP[0], hx, q), mix(LAMP[1], hy-30, q*q), 25*q
+    return hx+2, hy-30, 12.
+
+
+def lamp(p, t, s=None):
+    x, y, rot = lamp_pos(t, s)
+    if t < T_SNAP:
+        p.line([(x, -40), (x, y-70)], '#55575c', 2)
+        p.line([(x, y-70), (x+3, y-62), (x-1, y-56), (x, y-40)], '#55575c', 1.2)
+        p.line([(x+1, y-64), (x+7, y-60)], '#c8a060', 1)
+        p.line([(x, y-58), (x-6, y-55)], '#c8a060', 1)
+    else:
+        p.line([(LAMP[0], -40), (LAMP[0]+6*math.sin(t*9), LAMP[1]-60)], '#55575c', 2)
+    if rot:
+        a = math.radians(rot)
+        def tr(dx, dy):
+            return x+dx*math.cos(a)-dy*math.sin(a), y+dx*math.sin(a)+dy*math.cos(a)
+        p.poly([tr(-40, 0), tr(-18, -42), tr(18, -42), tr(40, 0)], '#3b6e8f')
+        p.poly([tr(-40, 0), tr(-28, -24), tr(-4, -30), tr(30, -14), tr(40, 0)], RED, a=.95)
+        return
     p.poly([(x-40, y), (x-18, y-42), (x+18, y-42), (x+40, y)], '#3b6e8f')
     if t >= T_STOMP:
         p.poly([(x-40, y), (x-28, y-24), (x-4, y-30), (x+30, y-14), (x+40, y)], RED, a=.95)
@@ -215,10 +245,7 @@ def face_splat(p, s, t):
     hx, hy = s['head']
     q = clamp((t-T_SPLAT)/.12)
     blob(p, hx-12, hy-22, 14*q, seed=3)
-    if t > T_SPLAT+.2:
-        d = clamp((t-T_SPLAT-.2)/1.2)
-        for i, dx in enumerate((-28, -16)):
-            p.line([(hx+dx+8, hy-12), (hx+dx+8, hy-8+10*d*(1+.4*i))], RED, 4)
+
 
 
 SPLATS = [(x, y, r, i) for i, (x, y, r) in enumerate([
@@ -255,6 +282,25 @@ def flying(p, t):
         p.ellipse((x-r, y-r, x+r, y+r), RED)
 
 
+def crash_burst(p, t, s):
+    if not T_CRASH <= t < T_CRASH+.55:
+        return
+    q = (t-T_CRASH)/.55
+    hx, hy = s['head']
+    rng = np.random.default_rng(13)
+    for k in range(18):
+        ang = rng.uniform(-math.pi, 0)
+        v = rng.uniform(250, 600)
+        x = hx+v*q*math.cos(ang)
+        y = hy-30+v*q*math.sin(ang)+700*q*q
+        r = rng.uniform(5, 11)*(1-q*.4)
+        p.ellipse((x-r, y-r, x+r, y+r), RED)
+    for k in range(6):
+        a = math.pi*(k/5)+math.pi
+        r1, r2 = 40+60*q, 55+90*q
+        p.line([(hx+r1*math.cos(a), hy-30+r1*math.sin(a)), (hx+r2*math.cos(a), hy-30+r2*math.sin(a))], '#ffffff', 4, 1-q)
+
+
 def body_red(p, s, t):
     if t < T_STOMP:
         return
@@ -282,7 +328,18 @@ def bottle_now(p, t, s):
             sq = math.exp(-((t-T_SPLAT)/.1)**2)
         if t >= T_SPLAT+.35:
             ang = mix(8, -70, clamp((t-T_SPLAT-.35)/.3))
-        bottle(p, gx, gy, ang, sq)
+        if t < T_SHAKE0:
+            gx += 1.6*math.sin(t*71)
+            ang += 2*math.sin(t*53)
+        tip = bottle(p, gx, gy, ang, sq)
+        if t < T_SHAKE0:
+            hx, hy = s['head']
+            for k, (dx, dy) in enumerate(((32, 2), (37, 20))):
+                yy = hy+dy+8*((t*1.3+k*.5) % 1)
+                p.ellipse((hx+dx-3, yy-5, hx+dx+3, yy+4), '#7cc4ef')
+        if t < T_SHAKE0:
+            wob = 1.5*math.sin(t*9)
+            p.ellipse((tip[0]-4, tip[1]-1, tip[0]+4, tip[1]+9+wob), RED)
         if T_PEEK <= t < T_SPLAT+.4 and t >= T_SPLAT-.02:
             pass
         return
@@ -349,10 +406,10 @@ def static_layer(width, z, cx, cy):
     return Image.fromarray(np.clip(arr*vign+grain, 0, 255).astype('uint8'))
 
 
-CAM = [(0, (3.0, 350, 590)), (.9, (2.8, 350, 592)), (T_SHAKE1, (2.6, 350, 590)), (T_PEEK, (3.3, 384, 524)),
-       (T_SPLAT+.6, (3.3, 384, 524)), (T_THROW+.15, (1.55, 300, 600)), (T_STILL+.4, (1.55, 300, 600)),
-       (T_DRIP0-.3, (2.4, 300, 440)), (T_DRIP1+.1, (2.8, 320, 590)), (T_GRIN, (2.5, 350, 580)),
-       (DURATION, (2.7, 352, 570))]
+CAM = [(0, (5.0, 368, 556)), (.35, (4.6, 364, 562)), (.95, (2.1, 340, 478)), (T_SHAKE1, (2.1, 340, 482)), (T_PEEK, (3.3, 396, 524)),
+       (T_SPLAT+.6, (3.3, 396, 524)), (T_THROW+.15, (1.55, 300, 600)), (T_STILL+.4, (1.55, 300, 600)),
+       (T_STILL+.6, (1.55, 300, 600)), (T_DRIP0-.3, (2.2, 330, 450)), (T_DRIP1+.1, (2.8, 330, 590)), (T_GRIN, (2.5, 350, 580)),
+       (T_SNAP-.05, (2.5, 350, 580)), (T_SNAP+.2, (2.0, 345, 500)), (DURATION, (2.3, 380, 560))]
 
 
 def camera(t):
@@ -360,7 +417,7 @@ def camera(t):
     x = keyed(t, [(a, v[1]) for a, v in CAM])
     y = keyed(t, [(a, v[2]) for a, v in CAM])
     sh = 0.
-    for at, amp in ((T_SPLAT, 4.), (T_STOMP, 12.)):
+    for at, amp in ((T_SPLAT, 4.), (T_STOMP, 12.), (T_CRASH, 14.)):
         if at <= t < at+.45:
             sh += amp*math.sin((t-at)*60)*(1-(t-at)/.45)
     return z, (x+sh, y+sh*.5)
@@ -376,7 +433,8 @@ def frame(t, width=1080):
     off = (270-cr[0]*zr, 480-cr[1]*zr)
     im = static_layer(width, zr, *cr).copy()
     p = Painter(im, zr, off)
-    lamp(p, t)
+    if t < T_SNAP:
+        lamp(p, t)
     kitchen_red(p, t)
     fries(p, clamp((t-T_DRIP1)/.08) if t < T_PICK else 0.)
     s = hero(t)
@@ -391,6 +449,9 @@ def frame(t, width=1080):
     splat_jet(p, t)
     drip(p, t)
     flying(p, t)
+    if t >= T_SNAP:
+        lamp(p, t, s)
+    crash_burst(p, t, s)
     if T_PICK <= t:
         a = s['hand']
         p.line([(a[0]-2, a[1]+6), (a[0]+2, a[1]-24)], '#e8b33c', 7)
@@ -403,25 +464,27 @@ def frame(t, width=1080):
         gx, gy = point(a, b, .5)
         for k in range(3):
             p.ellipse((gx-4+k*5-3, gy+70+18*q+k*4-3, gx-4+k*5+3, gy+70+18*q+k*4+3), '#ffffff', a=.7*(1-q))
+    if T_CRASH <= t < T_CRASH+.08:
+        p.rect((-20, -20, 560, 980), '#ffffff', a=.4*(1-(t-T_CRASH)/.08))
     if T_STOMP <= t < T_STOMP+.12:
-        p.rect((-20, -20, 560, 980), '#ffffff', a=.55*(1-(t-T_STOMP)/.12))
+        p.rect((-20, -20, 560, 980), '#ffffff', a=.25*(1-(t-T_STOMP)/.12))
     im = im if im.mode == 'RGB' else im.convert('RGB')
     _draw_titles(im, t, CARDS)
     return im
 
 
 CARDS = [
-    dict(start=-.3, end=1.0, hit=.05, lines=[(126, 74, [('LAST ', WHITE), ('DROP.', GOLD)], 0)]),
+    dict(start=-.3, end=1.0, hit=.05, lines=[(196, 30, [('STICK vs KETCHUP #1', WHITE)], 0), (126, 74, [('LAST ', WHITE), ('DROP.', GOLD)], 0)]),
     dict(start=T_SPLAT+.15, end=T_SPLAT+1.1, hit=T_SPLAT+.3, lines=[(126, 74, [('NOPE.', GOLD)], 0)]),
     dict(start=T_APEX-.2, end=T_STOMP, hit=T_APEX, lines=[(126, 70, [('FINE.', GOLD)], 0)]),
-    dict(start=T_BITE-.35, end=DURATION+.1, hit=T_BITE, lines=[(126, 74, [('Perfect.', GOLD)], 0)]),
+    dict(start=T_BITE-.3, end=T_SNAP+.1, hit=T_BITE, lines=[(126, 74, [('Perfect.', GOLD)], 0)]),
 ]
 
 
 # ================================================================ sound
 
 import sound as S  # noqa: E402
-from sound import (tt, bp, lp, add, fade, noise, thump, whoosh, pluck, pad, midi, clunk, step, pat)  # noqa: E402
+from sound import (tt, bp, lp, add, fade, noise, thump, whoosh, pluck, pad, midi, clunk, step, pat, click_metal)  # noqa: E402
 
 
 def pfft(d=.28):
@@ -495,6 +558,14 @@ def build_effects():
     add(fx, thump(.12, 600, .8), T_BITE, .35, 0, 'crunch', 'foley')
     for i, n in enumerate((72, 76, 79, 84)):
         add(fx, pluck(midi(n), .6, 1.), T_BITE+.05+i*.07, .14, 0, 'perfect arpeggio' if i == 0 else None, 'foley')
+    add(fx, click_metal(.08, 1800), T_SNAP, .5, -.1, 'SNAP: the lamp cord breaks', 'foley')
+    add(fx, whoosh(.45, 300, 2200), T_SNAP+.05, .4, 0, 'lamp falls', 'foley')
+    add(fx, voice(.3, 300, 420), T_SNAP+.1, .25, 0, 'Stick: uh-', 'voice')
+    add(fx, clunk(.5, 120), T_CRASH, .9, 0, 'BONK: lamp lands on his head', 'foley')
+    add(fx, boom(.9), T_CRASH, .7, 0, 'crash boom', 'foley')
+    add(fx, splat(.5), T_CRASH+.03, .8, 0, 'SPLASH: the ketchup from the lamp', 'foley')
+    for i, n in enumerate((55, 54, 53, 52)):
+        add(fx, pluck(midi(n), .3, .4), T_CRASH+.2+i*.09, .2, 0, 'wah-wah' if i == 0 else None, 'foley')
     return fx
 
 
@@ -520,7 +591,7 @@ def build_music():
                 add(mus, pluck(midi(c[idx]+12), .4, 1.), at, .14, .3*(1 if i % 2 else -1))
         t0 += beat*2
         b += 1
-    add(mus, pad([midi(n) for n in (48, 55, 60)], DURATION-T_GRIN+.3), T_GRIN, .5, 0)
+    add(mus, pad([midi(n) for n in (48, 55, 60)], T_CRASH-T_GRIN), T_GRIN, .5, 0)
     S.CUES.append(dict(time=0, duration=S.DUR, name='original score: tense plucky groove until the KABOOM, silence, warm pad on "Perfect."', layer='music'))
     return mus
 
