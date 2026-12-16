@@ -115,5 +115,5 @@ def attach_ideas(ideas: list, trends: Path = TRENDS, date: str = "") -> Path:
         raise ValueError("идеи не приняты:\n- " + "\n- ".join(errs))
     data["ideas"] = sorted(ideas, key=lambda i: -i["potential"])
     files[-1].write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    journal.log("trend_hunter", "ideas", top=data["ideas"][0]["title"], count=len(ideas))
+    journal.log("trend_hunter", "ideas", trends.parent, top=data["ideas"][0]["title"], count=len(ideas))
     return files[-1]

@@ -3,6 +3,9 @@ name: Company trends
 # Разведчик трендов вручную (каждый день он и так запускается внутри «Stickman report»).
 # Собирает только реальные данные YouTube Data API и сохраняет в company/memory/trends/.
 on:
+  push:   # регистрация workflow в GitHub; при push ничего не собирает
+    branches: [claude/stickman-autopilot]
+    paths: [".github/workflows/company-trends.yml"]
   workflow_dispatch:
 
 permissions:
@@ -14,6 +17,7 @@ concurrency:
 
 jobs:
   trends:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
