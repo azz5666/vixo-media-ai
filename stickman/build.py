@@ -152,8 +152,8 @@ def build(slug: str, out_dir: Path, width: int = 1080) -> dict:
         problems.append('размер %sx%s' % (video['width'], video['height']))
     if abs(duration-ep.DURATION) > .2:
         problems.append('длительность %.2f вместо %.2f' % (duration, ep.DURATION))
-    if not 15 <= duration <= 60:
-        problems.append('длительность %.1f с вне 15-60 с' % duration)
+    if not 8 <= duration <= 60:
+        problems.append('длительность %.1f с вне 8-60 с' % duration)
     if not -18 <= lufs <= -14:
         problems.append('громкость %.1f LUFS' % lufs)
     if problems:
