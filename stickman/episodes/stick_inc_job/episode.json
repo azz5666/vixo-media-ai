@@ -1,0 +1,67 @@
+{
+  "slug": "stick_inc_job",
+  "title": "Stick Inc. #3 — day 1 at the grill 🍔🔥 #Shorts",
+  "description": "Stick owes $1,100. Time to get a real job. What could go wrong?\nEvery like = +$1 for Stick. Subscribe for episode 4: THE SIDE HUSTLE.\nLast episode's likes: +$0 → counter -$1,100\n\nOriginal 2D stickman animation, made with code.\n\n#shorts #stickman #animation #business #money #job #burger #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "stick inc",
+    "first job",
+    "burger",
+    "kitchen",
+    "money",
+    "side hustle",
+    "funny",
+    "series",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "duration": 15.8,
+  "made": "2026-12-17",
+  "idea": "Stick Inc. #3: to pay back $1,100 Stick flips burgers; patty #1 sticks to the ceiling, #2 lands PERFECT in the bun (+$10 into Oink), the rush turns into juggling three patties (-$1,060), he throws soda on the grease fire — fireball (OOPS.), the paycheck $40 flips into GRILL -$500 (-$1,560), FIRED., the boss takes his burnt cap; the ceiling patty falls on his head, he bites it: PERFECT. CTA: like = +$1, NEXT: THE SIDE HUSTLE.",
+  "research": "YouTube trends 16.12 (EN/US, company/memory/trends): 'side hustle' top-10 Shorts 2.8-4.8 likes per 100 views; first job / work fails read without words. Series continuity: episode 2 promised NEXT: THE JOB.",
+  "series": {
+    "name": "Stick Inc.",
+    "episode": 3,
+    "counter_start": -1100,
+    "counter_end": -1560,
+    "next": "THE SIDE HUSTLE"
+  },
+  "critic": {
+    "total": 74,
+    "passed": false,
+    "rounds": 2,
+    "threshold": 75,
+    "points": {
+      "hook": 12,
+      "story": 11,
+      "visual": 10,
+      "characters": 7,
+      "pacing": 9,
+      "sound": 8,
+      "errors": 6,
+      "script_match": 6,
+      "duration": 5
+    },
+    "fixes": [
+      "7.0–7.4 с: показать стакан газировки в руке Stick (крупно, ≥80 px) и плеск дугой голубых капель в пламя; 7.5–7.9 с: огненный шар на весь кадр (радиус ≥ 500 px мира 540×960) с тряской камеры 6–8 px.",
+      "10.0 с: убрать завал камеры (или ≤5°) и отодвинуть кадр так, чтобы табличка «GRILL -$500» была целиком в кадре, а шапка не заходила на HUD (держать голову ниже y=290).",
+      "10.0–12.0 с: вернуть Stick нормальную длину шеи и туловища (как в 9.0 с), руки должны быть видны.",
+      "10.2–11.0 с: анимировать, как рука начальника срывает обгоревшую шапку (0.3 с, шапка уезжает влево за кадр) синхронно с кью 10.6 с.",
+      "11.4–12.6 с: показывать подпись «PERFECT.» с 11.9 с (откус, кью munch 11.95) до 12.6 с, а не только с ~12.4 с; показать момент шлепка котлеты на голову (11.55 с) крупным планом.",
+      "4.5–6.8 с: каждый шаг счётчика сопровождать видимой монетой, летящей в Oink, и одинаковым шагом +$10 (-1,090 → -1,080 → -1,070 → -1,060), добавить кью монеты и «дзынь» заказа на 5.3, 5.9 и 6.4 с."
+    ],
+    "summary": "Плотная, смешная серия с понятной без слов дугой: работа, первый успех, наплыв, пожар, вычет за гриль, увольнение, финальное PERFECT и CTA с Oink. Ролик проседает в кульминации и развязке: газировки и огненного шара на весь кадр не видно, кадр на 10.0 с завален и обрезан, шея Stick в 10–12 с вытянута вдвое, а финальная подпись PERFECT. появляется с опозданием на ~1 с.",
+    "notes": "Круг 1: 76 (принят); круг 2 после доработки: 74. Публикуется версия круга 2 (версия круга 1 не сохранена)."
+  },
+  "producer": {
+    "score": 7.2,
+    "rounds": 1,
+    "passed": false,
+    "stop_scroll": 5,
+    "rewatch": "hidden ceiling patty (1.7 s → 11.5 s) + loop to frame 0",
+    "notes": "Круг 1: среднее 7.2, крючок 5 (кадр 0 общий план). Доработка: крупный кадр 0 со вспышкой пламени и шоком, Oink смотрит на Stick, счётчик не на голове, больше огненный шар."
+  },
+  "published_by_rule": "always_publish"
+}

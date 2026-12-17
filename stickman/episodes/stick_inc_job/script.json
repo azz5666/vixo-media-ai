@@ -1,0 +1,21 @@
+{
+  "title": "Stick Inc. #3",
+  "format": "stick_inc",
+  "idea": "To pay back $1,100, Stick takes a burger-flipping job: the first patty sticks to the ceiling, the second lands PERFECT in the bun, the rush turns into juggling three patties — then he throws soda on the grease fire, the grill explodes, the paycheck becomes a $500 grill bill and he is fired. The patty from the ceiling falls on his head; he takes a bite: PERFECT.",
+  "message": "A job pays only if you don't burn the workplace. Stubborn optimist: even fired and in debt, Stick finds something perfect.",
+  "trend_ref": "Тренды 16.12 (YouTube, EN/US): «side hustle» топ-10 — 2.8–4.8 лайка на 100 просмотров (uxZg_iSLUIA, UihGB8ReTGY); подработка/первая работа — понятная без слов тема.",
+  "duration": 15.8,
+  "continuity": "Серия 3 «Stick Inc.». Счётчик стартует с -$1,100 (итог серии 2). Oink на прилавке реагирует на каждую глупость, монеты зарплаты падают в него. Рука в костюме с запонкой — тот же «банкир», теперь начальник. Фраза «PERFECT.» — фирменная. Голос Stick — только звуки без слов.",
+  "scenes": [
+    {"start": 0.0, "end": 1.4, "action": "Крупно: Stick в бумажной шапке с лопаткой над пылающим грилем, котлета в воздухе; Oink на прилавке мотает головой.", "emotion": "Stick: азарт; Oink: страх", "dialogue": "Caption: DAY 1. / STICK INC. #3; HUD: -$1,100", "visual": "Гриль с пламенем, котлета, лицо, Oink.", "sound": "Стинг на 0.0, шипение гриля."},
+    {"start": 1.4, "end": 2.6, "action": "Бросок 1: котлета улетает вверх и прилипает к потолку. Stick смотрит вверх, пожимает плечами.", "emotion": "удивление → пофигизм", "dialogue": "", "visual": "Котлета на потолке (спрятанная деталь для финала).", "sound": "Свист, шлёп."},
+    {"start": 2.6, "end": 4.3, "action": "Бросок 2: котлета ровно в булку. Монета начальника падает в Oink: -$1,100 → -$1,090.", "emotion": "гордость", "dialogue": "Caption: PERFECT.", "visual": "Булка поднята вверх, монета в щель Oink.", "sound": "Арпеджио «perfect», звон монеты."},
+    {"start": 4.3, "end": 6.8, "action": "Наплыв: чеки заказов один за другим, Stick жонглирует тремя котлетами, монеты летят в Oink: -$1,060.", "emotion": "азарт, пот", "dialogue": "", "visual": "Растущая лента чеков, три котлеты в воздухе.", "sound": "Удары чеков, «дзынь» заказа, свисты, монеты, быстрый грув."},
+    {"start": 6.8, "end": 8.8, "action": "Гриль перегрет, пламя до потолка; Stick плескает газировкой — огненный шар. Дым рассеивается: Stick в саже, гриль сгорел.", "emotion": "паника → оцепенение", "dialogue": "Caption: OOPS.", "visual": "Огненный шар на весь кадр, тряска, дым.", "sound": "Рёв огня, БУМ, кашель без слов."},
+    {"start": 8.8, "end": 10.2, "action": "Рука начальника приносит чек «PAYCHECK $40» и переворачивает: «GRILL -$500». Счётчик -$1,060 → -$1,560, красный. Oink падает в обморок.", "emotion": "надежда → шок", "dialogue": "", "visual": "Бумага переворачивается, красная вспышка счётчика.", "sound": "Шелест, зуммер ошибки."},
+    {"start": 10.2, "end": 11.4, "action": "Рука показывает на выход и срывает обгоревшую шапку.", "emotion": "грусть", "dialogue": "Caption: FIRED.", "visual": "Указующий палец, шапка уезжает.", "sound": "Стинг, свист."},
+    {"start": 11.4, "end": 12.6, "action": "Котлета с потолка падает Stick на голову; он берёт её, откусывает и улыбается.", "emotion": "грусть → блаженство", "dialogue": "Caption: PERFECT.", "visual": "Крупно лицо с котлетой.", "sound": "Шлёп, хруст, довольное «ммм»."},
+    {"start": 12.6, "end": 15.8, "action": "Призыв: Oink крупно, LIKE — монета в щель, -$1,560 → -$1,559, SUBSCRIBE → SUBSCRIBED, колокольчик; «NEXT: THE SIDE HUSTLE»; камера возвращается к грилю — петля к кадру 0.", "emotion": "Oink: надежда", "dialogue": "Caption: LIKE = +$1 / FOR STICK'S MILLION / NEXT: THE SIDE HUSTLE", "visual": "Крупно Oink, кнопки в безопасной зоне.", "sound": "Монета, щелчок, колокольчик, джингл."}
+  ],
+  "next_hook": "NEXT: THE SIDE HUSTLE — уволенный Stick открывает свою подработку. Счётчик серии 4 = -$1,560 + реальные лайки серии 3."
+}

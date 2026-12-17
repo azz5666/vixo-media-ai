@@ -20,3 +20,13 @@
 {"agent": "critic", "episode": "stick_inc_loan", "event": "verdict", "passed": false, "round": 1, "total": 70, "ts": "2026-12-17T08:31:32Z"}
 {"agent": "company", "episodes": ["stick_inc_loan"], "event": "cycle_finish", "ok": false, "slot": "2026-12-17T08", "steps": 1, "summary": "Stick Inc. #2: решение владельца — выпуск после критика; критик 70/100 (<75) — не опубликован", "ts": "2026-12-17T08:31:32Z"}
 {"agent": "story_writer", "episode": "stick_inc_loan", "event": "script_ok", "ts": "2026-12-17T08:53:11Z"}
+{"agent": "company", "event": "cycle_start", "slot": "2026-12-17T13", "ts": "2026-12-17T13:21:59Z"}
+{"agent": "trend_hunter", "episode": "", "event": "step", "note": "THE JOB: работа ради долга; тренды 16.12 (side hustle) переиспользованы — совет: один сбор за цикл", "round": null, "slot": "2026-12-17T13", "ts": "2026-12-17T13:23:31Z"}
+{"agent": "story_writer", "episode": "stick_inc_job", "event": "script_ok", "ts": "2026-12-17T13:23:31Z"}
+{"agent": "story_writer", "episode": "stick_inc_job", "event": "step", "note": "", "round": null, "slot": "2026-12-17T13", "ts": "2026-12-17T13:23:31Z"}
+{"agent": "producer", "episode": "stick_inc_job", "event": "step", "note": "", "round": 1, "slot": "2026-12-17T13", "ts": "2026-12-17T13:23:31Z"}
+{"agent": "critic", "episode": "stick_inc_job", "event": "step", "note": "", "round": 1, "slot": "2026-12-17T13", "ts": "2026-12-17T13:29:56Z"}
+{"agent": "critic", "episode": "stick_inc_job", "event": "verdict", "passed": true, "round": 1, "total": 76, "ts": "2026-12-17T13:34:16Z"}
+{"agent": "critic", "episode": "stick_inc_job", "event": "step", "note": "", "round": 2, "slot": "2026-12-17T13", "ts": "2026-12-17T13:35:25Z"}
+{"agent": "critic", "episode": "stick_inc_job", "event": "verdict", "passed": false, "round": 2, "total": 74, "ts": "2026-12-17T13:37:26Z"}
+{"agent": "producer", "episode": "stick_inc_job", "event": "step", "note": "", "round": 2, "slot": "2026-12-17T13", "ts": "2026-12-17T13:37:26Z"}
