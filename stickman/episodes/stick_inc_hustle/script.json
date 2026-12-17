@@ -1,0 +1,19 @@
+{
+  "title": "Stick Inc. #4",
+  "format": "stick_inc",
+  "idea": "Fired, Stick opens his own burger stand ($5). A giant food truck parks next to him at $4 and the crowd walks over. PRICE WAR: $3 vs $2, $1 vs 50¢ — Stick goes FREE! The crowd eats all ten burgers (each cost him $2), SOLD OUT. The truck flips to $6 and the crowd walks back. Hungry, Stick buys a burger from the truck for $6: CUSTOMER.",
+  "message": "A price war you can't afford is just paying people to eat. Lesson #4: never compete on price with a bigger rival.",
+  "trend_ref": "Тренды 16.12 (YouTube, EN/US): «side hustle» топ-10 — 2.8–4.8 лайка на 100 просмотров; «small business story» — ролики про цены и конкурентов (AkiCKyPzFtM, J1kuRHiSsd4).",
+  "duration": 15.8,
+  "continuity": "Серия 4 «Stick Inc.». Счётчик стартует с -$1,560 (итог серии 3). Уволенный из бургерной Stick открывает свою точку (тот же полосатый навес, что у лимонада в серии 1). Oink на прилавке. Рука с запонкой — владелец фудтрака. Голос Stick — только звуки без слов.",
+  "scenes": [
+    {"start": 0.0, "end": 1.4, "action": "Stick гордо у своего стенда, табличка «$5»; слева с гудком въезжает огромный фудтрак, на его крыше «$4». Stick в шоке, Oink мотает головой.", "emotion": "гордость → шок", "dialogue": "Caption: SIDE HUSTLE. / STICK INC. #4; HUD: -$1,560", "visual": "Стенд, гора бургеров, нос фудтрака.", "sound": "Стинг на 0.0, гудок грузовика."},
+    {"start": 1.4, "end": 2.6, "action": "Толпа покупателей (головы внизу кадра) уходит от Stick к фудтраку.", "emotion": "растерянность", "dialogue": "", "visual": "Головы скользят влево.", "sound": "Топот толпы."},
+    {"start": 2.6, "end": 5.0, "action": "Ценовая война: Stick переворачивает табличку $3 — трак $2 — Stick $1 — трак 50¢ — Stick FREE!; толпа каждый раз перебегает туда, где дешевле.", "emotion": "азарт, злость", "dialogue": "Caption: PRICE WAR.", "visual": "Таблички переворачиваются всё быстрее, камера дёргается.", "sound": "Щелчки табличек, нарастающий ритм, топот."},
+    {"start": 5.0, "end": 7.7, "action": "Толпа штурмует стенд: бургеры улетают один за другим (каждый стоил Stick $2): -$1,560 → -$1,580.", "emotion": "радость → тревога", "dialogue": "", "visual": "Бургеры вылетают со стенда в толпу, гора тает.", "sound": "Хлопки, чавканье, обратная касса."},
+    {"start": 7.7, "end": 9.8, "action": "Табличка Stick: SOLD OUT. Трак переворачивает цену на $6 — толпа уходит к нему. Oink падает в обморок.", "emotion": "шок → уныние", "dialogue": "", "visual": "Пустой стенд, «$6» на траке.", "sound": "Зуммер, топот, удар Oink."},
+    {"start": 9.8, "end": 12.6, "action": "Голодный Stick платит руке владельца трака $6 и получает бургер, откусывает. -$1,586.", "emotion": "голод → смирение", "dialogue": "Caption: CUSTOMER.", "visual": "Рука в костюме с запонкой, монета, бургер.", "sound": "Звон монеты, хруст, вздох."},
+    {"start": 12.6, "end": 15.8, "action": "Призыв: Oink крупно, LIKE — монета в щель, -$1,586 → -$1,585, SUBSCRIBE → SUBSCRIBED; «NEXT: THE AD»; возврат к кадру 0 — петля.", "emotion": "Oink: надежда", "dialogue": "Caption: LIKE = +$1 / FOR STICK'S MILLION / NEXT: THE AD", "visual": "Крупно Oink, кнопки.", "sound": "Монета, щелчок, колокольчик, джингл."}
+  ],
+  "next_hook": "NEXT: THE AD — Stick вкладывает последнее в рекламу. Счётчик серии 5 = -$1,586 + реальные лайки серии 4."
+}

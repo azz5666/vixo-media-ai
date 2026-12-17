@@ -1,0 +1,68 @@
+{
+  "slug": "stick_inc_hustle",
+  "title": "Stick Inc. #4 — price war with a truck 🍔🚚 #Shorts",
+  "description": "Fired, Stick opens his own burger stand. Then a food truck parks next door.\nEvery like = +$1 for Stick. Subscribe for episode 5: THE AD.\nLast episode's likes: +$0 → counter -$1,560\n\nOriginal 2D stickman animation, made with code.\n\n#shorts #stickman #animation #business #money #sidehustle #pricewar #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "stick inc",
+    "side hustle",
+    "price war",
+    "food truck",
+    "burger",
+    "business",
+    "money",
+    "funny",
+    "series",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "duration": 15.8,
+  "made": "2026-12-17",
+  "idea": "Stick Inc. #4: Stick's burger stand ($5) vs a giant food truck ($4); the crowd walks to the truck; PRICE WAR $3/$2/$1/50¢ — Stick goes FREE!, the crowd eats all ten burgers (-$2 each, -$1,580), SOLD OUT; the truck flips to $6, the crowd walks back, Oink faints; hungry Stick pays the truck owner $6 for a burger (-$1,586): CUSTOMER. CTA: like = +$1, NEXT: THE AD.",
+  "research": "YouTube trends 16.12 (EN/US, company/memory/trends): 'side hustle' top-10 Shorts 2.8-4.8 likes per 100 views; 'small business story' Shorts about pricing and competitors. Series continuity: episode 3 promised NEXT: THE SIDE HUSTLE.",
+  "series": {
+    "name": "Stick Inc.",
+    "episode": 4,
+    "counter_start": -1560,
+    "counter_end": -1586,
+    "next": "THE AD"
+  },
+  "critic": {
+    "total": 75,
+    "passed": true,
+    "rounds": 2,
+    "threshold": 75,
+    "points": {
+      "hook": 11,
+      "story": 11,
+      "visual": 10,
+      "characters": 8,
+      "pacing": 9,
+      "sound": 7,
+      "errors": 6,
+      "script_match": 8,
+      "duration": 5
+    },
+    "fixes": [
+      "2.6–5.0 с: вернуть в кадр толпу (камера шире или вставка-перебивка) и на каждом перевороте таблички сдвигать головы к стороне с меньшей ценой, с топотом на каждом перебеге (2.6, 3.1, 3.6, 4.1, 4.6 с).",
+      "1.4–9.8 с: поднять ряд голов толпы с y≈850–960 до y≈700–820 (мир 540×960), чтобы она не попадала в нижнюю UI-зону Shorts.",
+      "8.5–9.8 с: после переворота на $6 показать, как толпа уходит от стенда к траку, и добавить cue топота ~8.7 с.",
+      "HUD-счётчик: сдвинуть плашку выше (y≈180–215) или сдвигать таблички/камеру ниже: убрать перекрытия таблички $3 (3.0 с), SOLD OUT (8.5 с) и рта Stick (9.0 с).",
+      "8.5 с: табличка трака должна смениться на $6 синхронно со щелчком (сейчас в 8.5 с ещё 50¢).",
+      "5.1–7.7 с: на каждый улетающий бургер — свой «вжух»/кассовый звук -$2 (10 cue примерно каждые 0.25 с) и сделать полёт бургеров к толпе заметнее (крупнее, по дуге), чтобы гора явно таяла."
+    ],
+    "summary": "Сильная бизнес-идея и понятная без слов эскалация цен через крупные таблички; петля в кадр 0 сделана чисто. Но ключевой элемент сюжета — толпа, перебегающая к дешевле, — почти не виден: во время ценовой войны её нет в кадре, а в остальное время она сидит в нижней UI-зоне Shorts. HUD-счётчик несколько раз перекрывает таблички и лицо Stick, а звук провисает на раздаче бургеров.",
+    "notes": "Круг 1: 76 (принят); круг 2 после доработки: 75 (принят). Публикуется версия круга 2: в ней исправлен кадр 0 (главная правка продюсера)."
+  },
+  "producer": {
+    "score": 6.5,
+    "rounds": 1,
+    "passed": false,
+    "stop_scroll": 4,
+    "rewatch": "loop to frame 0 ($5 vs $4)",
+    "notes": "Круг 1: 6.5, крючок 4, финал 5. Доработка: доска трака «$4» въезжает в кадр 0 рядом с «$5» и лицом Stick, звук и «-$2» на каждый бургер, CUSTOMER раньше."
+  },
+  "published_by_rule": "always_publish"
+}

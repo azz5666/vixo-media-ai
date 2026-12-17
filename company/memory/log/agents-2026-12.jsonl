@@ -31,3 +31,12 @@
 {"agent": "critic", "episode": "stick_inc_job", "event": "verdict", "passed": false, "round": 2, "total": 74, "ts": "2026-12-17T13:37:26Z"}
 {"agent": "producer", "episode": "stick_inc_job", "event": "step", "note": "", "round": 2, "slot": "2026-12-17T13", "ts": "2026-12-17T13:37:26Z"}
 {"agent": "company", "episodes": ["stick_inc_job"], "event": "cycle_finish", "ok": true, "slot": "2026-12-17T13", "steps": 6, "summary": "Stick Inc. #3 THE JOB опубликован (always_publish): продюсер 7.2, критик 76→74; https://youtube.com/shorts/P1hE88okJa0", "ts": "2026-12-17T13:59:13Z"}
+{"agent": "company", "event": "cycle_start", "slot": "2026-12-17T19", "ts": "2026-12-17T19:22:47Z"}
+{"agent": "trend_hunter", "episode": "", "event": "step", "note": "THE SIDE HUSTLE: своя точка и ценовая война; тренды 16.12 (side hustle, small business) переиспользованы", "round": null, "slot": "2026-12-17T19", "ts": "2026-12-17T19:23:05Z"}
+{"agent": "story_writer", "episode": "stick_inc_hustle", "event": "script_ok", "ts": "2026-12-17T19:23:05Z"}
+{"agent": "story_writer", "episode": "stick_inc_hustle", "event": "step", "note": "", "round": null, "slot": "2026-12-17T19", "ts": "2026-12-17T19:23:05Z"}
+{"agent": "producer", "episode": "stick_inc_hustle", "event": "step", "note": "", "round": 1, "slot": "2026-12-17T19", "ts": "2026-12-17T19:23:05Z"}
+{"agent": "critic", "episode": "stick_inc_hustle", "event": "step", "note": "", "round": 1, "slot": "2026-12-17T19", "ts": "2026-12-17T19:27:52Z"}
+{"agent": "critic", "episode": "stick_inc_hustle", "event": "verdict", "passed": true, "round": 1, "total": 76, "ts": "2026-12-17T19:29:56Z"}
+{"agent": "critic", "episode": "stick_inc_hustle", "event": "step", "note": "", "round": 2, "slot": "2026-12-17T19", "ts": "2026-12-17T19:31:04Z"}
+{"agent": "critic", "episode": "stick_inc_hustle", "event": "verdict", "passed": true, "round": 2, "total": 75, "ts": "2026-12-17T19:32:59Z"}
