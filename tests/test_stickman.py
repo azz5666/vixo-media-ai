@@ -98,6 +98,7 @@ def test_publish_refuses_episode_rejected_by_producer(tmp_path, monkeypatch):
     meta = publish.load_meta(EPISODES[0])
     meta["producer"] = {"score": 7.0, "rounds": 3, "passed": False}
     monkeypatch.setattr(publish, "load_meta", lambda slug: meta)
+    monkeypatch.setattr(publish.company_gate, "always_publish", lambda: False)
     tg = Tg()
     env = {"TELEGRAM_BOT_TOKEN": "123456789:AAH_fake-token-for-tests_0123456789abc", "TELEGRAM_CHAT_ID": "42",
            "YOUTUBE_CLIENT_ID": "a", "YOUTUBE_CLIENT_SECRET": "b", "YOUTUBE_REFRESH_TOKEN": "c"}

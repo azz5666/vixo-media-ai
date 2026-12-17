@@ -16,6 +16,10 @@ def check(meta: dict, cfg: dict = None):
         return False, "пульт компании повреждён: %s" % exc
     if not cfg["publishing"]:
         return False, "публикация выключена владельцем (company/config.json: publishing=false)"
+    if cfg.get("always_publish"):
+        # Постоянное решение владельца 17.12: «главное — чтобы выложили». Оценки продюсера и критика
+        # улучшают ролик, но не блокируют публикацию. Выключить: always_publish=false (python -m company agent ...).
+        return True, "постоянное решение владельца: публиковать всегда"
     if not cfg["agents"]["critic"]:
         return True, "критик выключен владельцем"
     if (meta.get("made") or "") < cfg["critic"]["enforce_from"]:
@@ -28,3 +32,10 @@ def check(meta: dict, cfg: dict = None):
     if not crit:
         return False, "нет проверки критика"
     return False, "критик не принял (%s/100)" % crit.get("total")
+
+
+def always_publish() -> bool:
+    try:
+        return bool(settings.load().get("always_publish"))
+    except settings.ConfigError:
+        return False

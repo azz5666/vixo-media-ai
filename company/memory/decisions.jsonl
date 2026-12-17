@@ -17,3 +17,4 @@
 {"by": "board", "decision": "ПРЕДЛОЖЕНИЕ владельцу: перевести критерии эксперимента 16–23.12 (>3K за 48 ч или больше лайков на 1000) на эпизоды Stick Inc.", "ts": "2026-12-17T02:02:23Z"}
 {"by": "owner", "decision": "17.12: Stick Inc. #2 THE LOAN — publish as is after the critic (producer 7.1, stop-scroll 6)", "ts": "2026-12-17T08:27:17Z"}
 {"by": "owner", "decision": "17.12: Stick Inc. #2 THE LOAN — publish as is (critic 70, producer 7.1)", "ts": "2026-12-17T08:41:19Z"}
+{"by": "owner", "decision": "17.12: постоянное правило — каждый запуск заканчивается опубликованным роликом; не больше 2 кругов проверки, затем публикуется лучшая версия; вопросов владельцу о публикации не задавать (always_publish=true).", "ts": "2026-12-17T08:52:48Z"}

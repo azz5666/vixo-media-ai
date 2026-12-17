@@ -158,7 +158,7 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_
         print("Уже опубликован: %s - повторно не загружаю" % (rec.get("url") or rec.get("instagram_url")), flush=True)
         return 0
     prod = meta.get("producer") or {}
-    if prod.get("passed") is False and not prod.get("owner_override"):
+    if prod.get("passed") is False and not prod.get("owner_override") and not company_gate.always_publish():
         # Продюсер не принял ролик: на канал он не идёт, если владелец сам не велел выложить
         # (owner_override: true — только по прямой команде владельца «публикуй <slug>»).
         print("Продюсер не принял ролик (%s/10) - не публикую" % meta["producer"].get("score"), flush=True)

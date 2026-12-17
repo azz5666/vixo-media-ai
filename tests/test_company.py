@@ -103,6 +103,8 @@ def test_can_publish_gap(tmp_path, cfg):
 
 
 def test_gate(cfg):
+    cfg = json.loads(json.dumps(cfg))
+    cfg["always_publish"] = False
     old = {"made": "2026-12-16"}
     assert gate.check(old, cfg)[0]
     new = {"made": "2026-12-18"}
@@ -113,6 +115,9 @@ def test_gate(cfg):
     off = json.loads(json.dumps(cfg))
     off["publishing"] = False
     assert not gate.check(old, off)[0]
+    always = dict(cfg, always_publish=True)
+    assert gate.check(dict(new, critic={"passed": False, "total": 60}), always)[0]
+    assert not gate.check(new, dict(always, publishing=False))[0]
 
 
 def test_memory_index_from_real_repo(mem):
