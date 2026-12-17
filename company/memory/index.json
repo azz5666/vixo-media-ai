@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-17T13:59:13Z",
+ "built_at": "2026-12-17T19:36:05Z",
  "stats_taken_at": "2026-12-17T01:22:26Z",
  "channel": {
   "title": "One Minute Stick",
@@ -299,6 +299,43 @@
    "views": null,
    "likes": null,
    "comments": null
+  },
+  {
+   "slug": "stick_inc_hustle",
+   "title": "Stick Inc. #4 — price war with a truck 🍔🚚 #Shorts",
+   "made": "2026-12-17",
+   "duration": 15.8,
+   "idea": "Stick Inc. #4: Stick's burger stand ($5) vs a giant food truck ($4); the crowd walks to the truck; PRICE WAR $3/$2/$1/50¢ — Stick goes FREE!, the crowd eats all ten burgers (-$2 each, -$1,580), SOLD OUT; the truck flips to $6, the crowd walks back, Oink faints; hungry Stick pays the truck owner $6 for a burger (-$1,586): CUSTOMER. CTA: like = +$1, NEXT: THE AD.",
+   "series": "Stick Inc.",
+   "producer": {
+    "score": 6.5,
+    "passed": false,
+    "rounds": 1
+   },
+   "critic": {
+    "total": 75,
+    "passed": true,
+    "rounds": 2
+   },
+   "critic_notes": [
+    "2.6–5.0 с: вернуть в кадр толпу (камера шире или вставка-перебивка) и на каждом перевороте таблички сдвигать головы к стороне с меньшей ценой, с топотом на каждом перебеге (2.6, 3.1, 3.6, 4.1, 4.6 с).",
+    "1.4–9.8 с: поднять ряд голов толпы с y≈850–960 до y≈700–820 (мир 540×960), чтобы она не попадала в нижнюю UI-зону Shorts.",
+    "8.5–9.8 с: после переворота на $6 показать, как толпа уходит от стенда к траку, и добавить cue топота ~8.7 с.",
+    "HUD-счётчик: сдвинуть плашку выше (y≈180–215) или сдвигать таблички/камеру ниже: убрать перекрытия таблички $3 (3.0 с), SOLD OUT (8.5 с) и рта Stick (9.0 с).",
+    "8.5 с: табличка трака должна смениться на $6 синхронно со щелчком (сейчас в 8.5 с ещё 50¢).",
+    "5.1–7.7 с: на каждый улетающий бургер — свой «вжух»/кассовый звук -$2 (10 cue примерно каждые 0.25 с) и сделать полёт бургеров к толпе заметнее (крупнее, по дуге), чтобы гора явно таяла.",
+    "Кадр 0: показать нос фудтрака крупнее и с целиком читаемой табличкой «MEGA $4» (сдвинуть камеру/стенд вправо на ~40 px), лицо Stick увеличить и отодвинуть от правого края.",
+    "2.5, 4.5, 7.5 с: развести позы, чтобы рука Stick не проходила сквозь Oink и не закрывала лицо (держать кисть сбоку от головы).",
+    "12.7–15.5 с: на стенде в CTA оставить SOLD OUT (вернуть $5 только в последних 0.3 с при whip-back к кадру 0) и рисовать Oink в CTA той же профильной копилкой, что в начале и прошлых сериях (или утвердить анфас в библии)."
+   ],
+   "has_script": true,
+   "has_review": true,
+   "url": "https://youtube.com/shorts/axNZQ38x2PU",
+   "published_at": "2026-12-17T19:34:56Z",
+   "tiktok": "SEND_TO_USER_INBOX",
+   "views": null,
+   "likes": null,
+   "comments": null
   }
  ],
  "series": {
@@ -312,9 +349,10 @@
    "published": [
     1,
     2,
-    3
+    3,
+    4
    ],
-   "next": 4
+   "next": 5
   }
  },
  "decisions": [

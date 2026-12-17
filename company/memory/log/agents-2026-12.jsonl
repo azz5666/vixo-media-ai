@@ -40,3 +40,4 @@
 {"agent": "critic", "episode": "stick_inc_hustle", "event": "verdict", "passed": true, "round": 1, "total": 76, "ts": "2026-12-17T19:29:56Z"}
 {"agent": "critic", "episode": "stick_inc_hustle", "event": "step", "note": "", "round": 2, "slot": "2026-12-17T19", "ts": "2026-12-17T19:31:04Z"}
 {"agent": "critic", "episode": "stick_inc_hustle", "event": "verdict", "passed": true, "round": 2, "total": 75, "ts": "2026-12-17T19:32:59Z"}
+{"agent": "company", "episodes": ["stick_inc_hustle"], "event": "cycle_finish", "ok": true, "slot": "2026-12-17T19", "steps": 5, "summary": "Stick Inc. #4 THE SIDE HUSTLE опубликован: продюсер 6.5, критик 76→75 (принят); https://youtube.com/shorts/axNZQ38x2PU", "ts": "2026-12-17T19:36:05Z"}
