@@ -815,5 +815,46 @@
   }
  ],
  "errors": [],
- "ideas": []
+ "ideas": [
+  {
+   "title": "Stick Inc. #2 — THE LOAN",
+   "potential": 70,
+   "relevance": "высокая: в топе 'side hustle' за 7 дней 3 ролика с 2.8–4.8 лайка на 100 просмотров; в 'money tips' — ролики про займы/налоговые хаки (0.99–1.73 на 100)",
+   "difficulty": "medium",
+   "audience": "англоязычные 18-34, интерес к подработке и деньгам",
+   "why": "Продолжение сериала (решение владельца): кредит → покупка понтов → коллектор забирает всё. Паттерн 'деньги и провал' повторяется в топе; стикменов-предпринимателей в топе нет — тема свободна.",
+   "format": "business",
+   "evidence": [
+    "https://youtube.com/shorts/uxZg_iSLUIA",
+    "https://youtube.com/shorts/UihGB8ReTGY",
+    "https://youtube.com/shorts/OD0_A_IX0lg"
+   ],
+   "hypothesis": false
+  },
+  {
+   "title": "Stick Inc. #3 — THE AD (реклама)",
+   "potential": 58,
+   "relevance": "средняя: 'small business story' в топе — ролики про ценообразование и маркетинг (1.85–4.15 на 100)",
+   "difficulty": "medium",
+   "audience": "англоязычные 18-34",
+   "why": "Следующая серия: Стик тратит всё на рекламу, которая привлекает не тех. Маркетинговые истории в топе; у стикменов нет.",
+   "format": "business",
+   "evidence": [
+    "https://youtube.com/shorts/J1kuRHiSsd4",
+    "https://youtube.com/shorts/AkiCKyPzFtM"
+   ],
+   "hypothesis": false
+  },
+  {
+   "title": "Stick Inc. — the competitor across the street (Cube)",
+   "potential": 45,
+   "relevance": "гипотеза: прямых трендов нет",
+   "difficulty": "high",
+   "audience": "англоязычные 18-34",
+   "why": "Вводит Cube из библии; конфликт двух персонажей. Без доказательств из трендов.",
+   "format": "business",
+   "evidence": [],
+   "hypothesis": true
+  }
+ ]
 }

@@ -1,3 +1,15 @@
 {"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-16T23:10:16Z", "videos": 60}
 {"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-16T23:11:43Z", "videos": 60}
 {"agent": "critic", "episode": "stick_inc_lemonade", "event": "verdict", "passed": true, "round": 1, "total": 83, "ts": "2026-12-16T23:47:09Z"}
+{"agent": "company", "event": "cycle_start", "slot": "2026-12-17T01", "ts": "2026-12-17T01:22:11Z"}
+{"agent": "trend_hunter", "episode": "", "event": "step", "note": "THE LOAN: loan -> splurge -> repossession", "round": null, "slot": "2026-12-17T01", "ts": "2026-12-17T01:23:25Z"}
+{"agent": "trend_hunter", "count": 3, "event": "ideas", "top": "Stick Inc. #2 — THE LOAN", "ts": "2026-12-17T01:23:25Z"}
+{"agent": "story_writer", "episode": "stick_inc_loan", "event": "script_ok", "ts": "2026-12-17T01:25:15Z"}
+{"agent": "story_writer", "episode": "stick_inc_loan", "event": "step", "note": "", "round": null, "slot": "2026-12-17T01", "ts": "2026-12-17T01:25:19Z"}
+{"agent": "producer", "episode": "stick_inc_loan", "event": "step", "note": "", "round": 1, "slot": "2026-12-17T01", "ts": "2026-12-17T01:25:19Z"}
+{"agent": "producer", "episode": "stick_inc_loan", "event": "step", "note": "", "round": 2, "slot": "2026-12-17T01", "ts": "2026-12-17T01:40:30Z"}
+{"agent": "producer", "episode": "stick_inc_loan", "event": "step", "note": "", "round": 3, "slot": "2026-12-17T01", "ts": "2026-12-17T01:44:27Z"}
+{"agent": "producer", "episode": "stick_inc_loan", "event": "step", "note": "", "round": 4, "slot": "2026-12-17T01", "ts": "2026-12-17T01:48:07Z"}
+{"agent": "producer", "episode": "stick_inc_loan", "event": "step", "note": "", "round": 5, "slot": "2026-12-17T01", "ts": "2026-12-17T01:51:24Z"}
+{"agent": "board", "event": "report", "file": "2026-12-17.md", "ts": "2026-12-17T02:02:22Z"}
+{"agent": "company", "episodes": ["stick_inc_loan"], "event": "cycle_finish", "ok": false, "slot": "2026-12-17T01", "steps": 7, "summary": "Stick Inc. #2 THE LOAN: 5 кругов продюсера (6.5→7.2→7.2→7.0→7.1), стоп-скролл 6 < 7 — не прошёл, не опубликован, ждёт решения владельца; совет проведён", "ts": "2026-12-17T02:02:23Z"}
