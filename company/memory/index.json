@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-17T08:31:32Z",
+ "built_at": "2026-12-17T13:59:13Z",
  "stats_taken_at": "2026-12-17T01:22:26Z",
  "channel": {
   "title": "One Minute Stick",
@@ -220,6 +220,85 @@
    "views": 0,
    "likes": 0,
    "comments": 0
+  },
+  {
+   "slug": "stick_inc_loan",
+   "title": "Stick Inc. #2 — he borrowed $1,000 💸🪝 #Shorts",
+   "made": "2026-12-17",
+   "duration": 17.12,
+   "idea": "Stick Inc. #2: cold open — Stick on a golden throne hanging from a REPO hook (HOW?!), rewind; to fix his -$3 he signs a $1,000 loan (fine print: repay $1,100), buys gold shades (BOSS.), a gold chain that folds him in half and a golden CEO throne ($0, a moth flies out of the empty briefcase); the bill: PAY BACK $1,100 (INTEREST., -$1,100, Oink faints); REPO hook takes the shades, the chain, then the throne with Stick on it into the ceiling (EVEN STICK.). CTA: like = +$1, NEXT: THE JOB; loops to the hanging shot.",
+   "series": "Stick Inc.",
+   "producer": {
+    "score": 7.1,
+    "passed": false,
+    "owner_override": true,
+    "rounds": 5
+   },
+   "critic": {
+    "total": 70,
+    "passed": false,
+    "rounds": 1
+   },
+   "critic_notes": [
+    "0.0–1.45 с: показать, что Stick висит — поднять трон с ним на 150–200 px, под троном пустота/болтающиеся ноги, крюк зацепить за спинку трона, а не за макушку; лицо — эмоция shock (широко открытый рот, брови вверх); табличку REPO сдвинуть вправо/вверх, чтобы не перекрывала плашку счётчика; убрать обрезанный постер «GO $1» из кадра 0.",
+    "1.1–1.45 с: сделать перемотку заметной — 3–4 контрастных горизонтальных полосы + VHS-иконка ◀◀ на 0.35 с.",
+    "1.45–3.0 с: ввести в кадр руку банкира в манжете, держащую договор (сейчас только обрезок у левого края); убрать висящие чёрные отрезки вокруг Oink и руки Stick (или сделать их явными линиями дрожи у Oink).",
+    "Весь ролик: плашку счётчика опустить/поднять так, чтобы она не попадала на голову Stick — на 7.5 с и 13.0 с она закрывает глаза; либо вести камеру так, чтобы голова была ниже y≈300.",
+    "3.6–6.2 с: дать источник покупок — рука банкира/витрина с ценником $200 и $300 подаёт очки и цепь, чтобы без английского было видно «купил».",
+    "6.5 с: голову сложенного Stick не класть поверх Oink — сместить Stick правее на ~120 px или рисовать Oink поверх.",
+    "9.0–9.5 с: поднятая рука не должна проходить сквозь лицо — плечо от шеи, рука вверх-в сторону от головы.",
+    "11.0 с: исправить перекошенные очки и рассыпанное лицо — крупная эмоция shock с видимым ртом.",
+    "11.4–12.8 с: сделать срыв очков и цепи видимым — крюк в кадре минимум 0.3 с на каждой вещи, вещь уезжает вверх по тросу.",
+    "13.5 с: глаза и рот Stick не рисовать поверх потолка (обрезать маской по линии потолка); крюк REPO не должен перекрывать подпись EVEN STICK — увести его выше края кадра.",
+    "Звук 12.72 с: сдвинуть старт CTA-джингла на 14.07 с (склейка к Oink); под 12.8–14.07 оставить низкий тревожный пульс.",
+    "Звук 16.67 с: убрать cue «banker hand slides the contract back in» или показать банкира; оставить только whoosh на возврат к кадру 0.",
+    "Голос Stick: заменить слова «WOO!», «WHAT?!», «hey!», «no no no!» на звуки без слов (уу-ху, ах?!, эй-звук/рык, ой-ой-ой) по библии.",
+    "script.json: убрать упоминание вязаной шапки из idea/continuity (в библии и прошлых сериях шапки нет)."
+   ],
+   "has_script": true,
+   "has_review": true,
+   "url": "https://youtube.com/shorts/HKqpkeJAwiM",
+   "published_at": "2026-12-17T08:56:03Z",
+   "tiktok": "SEND_TO_USER_INBOX",
+   "views": null,
+   "likes": null,
+   "comments": null
+  },
+  {
+   "slug": "stick_inc_job",
+   "title": "Stick Inc. #3 — day 1 at the grill 🍔🔥 #Shorts",
+   "made": "2026-12-17",
+   "duration": 15.8,
+   "idea": "Stick Inc. #3: to pay back $1,100 Stick flips burgers; patty #1 sticks to the ceiling, #2 lands PERFECT in the bun (+$10 into Oink), the rush turns into juggling three patties (-$1,060), he throws soda on the grease fire — fireball (OOPS.), the paycheck $40 flips into GRILL -$500 (-$1,560), FIRED., the boss takes his burnt cap; the ceiling patty falls on his head, he bites it: PERFECT. CTA: like = +$1, NEXT: THE SIDE HUSTLE.",
+   "series": "Stick Inc.",
+   "producer": {
+    "score": 7.2,
+    "passed": false,
+    "rounds": 1
+   },
+   "critic": {
+    "total": 74,
+    "passed": false,
+    "rounds": 2
+   },
+   "critic_notes": [
+    "7.0–7.4 с: показать стакан газировки в руке Stick (крупно, ≥80 px) и плеск дугой голубых капель в пламя; 7.5–7.9 с: огненный шар на весь кадр (радиус ≥ 500 px мира 540×960) с тряской камеры 6–8 px.",
+    "10.0 с: убрать завал камеры (или ≤5°) и отодвинуть кадр так, чтобы табличка «GRILL -$500» была целиком в кадре, а шапка не заходила на HUD (держать голову ниже y=290).",
+    "10.0–12.0 с: вернуть Stick нормальную длину шеи и туловища (как в 9.0 с), руки должны быть видны.",
+    "10.2–11.0 с: анимировать, как рука начальника срывает обгоревшую шапку (0.3 с, шапка уезжает влево за кадр) синхронно с кью 10.6 с.",
+    "11.4–12.6 с: показывать подпись «PERFECT.» с 11.9 с (откус, кью munch 11.95) до 12.6 с, а не только с ~12.4 с; показать момент шлепка котлеты на голову (11.55 с) крупным планом.",
+    "4.5–6.8 с: каждый шаг счётчика сопровождать видимой монетой, летящей в Oink, и одинаковым шагом +$10 (-1,090 → -1,080 → -1,070 → -1,060), добавить кью монеты и «дзынь» заказа на 5.3, 5.9 и 6.4 с.",
+    "6.0–6.5 с: ограничить высоту броска котлет ниже y=300 или рисовать HUD поверх котлет.",
+    "0.0 с: сдвинуть котлету с полки в воздух над лопаткой (как в сценарии), чтобы кадр 0 сразу читался как жонглирование, и поставить ту же позу в последнем кадре ради петли."
+   ],
+   "has_script": true,
+   "has_review": true,
+   "url": "https://youtube.com/shorts/P1hE88okJa0",
+   "published_at": "2026-12-17T13:58:25Z",
+   "tiktok": "SEND_TO_USER_INBOX",
+   "views": null,
+   "likes": null,
+   "comments": null
   }
  ],
  "series": {
@@ -231,22 +310,14 @@
   },
   "Stick Inc.": {
    "published": [
-    1
+    1,
+    2,
+    3
    ],
-   "next": 2
+   "next": 4
   }
  },
  "decisions": [
-  {
-   "by": "owner",
-   "decision": "17.12: пилот Stick Inc. #1 одобрен и публикуется. Сериал Stick Inc. заменяет Stick vs X. Ближайший слот — Stick Inc. #2 «THE LOAN» придумать и выложить.",
-   "ts": "2026-12-16T23:47:17Z"
-  },
-  {
-   "by": "board",
-   "decision": "stick_inc_loan не публикуется без решения владельца; совет рекомендует владельцу разрешить 1 внеочередной круг продюсера после правки только кадра 0.",
-   "ts": "2026-12-17T02:02:22Z"
-  },
   {
    "by": "board",
    "decision": "Правка кадра 0 LOAN: лицо Стика в ужасе ≥40% высоты, крюк REPO уже тянет его, «HOW?!» и стинг с 0.0 с; холодное открытие сохранить; после прохода — критик.",
@@ -311,6 +382,16 @@
    "by": "owner",
    "decision": "17.12: Stick Inc. #2 THE LOAN — publish as is after the critic (producer 7.1, stop-scroll 6)",
    "ts": "2026-12-17T08:27:17Z"
+  },
+  {
+   "by": "owner",
+   "decision": "17.12: Stick Inc. #2 THE LOAN — publish as is (critic 70, producer 7.1)",
+   "ts": "2026-12-17T08:41:19Z"
+  },
+  {
+   "by": "owner",
+   "decision": "17.12: постоянное правило — каждый запуск заканчивается опубликованным роликом; не больше 2 кругов проверки, затем публикуется лучшая версия; вопросов владельцу о публикации не задавать (always_publish=true).",
+   "ts": "2026-12-17T08:52:48Z"
   }
  ],
  "trends_date": "2026-12-17"
