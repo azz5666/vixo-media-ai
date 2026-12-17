@@ -14,3 +14,8 @@
 {"agent": "producer", "episode": "stick_inc_loan", "event": "step", "note": "", "round": 5, "slot": "2026-12-17T01", "ts": "2026-12-17T01:51:24Z"}
 {"agent": "board", "event": "report", "file": "2026-12-17.md", "ts": "2026-12-17T02:02:22Z"}
 {"agent": "company", "episodes": ["stick_inc_loan"], "event": "cycle_finish", "ok": false, "slot": "2026-12-17T01", "steps": 7, "summary": "Stick Inc. #2 THE LOAN: 5 кругов продюсера (6.5→7.2→7.2→7.0→7.1), стоп-скролл 6 < 7 — не прошёл, не опубликован, ждёт решения владельца; совет проведён", "ts": "2026-12-17T02:02:23Z"}
+{"agent": "story_writer", "episode": "stick_inc_loan", "event": "script_ok", "ts": "2026-12-17T08:27:50Z"}
+{"agent": "company", "event": "cycle_start", "slot": "2026-12-17T08", "ts": "2026-12-17T08:27:50Z"}
+{"agent": "critic", "episode": "stick_inc_loan", "event": "step", "note": "", "round": 1, "slot": "2026-12-17T08", "ts": "2026-12-17T08:27:50Z"}
+{"agent": "critic", "episode": "stick_inc_loan", "event": "verdict", "passed": false, "round": 1, "total": 70, "ts": "2026-12-17T08:31:32Z"}
+{"agent": "company", "episodes": ["stick_inc_loan"], "event": "cycle_finish", "ok": false, "slot": "2026-12-17T08", "steps": 1, "summary": "Stick Inc. #2: решение владельца — выпуск после критика; критик 70/100 (<75) — не опубликован", "ts": "2026-12-17T08:31:32Z"}

@@ -1,11 +1,11 @@
 {
- "built_at": "2026-12-17T02:02:23Z",
- "stats_taken_at": "2026-12-16T03:21:52Z",
+ "built_at": "2026-12-17T08:31:32Z",
+ "stats_taken_at": "2026-12-17T01:22:26Z",
  "channel": {
   "title": "One Minute Stick",
   "subscribers": 2,
-  "views": 4339,
-  "videos": 5
+  "views": 5151,
+  "videos": 8
  },
  "episodes": [
   {
@@ -23,7 +23,7 @@
    "url": "https://youtube.com/shorts/AAvTWbNT9YA",
    "published_at": "2026-12-14T23:05:00Z",
    "tiktok": "",
-   "views": 1361,
+   "views": 1378,
    "likes": 20,
    "comments": 2
   },
@@ -42,7 +42,7 @@
    "url": "https://youtube.com/shorts/2eFfnrfkMXI",
    "published_at": "2026-12-15T08:53:42Z",
    "tiktok": "",
-   "views": 1186,
+   "views": 1234,
    "likes": 24,
    "comments": 1
   },
@@ -66,7 +66,7 @@
    "url": "https://youtube.com/shorts/4Q4UPY5FTGQ",
    "published_at": "2026-12-15T12:15:43Z",
    "tiktok": "",
-   "views": 1121,
+   "views": 1133,
    "likes": 7,
    "comments": 0
   },
@@ -89,7 +89,7 @@
    "url": "https://youtube.com/shorts/t0uZpBZ3iWc",
    "published_at": "2026-12-15T18:44:37Z",
    "tiktok": "",
-   "views": 1230,
+   "views": 1546,
    "likes": 12,
    "comments": 0
   },
@@ -113,9 +113,9 @@
    "url": "https://youtube.com/shorts/fIFowjhqb3U",
    "published_at": "2026-12-15T20:06:41Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": 3,
-   "likes": 0,
-   "comments": 0
+   "views": null,
+   "likes": null,
+   "comments": null
   },
   {
    "slug": "vending_kick",
@@ -136,9 +136,9 @@
    "url": "https://youtube.com/shorts/2-LxU4RfcNA",
    "published_at": "2026-12-16T09:15:37Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": null,
-   "likes": null,
-   "comments": null
+   "views": 1353,
+   "likes": 2,
+   "comments": 0
   },
   {
    "slug": "pancake_flip",
@@ -159,9 +159,9 @@
    "url": "https://youtube.com/shorts/l_8_yTpYddo",
    "published_at": "2026-12-16T12:24:00Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": null,
-   "likes": null,
-   "comments": null
+   "views": 1195,
+   "likes": 12,
+   "comments": 0
   },
   {
    "slug": "ketchup_last_drop",
@@ -183,9 +183,9 @@
    "url": "https://youtube.com/shorts/Od2nBt9Lmq4",
    "published_at": "2026-12-16T18:55:51Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": null,
-   "likes": null,
-   "comments": null
+   "views": 1111,
+   "likes": 3,
+   "comments": 0
   },
   {
    "slug": "stick_inc_lemonade",
@@ -217,32 +217,9 @@
    "url": "https://youtube.com/shorts/sx9cYIjK3Uw",
    "published_at": "2026-12-16T23:49:59Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": null,
-   "likes": null,
-   "comments": null
-  },
-  {
-   "slug": "stick_inc_loan",
-   "title": "Stick Inc. #2 — he borrowed $1,000 💸🪝 #Shorts",
-   "made": "2026-12-17",
-   "duration": 17.1,
-   "idea": "Stick Inc. #2: to fix his -$3 Stick signs a $1,000 loan, buys gold sunglasses (BOSS.), a gold chain so heavy it folds him in half and a golden CEO throne ($0; the empty briefcase lets out a moth); the bill arrives: PAY BACK $1,100 (INTEREST., counter -$1,100, Oink faints); a REPO hook takes the throne, the glasses, lifts him by the chain and drops him, then takes even the pen. CTA: like = +$1, NEXT: THE JOB; the banker's hand returns with a new pen (loop).",
-   "series": "Stick Inc.",
-   "producer": {
-    "score": 7.1,
-    "passed": false,
-    "rounds": 5
-   },
-   "critic": {},
-   "critic_notes": [],
-   "has_script": true,
-   "has_review": true,
-   "url": "",
-   "published_at": "",
-   "tiktok": "",
-   "views": null,
-   "likes": null,
-   "comments": null
+   "views": 0,
+   "likes": 0,
+   "comments": 0
   }
  ],
  "series": {
@@ -254,18 +231,12 @@
   },
   "Stick Inc.": {
    "published": [
-    1,
-    2
+    1
    ],
-   "next": 3
+   "next": 2
   }
  },
  "decisions": [
-  {
-   "by": "owner",
-   "decision": "Формат v2 «Stick vs X #N», 10–15 с, крючок в кадре 0; публикации не чаще раза в 6 ч; ничего не удалять",
-   "ts": "2026-12-16T00:00:00Z"
-  },
   {
    "by": "owner",
    "decision": "17.12: пилот Stick Inc. #1 одобрен и публикуется. Сериал Stick Inc. заменяет Stick vs X. Ближайший слот — Stick Inc. #2 «THE LOAN» придумать и выложить.",
@@ -335,7 +306,12 @@
    "by": "board",
    "decision": "ПРЕДЛОЖЕНИЕ владельцу: перевести критерии эксперимента 16–23.12 (>3K за 48 ч или больше лайков на 1000) на эпизоды Stick Inc.",
    "ts": "2026-12-17T02:02:23Z"
+  },
+  {
+   "by": "owner",
+   "decision": "17.12: Stick Inc. #2 THE LOAN — publish as is after the critic (producer 7.1, stop-scroll 6)",
+   "ts": "2026-12-17T08:27:17Z"
   }
  ],
- "trends_date": "2026-12-16"
+ "trends_date": "2026-12-17"
 }
