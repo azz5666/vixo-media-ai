@@ -1,0 +1,71 @@
+{
+  "slug": "stick_inc_loan",
+  "title": "Stick Inc. #2 — he borrowed $1,000 💸🪝 #Shorts",
+  "description": "Stick is $3 in debt. The bank has an idea. What could go wrong?\nEvery like = +$1 for Stick. Subscribe for episode 3: THE JOB.\nLast episode's likes: +$0 → counter -$3\n\nOriginal 2D stickman animation, made with code.\n\n#shorts #stickman #animation #business #money #loan #debt #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "stick inc",
+    "loan",
+    "debt",
+    "business",
+    "money",
+    "side hustle",
+    "funny",
+    "series",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "duration": 17.12,
+  "made": "2026-12-17",
+  "idea": "Stick Inc. #2: cold open — Stick on a golden throne hanging from a REPO hook (HOW?!), rewind; to fix his -$3 he signs a $1,000 loan (fine print: repay $1,100), buys gold shades (BOSS.), a gold chain that folds him in half and a golden CEO throne ($0, a moth flies out of the empty briefcase); the bill: PAY BACK $1,100 (INTEREST., -$1,100, Oink faints); REPO hook takes the shades, the chain, then the throne with Stick on it into the ceiling (EVEN STICK.). CTA: like = +$1, NEXT: THE JOB; loops to the hanging shot.",
+  "research": "YouTube trends 16.12 (EN/US, company/memory/trends): 'side hustle' top-10 Shorts 2.8-4.8 likes per 100 views; 'money tips' includes a loan tip (OD0_A_IX0lg). Series continuity: episode 1 promised NEXT: THE LOAN.",
+  "series": {
+    "name": "Stick Inc.",
+    "episode": 2,
+    "counter_start": -3,
+    "counter_end": -1100,
+    "next": "THE JOB"
+  },
+  "producer": {
+    "score": 7.1,
+    "rounds": 5,
+    "passed": false,
+    "stop_scroll": 6,
+    "rewatch": "loop to frame 0 + hidden 'repay $1,100' fine print",
+    "notes": "Круги: 6.5 → 7.2 → 7.2 → 7.0 → 7.1. С 2-го круга среднее ≥7.0 и все пункты ≥6, но стоп-скролл кадра 0 = 6 (нужно ≥7). Неофициальная проверка версии с холодным открытием (катастрофа в кадре 0, перемотка): 7.5, стоп-скролл 6. Гард компании запрещает 6-й круг. Решение владельца 17.12 (вариант 2): выпустить как есть после критика; публикуется версия с холодным открытием (неофиц. 7.5). Владелец 17.12: выложить как есть.",
+    "owner_override": true
+  },
+  "critic": {
+    "total": 70,
+    "passed": false,
+    "owner_override": true,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 11,
+      "story": 11,
+      "visual": 10,
+      "characters": 7,
+      "pacing": 8,
+      "sound": 7,
+      "errors": 4,
+      "script_match": 7,
+      "duration": 5
+    },
+    "fixes": [
+      "0.0–1.45 с: показать, что Stick висит — поднять трон с ним на 150–200 px, под троном пустота/болтающиеся ноги, крюк зацепить за спинку трона, а не за макушку; лицо — эмоция shock (широко открытый рот, брови вверх); табличку REPO сдвинуть вправо/вверх, чтобы не перекрывала плашку счётчика; убрать обрезанный постер «GO $1» из кадра 0.",
+      "1.1–1.45 с: сделать перемотку заметной — 3–4 контрастных горизонтальных полосы + VHS-иконка ◀◀ на 0.35 с.",
+      "1.45–3.0 с: ввести в кадр руку банкира в манжете, держащую договор (сейчас только обрезок у левого края); убрать висящие чёрные отрезки вокруг Oink и руки Stick (или сделать их явными линиями дрожи у Oink).",
+      "Весь ролик: плашку счётчика опустить/поднять так, чтобы она не попадала на голову Stick — на 7.5 с и 13.0 с она закрывает глаза; либо вести камеру так, чтобы голова была ниже y≈300.",
+      "3.6–6.2 с: дать источник покупок — рука банкира/витрина с ценником $200 и $300 подаёт очки и цепь, чтобы без английского было видно «купил».",
+      "6.5 с: голову сложенного Stick не класть поверх Oink — сместить Stick правее на ~120 px или рисовать Oink поверх.",
+      "9.0–9.5 с: поднятая рука не должна проходить сквозь лицо — плечо от шеи, рука вверх-в сторону от головы.",
+      "11.0 с: исправить перекошенные очки и рассыпанное лицо — крупная эмоция shock с видимым ртом."
+    ],
+    "summary": "Ясная история про кредит без слов, петля к кадру 0; минусы: кадр 0 не показывает, что Stick висит, наложения счётчика/лица, слова в голосе Stick.",
+    "notes": "Владелец 17.12: выложить как есть."
+  },
+  "published_by_rule": "always_publish"
+}
