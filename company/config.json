@@ -44,7 +44,7 @@
       "max_seconds": 60
     },
     "stick_inc": {
-      "min_seconds": 12,
+      "min_seconds": 10,
       "max_seconds": 25
     }
   },
