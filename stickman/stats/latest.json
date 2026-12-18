@@ -1,10 +1,10 @@
 {
-  "taken_at": "2026-12-17T01:22:26Z",
+  "taken_at": "2026-12-18T01:22:15Z",
   "channel": {
     "title": "One Minute Stick",
-    "subscribers": 2,
-    "views": 5151,
-    "videos": 8
+    "subscribers": 3,
+    "views": 9324,
+    "videos": 11
   },
   "instagram": {},
   "videos": {
@@ -23,7 +23,7 @@
       "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
       "published_at": "2026-12-15T08:54:28Z",
       "privacy": "public",
-      "views": 1234,
+      "views": 1244,
       "likes": 24,
       "comments": 1,
       "slug": "dead_bulb"
@@ -33,8 +33,8 @@
       "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
       "published_at": "2026-12-15T12:16:18Z",
       "privacy": "public",
-      "views": 1133,
-      "likes": 7,
+      "views": 1227,
+      "likes": 8,
       "comments": 0,
       "slug": "five_more_minutes"
     },
@@ -43,7 +43,7 @@
       "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
       "published_at": "2026-12-15T18:45:00Z",
       "privacy": "public",
-      "views": 1546,
+      "views": 1605,
       "likes": 12,
       "comments": 0,
       "slug": "gift_wrap"
@@ -53,7 +53,7 @@
       "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
       "published_at": "2026-12-16T09:16:01Z",
       "privacy": "public",
-      "views": 1353,
+      "views": 1360,
       "likes": 2,
       "comments": 0,
       "slug": "vending_kick"
@@ -63,7 +63,7 @@
       "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
       "published_at": "2026-12-16T12:24:29Z",
       "privacy": "public",
-      "views": 1195,
+      "views": 1225,
       "likes": 12,
       "comments": 0,
       "slug": "pancake_flip"
@@ -73,7 +73,7 @@
       "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
       "published_at": "2026-12-16T18:56:14Z",
       "privacy": "public",
-      "views": 1111,
+      "views": 1455,
       "likes": 3,
       "comments": 0,
       "slug": "ketchup_last_drop"
@@ -83,10 +83,40 @@
       "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
       "published_at": "2026-12-16T23:50:27Z",
       "privacy": "public",
-      "views": 0,
+      "views": 12,
       "likes": 0,
       "comments": 0,
       "slug": "stick_inc_lemonade"
+    },
+    "HKqpkeJAwiM": {
+      "title": "Stick Inc. #2 — he borrowed $1,000 💸🪝 #Shorts",
+      "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
+      "published_at": "2026-12-17T08:56:24Z",
+      "privacy": "public",
+      "views": 1196,
+      "likes": 5,
+      "comments": 0,
+      "slug": "stick_inc_loan"
+    },
+    "P1hE88okJa0": {
+      "title": "Stick Inc. #3 — day 1 at the grill 🍔🔥 #Shorts",
+      "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
+      "published_at": "2026-12-17T13:58:47Z",
+      "privacy": "public",
+      "views": 1054,
+      "likes": 6,
+      "comments": 0,
+      "slug": "stick_inc_job"
+    },
+    "axNZQ38x2PU": {
+      "title": "Stick Inc. #4 — price war with a truck 🍔🚚 #Shorts",
+      "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
+      "published_at": "2026-12-17T19:35:18Z",
+      "privacy": "public",
+      "views": 1170,
+      "likes": 5,
+      "comments": 0,
+      "slug": "stick_inc_hustle"
     }
   }
 }
