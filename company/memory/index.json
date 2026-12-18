@@ -1,11 +1,11 @@
 {
- "built_at": "2026-12-17T19:36:05Z",
- "stats_taken_at": "2026-12-17T01:22:26Z",
+ "built_at": "2026-12-18T01:38:03Z",
+ "stats_taken_at": "2026-12-18T01:22:15Z",
  "channel": {
   "title": "One Minute Stick",
-  "subscribers": 2,
-  "views": 5151,
-  "videos": 8
+  "subscribers": 3,
+  "views": 9324,
+  "videos": 11
  },
  "episodes": [
   {
@@ -42,7 +42,7 @@
    "url": "https://youtube.com/shorts/2eFfnrfkMXI",
    "published_at": "2026-12-15T08:53:42Z",
    "tiktok": "",
-   "views": 1234,
+   "views": 1244,
    "likes": 24,
    "comments": 1
   },
@@ -66,8 +66,8 @@
    "url": "https://youtube.com/shorts/4Q4UPY5FTGQ",
    "published_at": "2026-12-15T12:15:43Z",
    "tiktok": "",
-   "views": 1133,
-   "likes": 7,
+   "views": 1227,
+   "likes": 8,
    "comments": 0
   },
   {
@@ -89,7 +89,7 @@
    "url": "https://youtube.com/shorts/t0uZpBZ3iWc",
    "published_at": "2026-12-15T18:44:37Z",
    "tiktok": "",
-   "views": 1546,
+   "views": 1605,
    "likes": 12,
    "comments": 0
   },
@@ -136,7 +136,7 @@
    "url": "https://youtube.com/shorts/2-LxU4RfcNA",
    "published_at": "2026-12-16T09:15:37Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": 1353,
+   "views": 1360,
    "likes": 2,
    "comments": 0
   },
@@ -159,7 +159,7 @@
    "url": "https://youtube.com/shorts/l_8_yTpYddo",
    "published_at": "2026-12-16T12:24:00Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": 1195,
+   "views": 1225,
    "likes": 12,
    "comments": 0
   },
@@ -183,7 +183,7 @@
    "url": "https://youtube.com/shorts/Od2nBt9Lmq4",
    "published_at": "2026-12-16T18:55:51Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": 1111,
+   "views": 1455,
    "likes": 3,
    "comments": 0
   },
@@ -217,7 +217,7 @@
    "url": "https://youtube.com/shorts/sx9cYIjK3Uw",
    "published_at": "2026-12-16T23:49:59Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": 0,
+   "views": 12,
    "likes": 0,
    "comments": 0
   },
@@ -260,9 +260,9 @@
    "url": "https://youtube.com/shorts/HKqpkeJAwiM",
    "published_at": "2026-12-17T08:56:03Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": null,
-   "likes": null,
-   "comments": null
+   "views": 1196,
+   "likes": 5,
+   "comments": 0
   },
   {
    "slug": "stick_inc_job",
@@ -296,9 +296,9 @@
    "url": "https://youtube.com/shorts/P1hE88okJa0",
    "published_at": "2026-12-17T13:58:25Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": null,
-   "likes": null,
-   "comments": null
+   "views": 1054,
+   "likes": 6,
+   "comments": 0
   },
   {
    "slug": "stick_inc_hustle",
@@ -333,6 +333,41 @@
    "url": "https://youtube.com/shorts/axNZQ38x2PU",
    "published_at": "2026-12-17T19:34:56Z",
    "tiktok": "SEND_TO_USER_INBOX",
+   "views": 1170,
+   "likes": 5,
+   "comments": 0
+  },
+  {
+   "slug": "stick_inc_ad",
+   "title": "Stick Inc. #5 — $500 on one billboard 🪧💸 #Shorts",
+   "made": "2026-12-18",
+   "duration": 15.8,
+   "idea": "Stick Inc. #5: flyers ($10) blow away; a balloon banner ($40) lifts Oink into the sky; a giant billboard ($500, -$2,136) lands behind the stand but its arrow points at the food truck, the crowd goes there; a gust flips the arrow, the crowd runs back — and the billboard falls flat on the stand (AD BLOCKED., -$300, -$2,436); Oink faints, the truck owner gives a thumbs-up. CTA: like = +$1, NEXT: THE PARTNER.",
+   "series": "Stick Inc.",
+   "producer": {
+    "score": 6.5,
+    "passed": false,
+    "rounds": 1
+   },
+   "critic": {
+    "total": 79,
+    "passed": true,
+    "rounds": 2
+   },
+   "critic_notes": [
+    "0.0–1.6 s: write a readable 'BURGERS $5' on the flyers (or at least '$5' in large type on 2–3 of them) and move the flyer cluster below the HUD (start the trajectories at y>300) so they don't cover the counter or Oink's face.",
+    "2.3–3.1 s: lift Oink with the balloons at least 250–300 px (up to the awning and above), and have Stick jump with both feet off the ground; keep the balloons and banner out of the HUD band (y 230–280); drop the HUD into a translucent mode or move the balloons to the side.",
+    "4.4–4.8 s: move the '-$500' pop-up below the HUD (y≈330+) or to the left so it doesn't overlap the counter or awning.",
+    "9.0–9.4 s: add a visible 0.3 s tilt of the billboard toward the camera (about 15°→45°) before it falls; after the crash show stand debris (planks, scattered burgers, the awning on the ground) instead of a clean plank.",
+    "9.0–10.5 s: before the crash, stop the crowd 60–80 px short of the stand or have them recoil/dive aside with a dust cloud, so they aren't standing untouched under the falling billboard; land Oink on the sidewalk next to the board, as in the script.",
+    "8.0–9.0 s and 11.0–12.0 s: add crowd footsteps (the 'топот' stomping cue) to the effects; at about 11.9 s add a thumbs-up click; at about 12.2 s add Stick's wordless sigh.",
+    "12.7–15.4 s: shift the CTA framing so the '5' sign isn't cut off at the left edge (or remove it), and move the bell and SUBSCRIBE about 30 px left of the Shorts button column; either show the destroyed stand in the CTA or justify the intact one (it's a flashback)."
+   ],
+   "has_script": true,
+   "has_review": true,
+   "url": "https://youtube.com/shorts/OQZbAiRV7TA",
+   "published_at": "2026-12-18T01:36:51Z",
+   "tiktok": "SEND_TO_USER_INBOX",
    "views": null,
    "likes": null,
    "comments": null
@@ -350,87 +385,88 @@
     1,
     2,
     3,
-    4
+    4,
+    5
    ],
-   "next": 5
+   "next": 6
   }
  },
  "decisions": [
   {
    "by": "board",
-   "decision": "Правка кадра 0 LOAN: лицо Стика в ужасе ≥40% высоты, крюк REPO уже тянет его, «HOW?!» и стинг с 0.0 с; холодное открытие сохранить; после прохода — критик.",
-   "ts": "2026-12-17T02:02:22Z"
+   "decision": "Правило 6 ч сохраняется и при always_publish: время публикации = max(готовность, прошлый ролик + 6 ч); 17.12 разрывы были 5:02 и 5:36.",
+   "ts": "2026-12-18T01:38:02Z"
   },
   {
    "by": "board",
-   "decision": "Альтернатива для владельца: выпустить LOAN как есть (7.1, все пункты ≥6, стоп-скролл 6) по решению владельца, как five_more_minutes и domino_wall.",
-   "ts": "2026-12-17T02:02:22Z"
+   "decision": "До цикла 13:17 UTC: закрепить HUD-счётчик вне зоны голов (y≈180–215 или поверх всего), камера держит макушку Stick ниже y=300.",
+   "ts": "2026-12-18T01:38:02Z"
   },
   {
    "by": "board",
-   "decision": "Слот 05:17 UTC 17.12 — только stick_inc_loan и только после решения владельца; fly_swat без команды владельца не ставится.",
-   "ts": "2026-12-17T02:02:22Z"
+   "decision": "Шов петли Stick Inc.: на последних 0.3 с счётчик показывает значение кадра 0 (или HUD скрыт) — без скачка суммы.",
+   "ts": "2026-12-18T01:38:02Z"
   },
   {
    "by": "board",
-   "decision": "Stick Inc. #3 = THE JOB (обещан в концовке #2); THE AD — кандидат на #4; Cube — гипотеза, отложить.",
-   "ts": "2026-12-17T02:02:22Z"
+   "decision": "Толпа и персонажи — не ниже y≈820 (мир 540×960): нижние 20 % кадра свободны под интерфейс Shorts (PRODUCER §1 п.2).",
+   "ts": "2026-12-18T01:38:02Z"
   },
   {
    "by": "board",
-   "decision": "Исправить память: Stick Inc. #2 не вышел (context.md ошибочно пишет «вышли #1, #2 → следующий #3»).",
-   "ts": "2026-12-17T02:02:23Z"
+   "decision": "Автопроверка кадра 0 до 1-го круга продюсера: лицо ≥40% высоты, подпись и стинг с 0.0 с, нет перекрытий HUD, ракушка в эпизоде.",
+   "ts": "2026-12-18T01:38:02Z"
   },
   {
    "by": "board",
-   "decision": "До публикации LOAN проверить счётчик: старт = −$3 + лайки #1, финальная сумма после счёта $1,100.",
-   "ts": "2026-12-17T02:02:23Z"
+   "decision": "В episode.json записывать, какая версия ушла в эфир при always_publish (круг и баллы); у JOB это не зафиксировано.",
+   "ts": "2026-12-18T01:38:02Z"
   },
   {
    "by": "board",
-   "decision": "До слота 13:17 UTC снять свежую статистику; без неё выводов по формату v2 и Stick Inc. не делать.",
-   "ts": "2026-12-17T02:02:23Z"
+   "decision": "Исправить память: Stick Inc. #5 не вышел (context.md пишет «вышли #1…#5»); #3 и #4 перенести из «Архива Stick vs» в Stick Inc.",
+   "ts": "2026-12-18T01:38:02Z"
   },
   {
    "by": "board",
-   "decision": "Разведчику — один сбор трендов за цикл (17.12 было два подряд по 60 роликов).",
-   "ts": "2026-12-17T02:02:23Z"
+   "decision": "Stick Inc. #6 — слот 13:17 UTC, #7 — 19:17 UTC 18.12; тема #6 — обещанная в NEXT концовки #5; запас тем: THE INVESTOR, THE TAX.",
+   "ts": "2026-12-18T01:38:02Z"
   },
   {
    "by": "board",
-   "decision": "ПРЕДЛОЖЕНИЕ владельцу: уточнить стандарт — стоп-скролл кадра 0 ≥7 это жёсткий порог прохода или часть оценки п.1 «крючок».",
-   "ts": "2026-12-17T02:02:23Z"
+   "decision": "Разведчику: выдать идеи по сбору 18.12 (ideas сейчас пуст; три цикла подряд шли на трендах 16.12).",
+   "ts": "2026-12-18T01:38:02Z"
   },
   {
    "by": "board",
-   "decision": "ПРЕДЛОЖЕНИЕ владельцу: обновить PRODUCER.md п.9 и STRATEGY.md под формат Stick Inc., длительность 12–18 с (storyline сейчас 12–25 с).",
-   "ts": "2026-12-17T02:02:23Z"
+   "decision": "До 13:17 UTC снять статистику: 48 ч LOAN (08:56 UTC), проверить LEMONADE (12 просм.), пропажу domino_wall и расхождение 12,926 vs 9,324.",
+   "ts": "2026-12-18T01:38:02Z"
   },
   {
    "by": "board",
-   "decision": "ПРЕДЛОЖЕНИЕ владельцу: утвердить в библии Stick-предпринимателя и Oink (уже в эфире), Cube оставить черновиком.",
-   "ts": "2026-12-17T02:02:23Z"
+   "decision": "Эксперимент 18–25.12 (одна переменная): кадр 0 по шаблону v2 в #6–#8 против #2–#4 (1054–1196 просм., 0.42–0.57 лайка/100).",
+   "ts": "2026-12-18T01:38:02Z"
   },
   {
    "by": "board",
-   "decision": "ПРЕДЛОЖЕНИЕ владельцу: перевести критерии эксперимента 16–23.12 (>3K за 48 ч или больше лайков на 1000) на эпизоды Stick Inc.",
-   "ts": "2026-12-17T02:02:23Z"
+   "decision": "ПРЕДЛОЖЕНИЕ владельцу: привести PRODUCER.md §3.4–3.5 к always_publish (≤2 круга, выходит лучшая версия; убрать «ниже 7.0 не выходит», «круги 4–5»).",
+   "ts": "2026-12-18T01:38:02Z"
   },
   {
-   "by": "owner",
-   "decision": "17.12: Stick Inc. #2 THE LOAN — publish as is after the critic (producer 7.1, stop-scroll 6)",
-   "ts": "2026-12-17T08:27:17Z"
+   "by": "board",
+   "decision": "ПРЕДЛОЖЕНИЕ владельцу: 11 роликов без >2K (максимум 1605) — если #5–#8 тоже не дадут >2K, к 23.12 решить о смене темы/героя.",
+   "ts": "2026-12-18T01:38:02Z"
   },
   {
-   "by": "owner",
-   "decision": "17.12: Stick Inc. #2 THE LOAN — publish as is (critic 70, producer 7.1)",
-   "ts": "2026-12-17T08:41:19Z"
+   "by": "board",
+   "decision": "ПРЕДЛОЖЕНИЕ владельцу: в библии зафиксировать Oink в профиль (критик HUSTLE: в CTA анфас) — вместе с утверждением Oink из предложения 17.12.",
+   "ts": "2026-12-18T01:38:02Z"
   },
   {
-   "by": "owner",
-   "decision": "17.12: постоянное правило — каждый запуск заканчивается опубликованным роликом; не больше 2 кругов проверки, затем публикуется лучшая версия; вопросов владельцу о публикации не задавать (always_publish=true).",
-   "ts": "2026-12-17T08:52:48Z"
+   "by": "board",
+   "decision": "ПРЕДЛОЖЕНИЕ владельцу (повтор, ответа нет): 4 предложения совета 17.12 — стоп-скролл, Stick Inc. 12–18 с в документах, Oink в библии, эксперимент.",
+   "ts": "2026-12-18T01:38:03Z"
   }
  ],
- "trends_date": "2026-12-17"
+ "trends_date": "2026-12-18"
 }
