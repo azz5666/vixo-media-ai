@@ -1,0 +1,67 @@
+{
+  "slug": "stick_inc_ad",
+  "title": "Stick Inc. #5 — $500 on one billboard 🪧💸 #Shorts",
+  "description": "Nobody buys at Stick's stand. Time for advertising. What could go wrong?\nEvery like = +$1 for Stick. Subscribe for episode 6: THE PARTNER.\nLast episode's likes: +$0 → counter -$1,586\n\nOriginal 2D stickman animation, made with code.\n\n#shorts #stickman #animation #business #money #marketing #ads #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "stick inc",
+    "advertising",
+    "billboard",
+    "marketing",
+    "small business",
+    "money",
+    "funny",
+    "series",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "duration": 15.8,
+  "made": "2026-12-18",
+  "idea": "Stick Inc. #5: flyers ($10) blow away; a balloon banner ($40) lifts Oink into the sky; a giant billboard ($500, -$2,136) lands behind the stand but its arrow points at the food truck, the crowd goes there; a gust flips the arrow, the crowd runs back — and the billboard falls flat on the stand (AD BLOCKED., -$300, -$2,436); Oink faints, the truck owner gives a thumbs-up. CTA: like = +$1, NEXT: THE PARTNER.",
+  "research": "YouTube trends 16.12 (EN/US, company/memory/trends): 'small business story' Shorts about marketing and pricing; 'side hustle' top-10 2.8-4.8 likes per 100 views. Series continuity: episode 4 promised NEXT: THE AD.",
+  "series": {
+    "name": "Stick Inc.",
+    "episode": 5,
+    "counter_start": -1586,
+    "counter_end": -2436,
+    "next": "THE PARTNER"
+  },
+  "critic": {
+    "total": 79,
+    "passed": true,
+    "rounds": 2,
+    "threshold": 75,
+    "points": {
+      "hook": 12,
+      "story": 11,
+      "visual": 11,
+      "characters": 9,
+      "pacing": 8,
+      "sound": 8,
+      "errors": 7,
+      "script_match": 8,
+      "duration": 5
+    },
+    "fixes": [
+      "0.0–1.6 s: write a readable 'BURGERS $5' on the flyers (or at least '$5' in large type on 2–3 of them) and move the flyer cluster below the HUD (start the trajectories at y>300) so they don't cover the counter or Oink's face.",
+      "2.3–3.1 s: lift Oink with the balloons at least 250–300 px (up to the awning and above), and have Stick jump with both feet off the ground; keep the balloons and banner out of the HUD band (y 230–280); drop the HUD into a translucent mode or move the balloons to the side.",
+      "4.4–4.8 s: move the '-$500' pop-up below the HUD (y≈330+) or to the left so it doesn't overlap the counter or awning.",
+      "9.0–9.4 s: add a visible 0.3 s tilt of the billboard toward the camera (about 15°→45°) before it falls; after the crash show stand debris (planks, scattered burgers, the awning on the ground) instead of a clean plank.",
+      "9.0–10.5 s: before the crash, stop the crowd 60–80 px short of the stand or have them recoil/dive aside with a dust cloud, so they aren't standing untouched under the falling billboard; land Oink on the sidewalk next to the board, as in the script.",
+      "8.0–9.0 s and 11.0–12.0 s: add crowd footsteps (the 'топот' stomping cue) to the effects; at about 11.9 s add a thumbs-up click; at about 12.2 s add Stick's wordless sigh."
+    ],
+    "summary": "Solid episode: strong frame 0 (shocked Stick close-up, title, counter), the counter math is correct (-$1,586 → -$2,436 → -$2,435), and the billboard/arrow idea mostly reads without sound. It loses points on the two set-pieces: the balloon lift is too small to read as 'into the sky', and the billboard crash has no visible tilt or wreckage, so the stand just vanishes under a thin plank while the crowd stands in the dust untouched. Several captions and pop-ups crowd the HUD.",
+    "notes": "Круг 1: 71; круг 2 после доработки: 79 (принят) — публикуется версия круга 2."
+  },
+  "producer": {
+    "score": 6.5,
+    "rounds": 1,
+    "passed": false,
+    "stop_scroll": 5,
+    "rewatch": "loop to frame 0 (flyers tearing away)",
+    "notes": "Круг 1: 6.5, крючок 5; убран непонятный «FREE?», крушение билборда стало финалом (-$300), флаеры рвутся с кадра 0."
+  },
+  "published_by_rule": "always_publish"
+}

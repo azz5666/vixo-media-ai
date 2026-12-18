@@ -1,0 +1,75 @@
+{
+  "title": "Stick Inc. #5",
+  "format": "stick_inc",
+  "idea": "Nobody buys at Stick's stand, so he advertises: flyers ($10) blow away in the wind; a balloon banner ($40) lifts Oink into the sky; a giant BILLBOARD ($500) crashes down behind the stand — its arrow points at the food truck, and the crowd goes there. A gust flips the arrow back, the crowd comes running — and the billboard falls flat on his stand ($300).",
+  "message": "Advertising only works if the product and the price are right. Lesson #5: an ad can't fix a free-burger reputation.",
+  "trend_ref": "Тренды 16.12 (YouTube, EN/US): «small business story» — ролики про маркетинг и цены (J1kuRHiSsd4, AkiCKyPzFtM); «side hustle» топ-10 — 2.8–4.8 лайка на 100 просмотров.",
+  "duration": 15.8,
+  "continuity": "Серия 5 «Stick Inc.». Счётчик стартует с -$1,586 (итог серии 4). Та же бургерная точка и фудтрак MEGA; толпа помнит FREE! из серии 4. Oink на прилавке. Рука с запонкой — владелец трака. Голос Stick — только звуки без слов.",
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 1.6,
+      "action": "Крупно: ветер вырывает у Stick пачку флаеров «BURGERS $5», они улетают к фудтраку. -$10.",
+      "emotion": "Stick: шок; Oink: мотает головой",
+      "dialogue": "Caption: THE AD. / STICK INC. #5; HUD: -$1,586",
+      "visual": "Летящие флаеры, лицо Stick, пустой стенд.",
+      "sound": "Стинг на 0.0, порыв ветра, шелест бумаги."
+    },
+    {
+      "start": 1.6,
+      "end": 3.8,
+      "action": "Связка шаров с баннером «STICK'S» (-$40): Stick привязывает её к Oink — шары поднимают Oink в небо; Stick в прыжке ловит Oink, шары улетают.",
+      "emotion": "гордость → паника",
+      "dialogue": "",
+      "visual": "Шары, баннер, Oink в воздухе.",
+      "sound": "Скрип резины, визг Oink, свист."
+    },
+    {
+      "start": 3.8,
+      "end": 7.0,
+      "action": "За стендом с грохотом падает огромный билборд «STICK'S BURGERS» (-$500) — но его стрелка указывает на фудтрак; толпа уходит туда, рука владельца трака показывает «класс».",
+      "emotion": "гордость → шок",
+      "dialogue": "Caption: -$500",
+      "visual": "Билборд, стрелка влево, толпа идёт к траку.",
+      "sound": "БУМ, топот, щелчок «класс»."
+    },
+    {
+      "start": 7.0,
+      "end": 9.0,
+      "action": "Порыв ветра переворачивает стрелку на Stick — толпа бежит к его стенду.",
+      "emotion": "восторг",
+      "dialogue": "",
+      "visual": "Стрелка крутится, толпа бежит вправо.",
+      "sound": "Ветер, скрип, топот."
+    },
+    {
+      "start": 9.0,
+      "end": 11.0,
+      "action": "Билборд кренится и плашмя падает на стенд как раз когда толпа подбегает: пыль, Oink отлетает на тротуар, -$300 за стенд (-$2,436).",
+      "emotion": "восторг → шок",
+      "dialogue": "Caption: AD BLOCKED.",
+      "visual": "Падение билборда, облако пыли, обломки.",
+      "sound": "Скрип, БУМ, осыпь."
+    },
+    {
+      "start": 11.0,
+      "end": 12.6,
+      "action": "Толпа уходит к траку, Oink в обмороке, рука владельца трака снова показывает «класс»; Stick оглушён у обломков.",
+      "emotion": "оглушён → грусть",
+      "dialogue": "",
+      "visual": "Общий план: обломки, толпа у трака.",
+      "sound": "Топот, щелчок «класс», вздох."
+    },
+    {
+      "start": 12.6,
+      "end": 15.8,
+      "action": "Призыв: Oink крупно, LIKE — монета в щель, -$2,436 → -$2,435, SUBSCRIBE → SUBSCRIBED; «NEXT: THE PARTNER»; возврат к кадру 0 — петля.",
+      "emotion": "Oink: надежда",
+      "dialogue": "Caption: LIKE = +$1 / FOR STICK'S MILLION / NEXT: THE PARTNER",
+      "visual": "Крупно Oink, кнопки.",
+      "sound": "Монета, щелчок, колокольчик, джингл."
+    }
+  ],
+  "next_hook": "NEXT: THE PARTNER — Stick ищет партнёра. Счётчик серии 6 = -$2,436 + реальные лайки серии 5."
+}
