@@ -1,0 +1,67 @@
+{
+  "slug": "stick_inc_charger",
+  "title": "When your phone is at 1% 😭 | Stick Inc. #6 #Shorts",
+  "description": "Who else does this? 👇\nThe only outlet, the shortest cable, 1% battery.\nEvery like = +$1 for Stick. Subscribe for episode 7: THE ALARM.\nLast episode's likes: +$0 → counter -$2,436\n\nOriginal 2D stickman animation, made with code.\n\n#shorts #stickman #animation #relatable #phone #battery #charger #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "stick inc",
+    "relatable",
+    "phone battery",
+    "1 percent",
+    "charger",
+    "short cable",
+    "funny",
+    "series",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "duration": 10.05,
+  "made": "2026-12-22",
+  "idea": "Stick Inc. #6 (format 18.12, everyday situation): phone at 1%; the only outlet is by the floor and the cable is 40 cm; the cable yanks him down when he stands, he sits on the floor, takes a call with his ear to the wall; the plug pops out, 0%; a 10 m extension cord has been hanging on the wall the whole time — facepalm. Short CTA: like = +$1, NEXT: THE ALARM.",
+  "research": "Owner's format pivot 18.12: relatable everyday situations (best performers first_cup, dead_bulb, gift_wrap at 1.2-1.6K views); max 1,605 views so far, Stick Inc. business plots 1.0-1.2K.",
+  "series": {
+    "name": "Stick Inc.",
+    "episode": 6,
+    "counter_start": -2436,
+    "counter_end": -2436,
+    "next": "THE ALARM"
+  },
+  "critic": {
+    "total": 78,
+    "passed": true,
+    "rounds": 2,
+    "threshold": 75,
+    "points": {
+      "hook": 12,
+      "story": 11,
+      "visual": 11,
+      "characters": 8,
+      "pacing": 8,
+      "sound": 9,
+      "errors": 6,
+      "script_match": 8,
+      "duration": 5
+    },
+    "fixes": [
+      "4.2–6.0 с: телефон прижать к уху кистью руки сбоку головы (сместить центр телефона примерно на 60 px к краю головы), чтобы оба глаза и рот были видны; на 6.5–8.4 с так же: телефон в кисти у уха, а не плашкой перед лицом.",
+      "3.85–4.4 с: на экране телефона заменить батарею на значок входящего вызова (зелёная трубка, волны) на 0.5 с, затем вернуть «4%»; на 4.6–5.9 с дать заметный наклон корпуса от розетки (+15–20°) и видимое натяжение белого кабеля, чтобы причина вылета вилки читалась без звука.",
+      "6.0 с: вилка выскакивает из розетки на кадре pop (6.0), а «0%» и чёрный экран показывать с 6.1–6.3 с, синхронно с cue «phone powers off».",
+      "6.75–7.1 с: Stick поднимает голову и глаза вверх на моток «10 m» (зрачки вверх, голова +10°) до падения мотка.",
+      "0.0–1.1 с: добавить в кадр дрожащего Oink (правый нижний угол, не перекрывая лицо и подпись), как в сценарии.",
+      "8.45–9.8 с: убрать обрезанный чёрный телефон у левого края кадра; на 8.45–8.7 сразу показать подпись «LIKE = +$1», чтобы не было пустого кадра."
+    ],
+    "summary": "Понятная бытовая ситуация с хорошим хуком (крупное лицо, «1%.» с 0.0 с) и петлёй к кадру 0. Портят ролик телефон, который висит в воздухе и закрывает лицо Stick в звонке и в панчлайне, обрывок телефона у левого края в призыве и несколько расхождений со сценарием: нет Oink в кадре 0, Stick не смотрит вверх на удлинитель.",
+    "notes": "Круг 1: 73; круг 2 после доработки: 78 (принят) — публикуется версия круга 2."
+  },
+  "producer": {
+    "score": 6.5,
+    "rounds": 1,
+    "passed": false,
+    "stop_scroll": 6,
+    "rewatch": "10 m cord planted on the wall from 1.2 s + loop to frame 0",
+    "notes": "Круг 1: 6.5 (эскалация 4, финал 4). Доработка: удлинитель «10 m» падает на голову (БОЙНГ), звонок с открытым лицом и натянутым кабелем, Oink в кадре, короче до 10.05 с."
+  },
+  "published_by_rule": "always_publish"
+}

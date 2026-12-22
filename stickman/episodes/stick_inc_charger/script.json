@@ -1,0 +1,66 @@
+{
+  "title": "Stick Inc. #6",
+  "format": "stick_inc",
+  "idea": "When your phone is at 1%: Stick runs to the only outlet, but the charging cable is 40 cm long — it yanks him down, he sits on the floor, takes a call leaning away until the cable pops out: 0%. He looks up: the 10 m extension cord on the wall slips off its hook and lands on his head — BOING.",
+  "message": "Everyone has done the 'short cable' yoga. Look around before you suffer.",
+  "trend_ref": "Поворот формата владельца 18.12: узнаваемая бытовая ситуация (как first_cup, dead_bulb, gift_wrap — лучшие по просмотрам 1.2–1.6K); короткий кабель зарядки — универсальная боль.",
+  "duration": 10.05,
+  "continuity": "Серия 6 «Stick Inc.» в новом формате (бытовые ситуации). Счётчик -$2,436 в кадре как фон, Oink на тумбочке реагирует. Удлинитель «10 m» висит на стене с первого кадра — спрятанная деталь для пересмотра. Голос Stick — только звуки без слов.",
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 1.1,
+      "action": "Крупно: лицо Stick в ужасе и телефон с мигающей красной батареей «1%»; Oink дрожит.",
+      "emotion": "паника",
+      "dialogue": "Caption: 1%. / STICK INC. #6; HUD: -$2,436",
+      "visual": "Телефон и лицо на весь кадр.",
+      "sound": "Стинг на 0.0, писк разряда."
+    },
+    {
+      "start": 1.1,
+      "end": 2.4,
+      "action": "Бежит к розетке у пола, втыкает зарядку: «2%» с молнией. На стене висит моток «10 m».",
+      "emotion": "облегчение",
+      "dialogue": "",
+      "visual": "Розетка, короткий кабель, моток удлинителя.",
+      "sound": "Топот, щелчок вилки, звук зарядки."
+    },
+    {
+      "start": 2.4,
+      "end": 3.85,
+      "action": "Пытается встать — кабель дёргает руку вниз, он садится на пол.",
+      "emotion": "злость → смирение",
+      "dialogue": "",
+      "visual": "Натянутый кабель.",
+      "sound": "Дзынь натянутого кабеля, кряхтение."
+    },
+    {
+      "start": 3.85,
+      "end": 6.0,
+      "action": "Звонок: Stick держит телефон у уха и, болтая, отклоняется — кабель натягивается.",
+      "emotion": "радость",
+      "dialogue": "",
+      "visual": "Лицо открыто, кабель натянут.",
+      "sound": "Рингтон, вибрация, бормотание без слов."
+    },
+    {
+      "start": 6.0,
+      "end": 8.45,
+      "action": "Вилка выскакивает — «0%», чёрный экран, Oink в обмороке. Stick видит удлинитель «10 m» — тот срывается с крючка и падает ему на голову: БОЙНГ.",
+      "emotion": "шок → оцепенение",
+      "dialogue": "Caption: 10 m.",
+      "visual": "Моток на голове, тряска.",
+      "sound": "Чпок вилки, звук отключения, бойнг."
+    },
+    {
+      "start": 8.45,
+      "end": 10.05,
+      "action": "Короткий призыв: Oink, LIKE — монета +$1, NEXT: THE ALARM; петля к кадру 0.",
+      "emotion": "Oink: надежда",
+      "dialogue": "Caption: LIKE = +$1 / NEXT: THE ALARM",
+      "visual": "Крупно Oink, кнопка лайка.",
+      "sound": "Щелчок, монета, короткий джингл."
+    }
+  ],
+  "next_hook": "NEXT: THE ALARM — утро и будильник. Счётчик серии 7 = -$2,435 + реальные лайки серии 6."
+}
