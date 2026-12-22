@@ -54,3 +54,4 @@
 {"agent": "critic", "episode": "stick_inc_ad", "event": "verdict", "passed": true, "round": 2, "total": 79, "ts": "2026-12-18T01:35:07Z"}
 {"agent": "board", "event": "report", "file": "2026-12-18.md", "ts": "2026-12-18T01:38:02Z"}
 {"agent": "company", "episodes": ["stick_inc_ad"], "event": "cycle_finish", "ok": true, "slot": "2026-12-18T01", "steps": 5, "summary": "Stick Inc. #5 THE AD опубликован: продюсер 6.5, критик 71→79 (принят); https://youtube.com/shorts/OQZbAiRV7TA; совет 18.12 проведён", "ts": "2026-12-18T01:38:03Z"}
+{"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-22T01:22:35Z", "videos": 60}
