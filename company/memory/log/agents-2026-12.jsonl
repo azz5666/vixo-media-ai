@@ -66,4 +66,5 @@
 {"agent": "company", "event": "cycle_abandoned", "reason": "истёк срок блокировки или force", "slot": "2026-12-18T13", "ts": "2026-12-22T01:22:18Z"}
 {"agent": "company", "event": "cycle_start", "slot": "2026-12-22T01", "ts": "2026-12-22T01:22:18Z"}
 {"agent": "critic", "episode": "stick_inc_charger", "event": "step", "note": "", "round": 1, "slot": "2026-12-22T01", "ts": "2026-12-22T01:22:25Z"}
+{"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-22T01:22:35Z", "videos": 60}
 {"agent": "critic", "episode": "stick_inc_charger", "event": "verdict", "passed": true, "round": 2, "total": 78, "ts": "2026-12-22T01:24:12Z"}
