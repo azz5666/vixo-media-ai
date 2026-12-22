@@ -1,0 +1,76 @@
+{
+  "title": "Just a drip",
+  "format": "stick_inc",
+  "idea": "Cold open: Stick is neck-deep in a flooded kitchen — JUST A DRIP? Rewind: day 1 the tap drips; the wrench lies right there, but Stick waves 'LATER' and puts a cup under it. Day 2: a bucket. Day 3: rubber boots and an umbrella indoors. Then the tap bursts and the room floods. Floating, he grabs the wrench and fixes it with ONE turn.",
+  "message": "Small problems grow if you put them off.",
+  "lesson": "Small problems grow if you put them off.",
+  "trend_ref": "Решение владельца 22.12: формат «смысл» (притча: ситуация → выбор → последствие); пример владельца — «капля «потом» превращается в потоп». Studio 22.12: 56% пролистывают кадр 0 — начинаем с беды.",
+  "duration": 16.0,
+  "continuity": "Новый формат без сериала: без счётчика, Oink, лайк-призыва и номера. Гаечный ключ лежит на столешнице с первого дня — спрятанная деталь и ответ. Голос Stick — только звуки без слов.",
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 1.3,
+      "action": "Крупно: Stick по шею в воде на кухне, кран бьёт фонтаном, он барахтается.",
+      "emotion": "паника",
+      "dialogue": "Caption: JUST A DRIP?",
+      "visual": "Вода у подбородка, фонтан из крана.",
+      "sound": "Стинг на 0.0, шум воды, бульканье."
+    },
+    {
+      "start": 1.3,
+      "end": 1.7,
+      "action": "Перемотка назад.",
+      "emotion": "—",
+      "dialogue": "Caption: 3 DAYS EARLIER",
+      "visual": "Полосы VHS, картинка бежит назад.",
+      "sound": "Звук перемотки плёнки."
+    },
+    {
+      "start": 1.7,
+      "end": 4.3,
+      "action": "День 1: кран капает. Рядом лежит гаечный ключ; Stick отмахивается и ставит под каплю чашку.",
+      "emotion": "беспечность",
+      "dialogue": "Caption: DAY 1. / LATER.",
+      "visual": "Капли, чашка, ключ на столешнице.",
+      "sound": "Плинк капель, хмыканье."
+    },
+    {
+      "start": 4.3,
+      "end": 7.3,
+      "action": "День 2: капает чаще, чашка переполнена; Stick меняет её на ведро и снова не берёт ключ.",
+      "emotion": "лёгкое раздражение",
+      "dialogue": "Caption: DAY 2.",
+      "visual": "Ведро, лужица.",
+      "sound": "Частые капли, вздох."
+    },
+    {
+      "start": 7.3,
+      "end": 10.3,
+      "action": "День 3: течёт струёй, ведро переливается; Stick в резиновых сапогах раскрывает зонт прямо на кухне и уходит.",
+      "emotion": "отрицание",
+      "dialogue": "Caption: DAY 3.",
+      "visual": "Сапоги, зонт в помещении, лужа.",
+      "sound": "Струя, щелчок зонта."
+    },
+    {
+      "start": 10.3,
+      "end": 12.5,
+      "action": "Кран срывает — фонтан; вода быстро поднимается Stick до подбородка.",
+      "emotion": "ужас",
+      "dialogue": "",
+      "visual": "Фонтан, подъём воды, тряска.",
+      "sound": "Хлопок, рёв воды."
+    },
+    {
+      "start": 12.5,
+      "end": 16.0,
+      "action": "Мимо проплывает тот самый ключ; Stick ныряет к вентилю и одним поворотом всё останавливает. Тишина, последняя капля. Мысль-подпись.",
+      "emotion": "шок → оцепенение",
+      "dialogue": "Caption: 1 TURN. / FIX SMALL THINGS NOW.",
+      "visual": "Один поворот ключа, вода замирает.",
+      "sound": "Скрип вентиля, тишина, плинк."
+    }
+  ],
+  "next_hook": "Без сериала (формат 22.12): следующая притча — по плану совета."
+}

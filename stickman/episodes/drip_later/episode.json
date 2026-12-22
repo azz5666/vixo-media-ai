@@ -1,0 +1,62 @@
+{
+  "slug": "drip_later",
+  "title": "It was just a drip… 💧 #Shorts",
+  "description": "Who else says \"I'll fix it later\"? 👇\nOne drip. Three days. One turn of a wrench.\n\nOriginal 2D stickman animation, made with code.\n\n#shorts #stickman #animation #procrastination #lifelesson #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "procrastination",
+    "life lesson",
+    "parable",
+    "fix it later",
+    "leaky tap",
+    "flood",
+    "relatable",
+    "funny",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_inc",
+  "duration": 16.0,
+  "made": "2026-12-22",
+  "lesson": "Small problems grow if you put them off.",
+  "idea": "Parable (owner format 22.12): cold open — Stick neck-deep in a flooded kitchen (JUST A DRIP?); rewind 3 days: the tap drips, the wrench lies right there, Stick says LATER and puts a cup; day 2 a bucket; day 3 boots and an umbrella indoors; the tap bursts and floods the room; the floating wrench fixes it in ONE turn. Closing thought: FIX SMALL THINGS NOW.",
+  "research": "Owner decision 22.12: 'meaning' format (situation -> choice -> unexpected consequence), example 'a drip put off becomes a flood'; Studio 22.12: 56% swipe away at frame 0, so the video opens on the disaster.",
+  "critic": {
+    "total": 82,
+    "passed": true,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 13,
+      "story": 12,
+      "visual": 11,
+      "characters": 9,
+      "pacing": 8,
+      "sound": 9,
+      "errors": 6,
+      "script_match": 9,
+      "duration": 5
+    },
+    "fixes": [
+      "12.5–12.7 s: put the wrench ON the water surface (y = waterline ±5 px) and make it float in from the left to Stick's hand over about 0.4 s, instead of hanging in the air.",
+      "12.8–13.6 s (dive to the valve): shift the camera or Stick about 120 px to the right so the whole head is in frame. Draw the face above the water layer, or lower the water opacity on the face so the eyes are not doubled, or keep the head above water and turn the valve with an outstretched arm.",
+      "10.3 s: do not delete the bucket at the burst. Show it being knocked off the sink by the jet (rotation plus a fall over 0.3 s) before it floats.",
+      "10.3–13.4 s: start the fountain column right from the spout (no gap), narrow at the bottom and widening at the top, or tilt the jet so it is obviously bursting out of the tap.",
+      "1.7–10.3 s: move Stick 60–80 px to the left so his arms and the umbrella stay inside the frame (6.0 s, 9.5 s).",
+      "9.0–9.8 s: lift the umbrella 80 px above his head, or open it behind his head, so the face stays visible."
+    ],
+    "summary": "A clear wordless parable: drip, then cup, then bucket, then boots and umbrella, then flood, then one turn of the wrench. It reads without sound or English, and frame 0 has a big face, panic and a caption. The weak spots are the flood and fix section (12.5–13.5 s: the wrench hangs in the air, and the face is cut off at the frame edge and underwater), some framing (limbs cut off at the right edge, the umbrella covering the face) and a dip in pace on day 2."
+  },
+  "producer": {
+    "score": 7.3,
+    "rounds": 1,
+    "passed": true,
+    "stop_scroll": 7,
+    "lesson_understood": "Putting off a tiny fix lets it grow into a disaster; the cure was one turn of a valve all along.",
+    "rewatch": "wrench and valve visible from day 1",
+    "notes": "Один круг (правило 22.12); после него одна доработка без повторной проверки: крупнее кадр 0 с фонтаном, дольше «3 DAYS EARLIER», зонт над головой, кадр не режет Stick."
+  },
+  "published_by_rule": "always_publish"
+}

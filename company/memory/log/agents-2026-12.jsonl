@@ -70,3 +70,11 @@
 {"agent": "critic", "episode": "stick_inc_charger", "event": "verdict", "passed": true, "round": 2, "total": 78, "ts": "2026-12-22T01:24:12Z"}
 {"agent": "board", "event": "report", "file": "2026-12-22.md", "ts": "2026-12-22T01:29:11Z"}
 {"agent": "company", "episodes": ["stick_inc_charger"], "event": "cycle_finish", "ok": true, "slot": "2026-12-22T01", "steps": 1, "summary": "Stick Inc. #6 (When your phone is at 1%) опубликован: критик 73→78; https://youtube.com/shorts/h0oKlEM5fGw; совет 22.12; пауза 18–22.12 из-за недельного лимита", "ts": "2026-12-22T01:29:11Z"}
+{"agent": "company", "event": "cycle_start", "slot": "2026-12-22T07", "ts": "2026-12-22T07:22:11Z"}
+{"agent": "trend_hunter", "episode": "", "event": "step", "note": "Формат «смысл» 22.12: притча «капля потом → потоп» (пример владельца)", "round": null, "slot": "2026-12-22T07", "ts": "2026-12-22T07:23:14Z"}
+{"agent": "story_writer", "episode": "drip_later", "event": "step", "note": "", "round": null, "slot": "2026-12-22T07", "ts": "2026-12-22T07:23:14Z"}
+{"agent": "producer", "episode": "drip_later", "event": "step", "note": "", "round": 1, "slot": "2026-12-22T07", "ts": "2026-12-22T07:23:14Z"}
+{"agent": "story_writer", "episode": "drip_later", "event": "script_ok", "ts": "2026-12-22T07:23:29Z"}
+{"agent": "story_writer", "episode": "drip_later", "event": "step", "note": "", "round": null, "slot": "2026-12-22T07", "ts": "2026-12-22T07:23:29Z"}
+{"agent": "critic", "episode": "drip_later", "event": "step", "note": "", "round": 1, "slot": "2026-12-22T07", "ts": "2026-12-22T07:28:53Z"}
+{"agent": "critic", "episode": "drip_later", "event": "verdict", "passed": true, "round": 1, "total": 82, "ts": "2026-12-22T07:30:57Z"}
