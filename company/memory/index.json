@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-22T01:29:11Z",
+ "built_at": "2026-12-22T07:34:49Z",
  "stats_taken_at": "2026-12-22T01:22:32Z",
  "channel": {
   "title": "One Minute Stick",
@@ -407,6 +407,43 @@
    "views": null,
    "likes": null,
    "comments": null
+  },
+  {
+   "slug": "drip_later",
+   "title": "It was just a drip… 💧 #Shorts",
+   "made": "2026-12-22",
+   "duration": 16.0,
+   "idea": "Parable (owner format 22.12): cold open — Stick neck-deep in a flooded kitchen (JUST A DRIP?); rewind 3 days: the tap drips, the wrench lies right there, Stick says LATER and puts a cup; day 2 a bucket; day 3 boots and an umbrella indoors; the tap bursts and floods the room; the floating wrench fixes it in ONE turn. Closing thought: FIX SMALL THINGS NOW.",
+   "series": "",
+   "producer": {
+    "score": 7.3,
+    "passed": true,
+    "rounds": 1
+   },
+   "critic": {
+    "total": 82,
+    "passed": true,
+    "rounds": 1
+   },
+   "critic_notes": [
+    "12.5–12.7 s: put the wrench ON the water surface (y = waterline ±5 px) and make it float in from the left to Stick's hand over about 0.4 s, instead of hanging in the air.",
+    "12.8–13.6 s (dive to the valve): shift the camera or Stick about 120 px to the right so the whole head is in frame. Draw the face above the water layer, or lower the water opacity on the face so the eyes are not doubled, or keep the head above water and turn the valve with an outstretched arm.",
+    "10.3 s: do not delete the bucket at the burst. Show it being knocked off the sink by the jet (rotation plus a fall over 0.3 s) before it floats.",
+    "10.3–13.4 s: start the fountain column right from the spout (no gap), narrow at the bottom and widening at the top, or tilt the jet so it is obviously bursting out of the tap.",
+    "1.7–10.3 s: move Stick 60–80 px to the left so his arms and the umbrella stay inside the frame (6.0 s, 9.5 s).",
+    "9.0–9.8 s: lift the umbrella 80 px above his head, or open it behind his head, so the face stays visible.",
+    "1.7–10.3 s: make the wrench more noticeable. Give it a brief highlight or glint each day (as at 3.1 s) and a short 'glance at the wrench → turn away' beat in day 2.",
+    "5.5–7.3 s: add an event, e.g. a drip splashes into his face or the drips visibly speed up with a cue; or cut the pause by 0.8 s.",
+    "0.0–0.5 s: move the fountain into the frame (≥40 px from the left edge) so the burst tap is obvious from frame 0."
+   ],
+   "has_script": true,
+   "has_review": true,
+   "url": "https://youtube.com/shorts/LRZvOf6DT5Y",
+   "published_at": "2026-12-22T07:33:51Z",
+   "tiktok": "SEND_TO_USER_INBOX",
+   "views": null,
+   "likes": null,
+   "comments": null
   }
  ],
  "series": {
@@ -434,11 +471,6 @@
   }
  },
  "decisions": [
-  {
-   "by": "board",
-   "decision": "ПРЕДЛОЖЕНИЕ владельцу: 11 роликов без >2K (максимум 1605) — если #5–#8 тоже не дадут >2K, к 23.12 решить о смене темы/героя.",
-   "ts": "2026-12-18T01:38:02Z"
-  },
   {
    "by": "board",
    "decision": "ПРЕДЛОЖЕНИЕ владельцу: в библии зафиксировать Oink в профиль (критик HUSTLE: в CTA анфас) — вместе с утверждением Oink из предложения 17.12.",
@@ -508,6 +540,11 @@
    "by": "board",
    "decision": "ПРЕДЛОЖЕНИЕ владельцу (повтор): утвердить Oink в библии персонажей (в профиль), так как критик требует его в кадре.",
    "ts": "2026-12-22T01:29:11Z"
+  },
+  {
+   "by": "owner",
+   "decision": "22.12: экономия лимита — 1 круг проверки (продюсер + критик), одна доработка, публикация; 3 ролика в день остаются.",
+   "ts": "2026-12-22T04:13:50Z"
   }
  ],
  "trends_date": "2026-12-22"
