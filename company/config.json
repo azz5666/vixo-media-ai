@@ -18,7 +18,7 @@
     "episodes_per_cycle": 3,
     "steps_per_cycle": 40,
     "lock_ttl_minutes": 180,
-    "min_hours_between_publications": 5
+    "min_hours_between_publications": 4
   },
   "trends": {
     "queries": [
