@@ -123,6 +123,17 @@ def github_video_url(slug: str, video: Path, env: dict, http=None) -> str:
     return json.loads(body)["browser_download_url"]
 
 
+def next_publish_at(value: str, now: dt.datetime = None) -> str:
+    """Время выхода из episode.json (publish_at, UTC). Прошедшее переносится на то же время следующих суток."""
+    if not value:
+        return ""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    when = dt.datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    while when <= now + dt.timedelta(minutes=10):
+        when += dt.timedelta(days=1)
+    return when.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def report_text(meta: dict, lines) -> str:
     text = ["✅ Новый ролик опубликован", "«%s»" % meta["title"]]
     if meta.get("idea"):
@@ -177,11 +188,16 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_
         pass
     elif youtube.configured(env):
         try:
+            publish_at = next_publish_at(meta.get("publish_at", ""))
             res = youtube.publish(env, video, meta["title"], meta["description"], meta.get("tags", []),
-                                  meta.get("language", "en"), http=yt_http)
-            published.append("YouTube: %s (%s)" % (res["url"], res["privacy"]))
+                                  meta.get("language", "en"), http=yt_http, publish_at=publish_at)
+            if publish_at:
+                res["published_at"] = publish_at
+                published.append("YouTube: %s (выйдет %s UTC)" % (res["url"], publish_at))
+            else:
+                published.append("YouTube: %s (%s)" % (res["url"], res["privacy"]))
             record(slug, meta, res, published_dir)
-            if res["privacy"] != "public":
+            if not publish_at and res["privacy"] != "public":
                 published.append("YouTube оставил ролик приватным: приложению Google нужна проверка (аудит), "
                                  "см. docs/YOUTUBE_SETUP.md")
         except (youtube.YouTubeError, ValueError) as exc:

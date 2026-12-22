@@ -107,7 +107,7 @@ def access_token(client_id: str, client_secret: str, refresh_token: str, http: O
 
 
 def build_metadata(title: str, description: str, tags, privacy: str = "public",
-                   category: str = "1", language: str = "en") -> dict:
+                   category: str = "1", language: str = "en", publish_at: str = "") -> dict:
     title = " ".join((title or "").split())
     if not title:
         raise ValueError("Пустое название ролика")
@@ -116,7 +116,7 @@ def build_metadata(title: str, description: str, tags, privacy: str = "public",
         tag = str(tag).replace("<", "").replace(">", "").strip()
         if tag and total+len(tag)+1 <= MAX_TAGS_CHARS:
             clean_tags.append(tag); total += len(tag)+1
-    return {
+    body = {
         "snippet": {
             "title": title.replace("<", "").replace(">", "")[:MAX_TITLE],
             "description": (description or "").replace("<", "").replace(">", "")[:MAX_DESCRIPTION],
@@ -131,6 +131,9 @@ def build_metadata(title: str, description: str, tags, privacy: str = "public",
             "containsSyntheticMedia": False,
         },
     }
+    if publish_at:  # отложенный выход: YouTube сам откроет ролик в это время
+        body["status"].update(privacyStatus="private", publishAt=publish_at)
+    return body
 
 
 def upload(token: str, path: Union[str, Path], metadata: dict, http: Optional[Http] = None) -> dict:
@@ -161,10 +164,10 @@ def upload(token: str, path: Union[str, Path], metadata: dict, http: Optional[Ht
 
 
 def publish(env: Dict[str, str], path: Union[str, Path], title: str, description: str, tags,
-            language: str = "en", http: Optional[Http] = None) -> dict:
+            language: str = "en", http: Optional[Http] = None, publish_at: str = "") -> dict:
     token = access_token(env.get("YOUTUBE_CLIENT_ID", ""), env.get("YOUTUBE_CLIENT_SECRET", ""),
                          env.get("YOUTUBE_REFRESH_TOKEN", ""), http)
-    video = upload(token, path, build_metadata(title, description, tags, language=language), http)
+    video = upload(token, path, build_metadata(title, description, tags, language=language, publish_at=publish_at), http)
     privacy = (video.get("status") or {}).get("privacyStatus", "unknown")
     snippet = video.get("snippet") or {}
     return {"id": video["id"], "url": "https://youtube.com/shorts/%s" % video["id"], "privacy": privacy,
