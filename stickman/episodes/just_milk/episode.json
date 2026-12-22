@@ -1,0 +1,62 @@
+{
+  "slug": "just_milk",
+  "title": "I only went in for milk… 🥛 #Shorts",
+  "description": "Who else walks out with everything except the one thing? 👇\nOne note. One cart. $347.82.\n\nOriginal 2D stickman animation, made with code.\n\n#shorts #stickman #animation #lifelesson #relatable #funny #shopping #grocery",
+  "tags": [
+    "stickman",
+    "animation",
+    "life lesson",
+    "parable",
+    "grocery store",
+    "shopping",
+    "impulse buying",
+    "forgot the milk",
+    "relatable",
+    "funny",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_inc",
+  "duration": 16.4,
+  "made": "2026-12-22",
+  "lesson": "Little extras add up — buy what you came for.",
+  "idea": "Parable (owner format 22.12, US touch): cold open — close-up at the supermarket register, $347.82, the receipt pours onto the floor (JUST MILK?); rewind 1 hour: Stick enters with an empty cart and a note MILK; down the aisle he grabs one little extra after another (chips $4.29, cookies, soda, 2-for-1 cereal, candy, a teddy bear, a TV DEAL!) while the total climbs; he passes the milk cooler staring at a DEALS banner; checkout beeps to $347.82; at home the fridge is empty and he finds the note — he forgot the milk. Closing thought: BUY WHAT YOU CAME FOR.",
+  "research": "Owner decision 22.12: 'meaning' format (situation -> choice -> unexpected consequence) with US touches (dollars, US supermarket); Studio 22.12: 56% swipe away at frame 0, so the video opens on the shock total in close-up.",
+  "critic": {
+    "total": 83,
+    "passed": true,
+    "rounds": 2,
+    "threshold": 75,
+    "points": {
+      "hook": 12,
+      "story": 12,
+      "visual": 12,
+      "characters": 8,
+      "pacing": 8,
+      "sound": 9,
+      "errors": 8,
+      "script_match": 9,
+      "duration": 5
+    },
+    "fixes": [
+      "10.0–10.8 с: молоко должно быть видно, когда Stick проходит мимо. Поставить холодильник с молоком за спину героя, без перекрытия тележкой и телевизором. Ценник $307.22 сдвинуть вниз на 80 px с таблички MILK, повернуть голову Stick к баннеру DEALS (глаза-стрелка) и добавить «пинг» на бутылки.",
+      "13.1–13.7 с: показать, что холодильник открыт и пуст: дверца распахнута (видна внутренняя сторона), тёмная или холодно-голубая пустая внутренность с одной лампочкой. Анимировать открывание синхронно со звуком на 13.45 с.",
+      "0.0–1.3 и 12.3–13.0 с: переделать позу «за голову»: обе кисти прижаты к бокам головы, локти наружу. Рука не должна расти из макушки, правая не должна сливаться со стойкой табло. На 12.3 с дать другой ракурс или зум, а не копию кадра 0.",
+      "3.2–8.5 с: разбить однообразный цикл хватов. Чередовать крупность: 2–3 врезки крупно на руку с товаром и всплывающую цену, а на 6–7 с зум на растущий счётчик. Так в каждые 1–1.5 с будет новый кадр.",
+      "10.8–12.2 с: объяснить +$40 на кассе: показать, как Stick докидывает 2–3 товара с прикассовой стойки (жвачка, батарейки) под бипы. Либо начинать табло кассы с $0.00 и считать до $347.82.",
+      "0.0–1.3 с (или 10.8–13.1 с): спрятать ракушку под кассой, как требует библия и continuity; убрать скачок масштаба героя и холодильника на склейке 13.5→14.0 с."
+    ],
+    "summary": "Крепкая притча: шок на кассе с кадра 0, перемотка, растущий счётчик и пустой холодильник читаются без звука, звук плотный и совпадает с монтажом. Ослабляют развязку: молоко в холодильнике (10.0–10.8 с) закрыто тележкой и ценником, а пустой холодильник дома (13.1–13.7 с) не похож на открытый. Ряд 3.2–10.8 с однообразный, ракушки нет."
+  },
+  "producer": {
+    "score": 6.7,
+    "rounds": 1,
+    "passed": true,
+    "stop_scroll": 6,
+    "lesson_understood": "Went in for one thing, kept adding 'small' extras, paid $347 and still forgot the milk: buy what you came for.",
+    "rewatch": "MILK -> shelf sign at the entrance and the milk cooler behind Stick as he stares at DEALS",
+    "notes": "Один круг (правило 22.12); одна доработка без повторной проверки: крупнее кадр 0 и поза «за голову», ранний указатель MILK, врезки крупных планов в ряду, холодильник с молоком за спиной, открытый пустой холодильник с контуром бутылки, + TAX + BAGS на кассе, ракушка под кассой, финал 1.2 с с крупным лицом."
+  },
+  "published_by_rule": "always_publish"
+}

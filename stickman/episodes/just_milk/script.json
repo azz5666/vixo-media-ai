@@ -1,0 +1,67 @@
+{
+  "title": "I only went in for milk… 🥛 #Shorts",
+  "format": "stick_inc",
+  "idea": "Cold open: Stick at the supermarket register, the screen reads $347.82 and the receipt pours to the floor — JUST MILK? Rewind 1 hour: he enters with an empty cart and a note 'MILK'. Down the aisle he grabs one little extra after another while the total climbs, walks right past the milk cooler staring at a DEALS banner. Checkout: $347.82. At home the fridge is empty — he forgot the milk.",
+  "message": "Little extras add up — buy what you came for.",
+  "lesson": "Little extras add up — buy what you came for.",
+  "trend_ref": "Решение владельца 22.12: формат «смысл» + американские детали (доллары, супермаркет). Studio 22.12: 56% пролистывают кадр 0 — начинаем с шока на кассе крупным планом.",
+  "duration": 16.4,
+  "continuity": "Без сериала: без счётчика, Oink, лайк-призыва и номера. Молочный холодильник виден за тележкой — ответ для пересмотра. Ракушка — под кассой. Голос Stick — только звуки без слов.",
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 1.3,
+      "action": "Крупно: касса показывает $347.82, чек ползёт на пол, Stick в шоке хватается за голову.",
+      "emotion": "ужас",
+      "dialogue": "Caption: JUST MILK?",
+      "visual": "Экран кассы с красной суммой, длинный чек.",
+      "sound": "Стинг, «ка-чинг», треск принтера, вздох."
+    },
+    {
+      "start": 1.3,
+      "end": 1.7,
+      "action": "Перемотка назад.",
+      "emotion": "—",
+      "dialogue": "Caption: 1 HOUR EARLIER",
+      "visual": "Полосы VHS, картинка бежит назад.",
+      "sound": "Звук перемотки плёнки."
+    },
+    {
+      "start": 1.7,
+      "end": 3.2,
+      "action": "Stick входит в магазин с пустой тележкой и запиской MILK, итог $0.00.",
+      "emotion": "уверенность",
+      "dialogue": "Caption: JUST MILK.",
+      "visual": "Записка, табло $0.00.",
+      "sound": "Колокольчик двери, бодрое хмыканье."
+    },
+    {
+      "start": 3.2,
+      "end": 10.8,
+      "action": "Идёт по ряду и берёт мелочь за мелочью: чипсы, печенье, газировку, хлопья 2 for 1, конфеты, мишку, телевизор DEAL!; сумма растёт до $307.22. Проходит мимо холодильника с молоком, глядя на баннер DEALS.",
+      "emotion": "азарт",
+      "dialogue": "",
+      "visual": "Табло суммы, всплывающие цены, полная тележка, молоко на фоне.",
+      "sound": "Грохот тележки, тики цен, музыка магазина."
+    },
+    {
+      "start": 10.8,
+      "end": 13.1,
+      "action": "Касса: пик-пик-пик, сумма до $347.82, чек до пола; Stick хватается за голову.",
+      "emotion": "шок",
+      "dialogue": "",
+      "visual": "Экран кассы, чек на полу.",
+      "sound": "Ускоряющиеся бипы, ка-чинг, удар."
+    },
+    {
+      "start": 13.1,
+      "end": 16.4,
+      "action": "Дома открывает холодильник — пусто; находит записку MILK: молоко он забыл. Мысль-подпись.",
+      "emotion": "осознание → уныние",
+      "dialogue": "Caption: FORGOT THE MILK. / BUY WHAT YOU CAME FOR.",
+      "visual": "Пустой холодильник, покупки на полу, записка.",
+      "sound": "Щелчок дверцы, гул, вскрик, стон."
+    }
+  ],
+  "next_hook": "Без сериала (формат 22.12): следующая притча — по плану совета."
+}
