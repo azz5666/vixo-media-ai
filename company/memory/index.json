@@ -1,11 +1,11 @@
 {
- "built_at": "2026-12-18T01:38:03Z",
- "stats_taken_at": "2026-12-18T01:22:15Z",
+ "built_at": "2026-12-22T01:29:11Z",
+ "stats_taken_at": "2026-12-22T01:22:32Z",
  "channel": {
   "title": "One Minute Stick",
-  "subscribers": 3,
-  "views": 9324,
-  "videos": 11
+  "subscribers": 4,
+  "views": 15839,
+  "videos": 12
  },
  "episodes": [
   {
@@ -23,7 +23,7 @@
    "url": "https://youtube.com/shorts/AAvTWbNT9YA",
    "published_at": "2026-12-14T23:05:00Z",
    "tiktok": "",
-   "views": 1378,
+   "views": 1390,
    "likes": 20,
    "comments": 2
   },
@@ -42,7 +42,7 @@
    "url": "https://youtube.com/shorts/2eFfnrfkMXI",
    "published_at": "2026-12-15T08:53:42Z",
    "tiktok": "",
-   "views": 1244,
+   "views": 1263,
    "likes": 24,
    "comments": 1
   },
@@ -66,7 +66,7 @@
    "url": "https://youtube.com/shorts/4Q4UPY5FTGQ",
    "published_at": "2026-12-15T12:15:43Z",
    "tiktok": "",
-   "views": 1227,
+   "views": 1246,
    "likes": 8,
    "comments": 0
   },
@@ -89,7 +89,7 @@
    "url": "https://youtube.com/shorts/t0uZpBZ3iWc",
    "published_at": "2026-12-15T18:44:37Z",
    "tiktok": "",
-   "views": 1605,
+   "views": 1774,
    "likes": 12,
    "comments": 0
   },
@@ -136,7 +136,7 @@
    "url": "https://youtube.com/shorts/2-LxU4RfcNA",
    "published_at": "2026-12-16T09:15:37Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": 1360,
+   "views": 1381,
    "likes": 2,
    "comments": 0
   },
@@ -159,8 +159,8 @@
    "url": "https://youtube.com/shorts/l_8_yTpYddo",
    "published_at": "2026-12-16T12:24:00Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": 1225,
-   "likes": 12,
+   "views": 1318,
+   "likes": 14,
    "comments": 0
   },
   {
@@ -183,8 +183,8 @@
    "url": "https://youtube.com/shorts/Od2nBt9Lmq4",
    "published_at": "2026-12-16T18:55:51Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": 1455,
-   "likes": 3,
+   "views": 1627,
+   "likes": 4,
    "comments": 0
   },
   {
@@ -217,7 +217,7 @@
    "url": "https://youtube.com/shorts/sx9cYIjK3Uw",
    "published_at": "2026-12-16T23:49:59Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": 12,
+   "views": 24,
    "likes": 0,
    "comments": 0
   },
@@ -260,7 +260,7 @@
    "url": "https://youtube.com/shorts/HKqpkeJAwiM",
    "published_at": "2026-12-17T08:56:03Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": 1196,
+   "views": 1264,
    "likes": 5,
    "comments": 0
   },
@@ -296,8 +296,8 @@
    "url": "https://youtube.com/shorts/P1hE88okJa0",
    "published_at": "2026-12-17T13:58:25Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": 1054,
-   "likes": 6,
+   "views": 1364,
+   "likes": 7,
    "comments": 0
   },
   {
@@ -333,7 +333,7 @@
    "url": "https://youtube.com/shorts/axNZQ38x2PU",
    "published_at": "2026-12-17T19:34:56Z",
    "tiktok": "SEND_TO_USER_INBOX",
-   "views": 1170,
+   "views": 1559,
    "likes": 5,
    "comments": 0
   },
@@ -368,6 +368,42 @@
    "url": "https://youtube.com/shorts/OQZbAiRV7TA",
    "published_at": "2026-12-18T01:36:51Z",
    "tiktok": "SEND_TO_USER_INBOX",
+   "views": 1651,
+   "likes": 7,
+   "comments": 1
+  },
+  {
+   "slug": "stick_inc_charger",
+   "title": "When your phone is at 1% 😭 | Stick Inc. #6 #Shorts",
+   "made": "2026-12-22",
+   "duration": 10.05,
+   "idea": "Stick Inc. #6 (format 18.12, everyday situation): phone at 1%; the only outlet is by the floor and the cable is 40 cm; the cable yanks him down when he stands, he sits on the floor, takes a call with his ear to the wall; the plug pops out, 0%; a 10 m extension cord has been hanging on the wall the whole time — facepalm. Short CTA: like = +$1, NEXT: THE ALARM.",
+   "series": "When your phone is at 1% 😭 | Stick Inc.",
+   "producer": {
+    "score": 6.5,
+    "passed": false,
+    "rounds": 1
+   },
+   "critic": {
+    "total": 78,
+    "passed": true,
+    "rounds": 2
+   },
+   "critic_notes": [
+    "4.2–6.0 с: телефон прижать к уху кистью руки сбоку головы (сместить центр телефона примерно на 60 px к краю головы), чтобы оба глаза и рот были видны; на 6.5–8.4 с так же: телефон в кисти у уха, а не плашкой перед лицом.",
+    "3.85–4.4 с: на экране телефона заменить батарею на значок входящего вызова (зелёная трубка, волны) на 0.5 с, затем вернуть «4%»; на 4.6–5.9 с дать заметный наклон корпуса от розетки (+15–20°) и видимое натяжение белого кабеля, чтобы причина вылета вилки читалась без звука.",
+    "6.0 с: вилка выскакивает из розетки на кадре pop (6.0), а «0%» и чёрный экран показывать с 6.1–6.3 с, синхронно с cue «phone powers off».",
+    "6.75–7.1 с: Stick поднимает голову и глаза вверх на моток «10 m» (зрачки вверх, голова +10°) до падения мотка.",
+    "0.0–1.1 с: добавить в кадр дрожащего Oink (правый нижний угол, не перекрывая лицо и подпись), как в сценарии.",
+    "8.45–9.8 с: убрать обрезанный чёрный телефон у левого края кадра; на 8.45–8.7 сразу показать подпись «LIKE = +$1», чтобы не было пустого кадра.",
+    "6.0–7.2 с: опустить HUD-плашку или сдвинуть моток с крючком ниже или левее примерно на 40 px, чтобы плашка -$2,436 не наезжала на моток и его сияние.",
+    "7.5–8.45 с: добавить в паузу второе действие, например Oink приоткрывает один глаз или моток медленно сползает на плечо, чтобы не было статичной секунды."
+   ],
+   "has_script": true,
+   "has_review": true,
+   "url": "https://youtube.com/shorts/h0oKlEM5fGw",
+   "published_at": "2026-12-22T01:26:31Z",
+   "tiktok": "SEND_TO_USER_INBOX",
    "views": null,
    "likes": null,
    "comments": null
@@ -389,69 +425,15 @@
     5
    ],
    "next": 6
+  },
+  "When your phone is at 1% 😭 | Stick Inc.": {
+   "published": [
+    6
+   ],
+   "next": 7
   }
  },
  "decisions": [
-  {
-   "by": "board",
-   "decision": "Правило 6 ч сохраняется и при always_publish: время публикации = max(готовность, прошлый ролик + 6 ч); 17.12 разрывы были 5:02 и 5:36.",
-   "ts": "2026-12-18T01:38:02Z"
-  },
-  {
-   "by": "board",
-   "decision": "До цикла 13:17 UTC: закрепить HUD-счётчик вне зоны голов (y≈180–215 или поверх всего), камера держит макушку Stick ниже y=300.",
-   "ts": "2026-12-18T01:38:02Z"
-  },
-  {
-   "by": "board",
-   "decision": "Шов петли Stick Inc.: на последних 0.3 с счётчик показывает значение кадра 0 (или HUD скрыт) — без скачка суммы.",
-   "ts": "2026-12-18T01:38:02Z"
-  },
-  {
-   "by": "board",
-   "decision": "Толпа и персонажи — не ниже y≈820 (мир 540×960): нижние 20 % кадра свободны под интерфейс Shorts (PRODUCER §1 п.2).",
-   "ts": "2026-12-18T01:38:02Z"
-  },
-  {
-   "by": "board",
-   "decision": "Автопроверка кадра 0 до 1-го круга продюсера: лицо ≥40% высоты, подпись и стинг с 0.0 с, нет перекрытий HUD, ракушка в эпизоде.",
-   "ts": "2026-12-18T01:38:02Z"
-  },
-  {
-   "by": "board",
-   "decision": "В episode.json записывать, какая версия ушла в эфир при always_publish (круг и баллы); у JOB это не зафиксировано.",
-   "ts": "2026-12-18T01:38:02Z"
-  },
-  {
-   "by": "board",
-   "decision": "Исправить память: Stick Inc. #5 не вышел (context.md пишет «вышли #1…#5»); #3 и #4 перенести из «Архива Stick vs» в Stick Inc.",
-   "ts": "2026-12-18T01:38:02Z"
-  },
-  {
-   "by": "board",
-   "decision": "Stick Inc. #6 — слот 13:17 UTC, #7 — 19:17 UTC 18.12; тема #6 — обещанная в NEXT концовки #5; запас тем: THE INVESTOR, THE TAX.",
-   "ts": "2026-12-18T01:38:02Z"
-  },
-  {
-   "by": "board",
-   "decision": "Разведчику: выдать идеи по сбору 18.12 (ideas сейчас пуст; три цикла подряд шли на трендах 16.12).",
-   "ts": "2026-12-18T01:38:02Z"
-  },
-  {
-   "by": "board",
-   "decision": "До 13:17 UTC снять статистику: 48 ч LOAN (08:56 UTC), проверить LEMONADE (12 просм.), пропажу domino_wall и расхождение 12,926 vs 9,324.",
-   "ts": "2026-12-18T01:38:02Z"
-  },
-  {
-   "by": "board",
-   "decision": "Эксперимент 18–25.12 (одна переменная): кадр 0 по шаблону v2 в #6–#8 против #2–#4 (1054–1196 просм., 0.42–0.57 лайка/100).",
-   "ts": "2026-12-18T01:38:02Z"
-  },
-  {
-   "by": "board",
-   "decision": "ПРЕДЛОЖЕНИЕ владельцу: привести PRODUCER.md §3.4–3.5 к always_publish (≤2 круга, выходит лучшая версия; убрать «ниже 7.0 не выходит», «круги 4–5»).",
-   "ts": "2026-12-18T01:38:02Z"
-  },
   {
    "by": "board",
    "decision": "ПРЕДЛОЖЕНИЕ владельцу: 11 роликов без >2K (максимум 1605) — если #5–#8 тоже не дадут >2K, к 23.12 решить о смене темы/героя.",
@@ -466,7 +448,67 @@
    "by": "board",
    "decision": "ПРЕДЛОЖЕНИЕ владельцу (повтор, ответа нет): 4 предложения совета 17.12 — стоп-скролл, Stick Inc. 12–18 с в документах, Oink в библии, эксперимент.",
    "ts": "2026-12-18T01:38:03Z"
+  },
+  {
+   "by": "owner",
+   "decision": "18.12: поворот формата — бытовые ситуации, 10–12 с, короткий призыв, заголовки «When you… 😭 | Stick Inc. #N».",
+   "ts": "2026-12-18T09:53:57Z"
+  },
+  {
+   "by": "board",
+   "decision": "План 22–23.12: #7 THE ALARM — 07:17 UTC, #8 — 13:17 UTC (новая бытовая тема), #9 — 01:17 UTC 23.12; формат владельца 18.12, 10–12 с.",
+   "ts": "2026-12-22T01:29:11Z"
+  },
+  {
+   "by": "board",
+   "decision": "Сценаристу и автору: в #7–#9 главное — эскалация в три шага и крупный финал в последние 2 с (у #6 эскалация 4, финал 4).",
+   "ts": "2026-12-22T01:29:11Z"
+  },
+  {
+   "by": "board",
+   "decision": "Эксперимент 18–25.12 закрыт как сорванный; новый 22–29.12: формат «When you…» (#6–#9) против Stick Inc. #2–#5 (1,264–1,651 просм., 0.32–0.51 лайка/100).",
+   "ts": "2026-12-22T01:29:11Z"
+  },
+  {
+   "by": "board",
+   "decision": "Исправить память: «When your phone is at 1%» — это Stick Inc. #6, следующий #7; убрать ложную серию; #3–#6 перенести из «Архива Stick vs».",
+   "ts": "2026-12-22T01:29:11Z"
+  },
+  {
+   "by": "board",
+   "decision": "Статистика: снять #6 через 12 ч (13:17 UTC 22.12) и через 24 ч (01:17 UTC 23.12); проверить пропажу domino_wall и 24 просм. у LEMONADE.",
+   "ts": "2026-12-22T01:29:11Z"
+  },
+  {
+   "by": "board",
+   "decision": "Разведчику: заполнить ideas бытовыми темами «When you…» по трендам 22.12 (сейчас пусто).",
+   "ts": "2026-12-22T01:29:11Z"
+  },
+  {
+   "by": "board",
+   "decision": "ПРЕДЛОЖЕНИЕ владельцу: решение о смене темы/героя (>2K) перенести с 23.12 на 26.12 — из-за паузы у #6–#8 не будет 48 ч данных.",
+   "ts": "2026-12-22T01:29:11Z"
+  },
+  {
+   "by": "board",
+   "decision": "ПРЕДЛОЖЕНИЕ владельцу: экономия лимита — 1 круг продюсера + 1 круг критика; второй круг только если продюсер <6.0 или критик не прошёл.",
+   "ts": "2026-12-22T01:29:11Z"
+  },
+  {
+   "by": "board",
+   "decision": "ПРЕДЛОЖЕНИЕ владельцу: если лимита не хватит на 3 ролика в день, временно 2 в день (01:17 и 13:17 UTC); слот 07:17 UTC — ночь в США.",
+   "ts": "2026-12-22T01:29:11Z"
+  },
+  {
+   "by": "board",
+   "decision": "ПРЕДЛОЖЕНИЕ владельцу (повтор): привести PRODUCER.md §3.4–3.5 и STRATEGY.md к реальности — always_publish ≤2 кругов, формат «When you…» 10–12 с, расписание 01:17/07:17/13:17 UTC.",
+   "ts": "2026-12-22T01:29:11Z"
+  },
+  {
+   "by": "board",
+   "decision": "ПРЕДЛОЖЕНИЕ владельцу (повтор): утвердить Oink в библии персонажей (в профиль), так как критик требует его в кадре.",
+   "ts": "2026-12-22T01:29:11Z"
   }
  ],
- "trends_date": "2026-12-18"
+ "trends_date": "2026-12-22"
 }
