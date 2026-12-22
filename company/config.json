@@ -14,7 +14,7 @@
     "enforce_from": "2026-12-17"
   },
   "limits": {
-    "rounds_per_episode": 2,
+    "rounds_per_episode": 1,
     "episodes_per_cycle": 3,
     "steps_per_cycle": 40,
     "lock_ttl_minutes": 180,
