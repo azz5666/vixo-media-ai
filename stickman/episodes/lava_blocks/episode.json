@@ -1,0 +1,58 @@
+{
+  "slug": "lava_blocks",
+  "title": "Lava rising and 0 blocks left… 😳🔥 #Shorts",
+  "description": "Who would survive this one? 👇\n\nOriginal blocky 3D animation, made with code.\n\n#shorts #animation #gaming #lava #dog #challenge #funny",
+  "tags": [
+    "animation",
+    "gaming",
+    "lava",
+    "floor is lava",
+    "dog",
+    "challenge",
+    "blocky",
+    "3d animation",
+    "funny",
+    "shorts"
+  ],
+  "language": "en",
+  "duration": 10.5,
+  "made": "2026-12-22",
+  "idea": "Block challenge (owner free format 23.12): frame 0 — close-up, lava rising right under the hero's feet (LAVA RISING!); he jumps and places blocks under himself 3 times; the hotbar hits 0 (0 BLOCKS?!); the camera whips to the dog sitting on a huge tower made of all the missing blocks, chewing one; the dog tosses ONE block, the hero catches it and is saved at the last second (SAVED!); then the dog stacks another block for itself — WHO WINS?",
+  "research": "Owner 23.12: free format, main direction blocky 3D game challenges (lava, disappearing blocks) with a twist; Studio: 38% swipe at second 1, frame 0 must show the face and the threat with 2–3 words.",
+  "format": "stick_vs",
+  "critic": {
+    "total": 68,
+    "passed": false,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 10,
+      "story": 9,
+      "visual": 9,
+      "characters": 8,
+      "pacing": 7,
+      "sound": 7,
+      "errors": 6,
+      "script_match": 7,
+      "duration": 5
+    },
+    "fixes": [
+      "1.4–4.1 с: сделать подъём видимым. Под героем должна расти колонна (1→2→3 блока), а поверхность лавы — подниматься вслед за ним. Камеру вести вверх по колонне с небольшим наклоном вниз, чтобы лава и стопка блоков оставались в кадре; три прыжка снять с разной крупностью или сменой ракурса.",
+      "0.0–1.4 с: в кадре 0 показать лаву, которая лижет камень у ног (опустить камеру на 15–20% или отдалить, чтобы руки целиком помещались в кадр и не обрезались клиньями). На 0.5–1.4 с добавить бульки или нарастающий гул, а пульс музыки начать с 0.4 с вместо 1.25 с.",
+      "Весь ролик: поднять хотбар из нижней небезопасной зоны с y≈870–900 до y≈700–740 из 960, а на 4.1–5.2 с увеличить его в 1.5 раза с красной вспышкой «0».",
+      "5.2–6.75 с и 9.0–10.5 с: башня собаки должна быть явно огромной (15+ блоков, выше героя минимум вдвое). Финальный общий план снять ближе, чтобы собака была не меньше 60 px, а лицо героя хорошо читалось; на 9.9 с добавить короткий push-in на его deadpan-лицо.",
+      "7.0–7.5 с: пойманный блок держать сбоку от головы, не перекрывая лицо, и убрать скачок хотбара 0→1→0 (показать +1, затем ровно 0 после установки). На 7.5–8.0 с перед SAVED! показать, как лава почти касается подошв.",
+      "9.0–9.5 с: исправить проход нового блока сквозь модель собаки (сначала блок опускается под неё, потом собака поднимается). На 8.25–9.0 с и около 6.25 с заполнить тишину шипением лавы или стуком."
+    ],
+    "summary": "Хорошая идея с поворотом («все блоки были у собаки»), тайминг и подписи точно по сценарию, герой и собака одинаковые от начала до конца. Но главная угроза не видна: лава — плоский пол на одной высоте, герой всё время стоит на одном блоке и как будто прыгает на месте, а хотбар 3→0 стоит в нижней зоне, которую закрывает интерфейс Shorts. Поворот с собакой на телефоне слишком мелкий: собака около 25 px, а башня совсем не «огромная»."
+  },
+  "producer": {
+    "score": 5.6,
+    "rounds": 1,
+    "passed": false,
+    "stop_scroll": 6,
+    "twist_understood": "Partly: the dog had the blocks; the climb and the rising lava did not read in v1.",
+    "notes": "Один круг (правило 22.12). Продюсер 5.6 < 6.0, но идею (поворот с собакой) он назвал хорошей — провал был в исполнении, поэтому одна доработка вместо новой серии: лава поднимается медленнее и видна башня героя 1→3 блока, башня собаки ~14 блоков и в финале растёт ещё на 3, кадр 0 с лавой и без обрезанных рук, хотбар поднят из нижней зоны и скрыт в финале, эмоции по нарастанию, финал — крупный план лица (петля к кадру 0), заполнены паузы в звуке."
+  },
+  "published_by_rule": "always_publish"
+}
