@@ -110,3 +110,5 @@
 {"agent": "story_writer", "episode": "one_more_penny", "event": "script_ok", "ts": "2026-12-23T23:27:32Z"}
 {"agent": "critic", "episode": "one_more_penny", "event": "verdict", "passed": false, "round": 1, "total": 74, "ts": "2026-12-23T23:27:50Z"}
 {"agent": "producer", "episode": "one_more_penny", "event": "step", "note": "", "round": 1, "slot": "2026-12-23T23", "ts": "2026-12-23T23:28:23Z"}
+{"agent": "board", "event": "report", "file": "2026-12-24.md", "ts": "2026-12-23T23:30:18Z"}
+{"agent": "company", "episodes": ["one_more_penny"], "event": "cycle_finish", "ok": true, "slot": "2026-12-23T23", "steps": 1, "summary": "one_more_penny published (producer 6.4, critic 74, one revision); board 2026-12-24 held; report re-run after Telegram rate limit", "ts": "2026-12-23T23:30:19Z"}
