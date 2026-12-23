@@ -1,0 +1,58 @@
+{
+  "slug": "microwave_burrito",
+  "title": "Hot outside, FROZEN inside 🌯🥶 #Shorts",
+  "description": "Why is the middle ALWAYS frozen?! 👇\n1 minute. 3 minutes. 99:99.\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #microwave #burrito #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "microwave",
+    "frozen burrito",
+    "hot outside cold inside",
+    "relatable",
+    "funny",
+    "2d animation",
+    "cartoon",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 11.0,
+  "made": "2026-12-23",
+  "idea": "Stick vs the microwave. Frame 0: Stick bites a burrito — lava outside (fire breath), CLINK — an ice cube inside (HOT AND FROZEN?!). 5 min earlier: 1:00 — bite — CRUNCH, frozen (FROZEN.). 3:00 — bite — mouth on fire, still an ice cube (STILL FROZEN?!). He mashes 99:99, the microwave BOOMS. Soot-faced, he bites the charcoal burrito — CLINK: still frozen (...STILL FROZEN.). Signature ending: cap fix and wink.",
+  "research": "Universal US frustration (frozen burrito: lava outside, ice inside); owner 23.12: stickman only, red cap, big hero, cartoon punch, signature wink; Studio: 38% swipe at second 1.",
+  "critic": {
+    "total": 84,
+    "passed": true,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 13,
+      "story": 12,
+      "visual": 12,
+      "characters": 9,
+      "pacing": 9,
+      "sound": 8,
+      "errors": 8,
+      "script_match": 8,
+      "duration": 5
+    },
+    "fixes": [
+      "10.3–11.0 с: жест поправки кепки — довести кисть до козырька/края кепки (кисть на кепке, лёгкий поворот кепки на 5–10°), сейчас кисть висит за головой справа и не касается кепки.",
+      "10.3–11.0 с: убрать или сдвинуть на щёку (≥25 px) пятно сажи рядом с подмигивающим глазом — оно сливается с закрытым глазом, и wink читается хуже.",
+      "4.3–5.9 с: добавить звуки второго захода — хлопок дверцы ~4.4, бипы ~4.5, гул 4.5–5.4, DING ~5.4 (DING — повторяющийся гэг, без него ломается ритм «дзынь → лёд»); 7.3–8.3 с добавить нарастающий гул/дребезг тряски под 99:99.",
+      "4.5–5.0 с: показать 3:00 крупно — дисплей крупным планом или подпись «3:00» ≤4 слов, чтобы эскалация 1:00 → 3:00 → 99:99 читалась на телефоне.",
+      "1.0 с: плашка «5 MIN EARLIER» появляется пустой — выводить текст в том же кадре, что и плашку (или анимировать их вместе с 0.95 с).",
+      "Общий план (1.0–3.0 с): сдвинуть ракушку на 30–40 px вправо от левого края, чтобы она целиком была в кадре."
+    ],
+    "summary": "Крепкий, понятный без звука ролик: сильный кадр 0 (крупное лицо, огонь + лёд, подпись и стинг с 0.0 с), ясная эскалация 1:00 → 3:00 → 99:99 → взрыв и повторяющийся гэг «всё ещё лёд». Слабые места — фирменный финал (рука не касается кепки, пятно сажи сливается с подмигивающим глазом), второй цикл микроволновки 4.3–5.9 с без звуковых меток и повторяет первый, пустая плашка подписи на 1.0 с. Total 84/100."
+  },
+  "producer": {
+    "score": 6.4,
+    "rounds": 1,
+    "passed": true,
+    "stop_scroll": 6,
+    "twist_understood": "Each try is a bigger disaster (hotter, then exploded) but the core stays an ice cube.",
+    "notes": "Один круг; одна доработка без повторной проверки: кадр 0 крупнее (зум 3.0), буррито и ледяная сердцевина больше со свечением и холодным паром, взрыв — белая вспышка, большая звезда, линии скорости, финал и подмигивание крупно, ближе общие планы, подписи 1:00/3:00, сажа не у глаза, плашка без пустого кадра."
+  },
+  "published_by_rule": "always_publish"
+}
