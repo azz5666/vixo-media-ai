@@ -267,6 +267,10 @@ def draw_sky(p, top, bottom, y0, y1, bands=48):
         p.rect((-20, ya, 560, ya+(y1-y0)/bands+1), color(top, bottom, q))
 
 
-def clamp_camera(z, c):
+MIN_ZOOM = 1.3   # владелец 23.12: герой крупно — не меньше половины высоты кадра на телефоне
+
+
+def clamp_camera(z, c, min_zoom=None):
+    z = max(z, MIN_ZOOM if min_zoom is None else min_zoom)
     hw, hh = 270/z, 480/z
     return z, (min(max(c[0], hw), 540-hw), min(max(c[1], hh), 960-hh))
