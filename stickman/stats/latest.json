@@ -1,9 +1,9 @@
 {
-  "taken_at": "2026-12-22T23:22:08Z",
+  "taken_at": "2026-12-23T23:25:49Z",
   "channel": {
     "title": "One Minute Stick",
-    "subscribers": 6,
-    "views": 18028,
+    "subscribers": 7,
+    "views": 19532,
     "videos": 17
   },
   "instagram": {},
@@ -53,7 +53,7 @@
       "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
       "published_at": "2026-12-16T09:16:01Z",
       "privacy": "public",
-      "views": 1383,
+      "views": 1384,
       "likes": 3,
       "comments": 0,
       "slug": "vending_kick"
@@ -73,7 +73,7 @@
       "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
       "published_at": "2026-12-16T18:56:14Z",
       "privacy": "public",
-      "views": 1627,
+      "views": 1632,
       "likes": 4,
       "comments": 0,
       "slug": "ketchup_last_drop"
@@ -123,7 +123,7 @@
       "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
       "published_at": "2026-12-18T01:37:16Z",
       "privacy": "public",
-      "views": 1651,
+      "views": 1652,
       "likes": 7,
       "comments": 1,
       "slug": "stick_inc_ad"
@@ -133,7 +133,7 @@
       "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
       "published_at": "2026-12-22T01:26:54Z",
       "privacy": "public",
-      "views": 1172,
+      "views": 1211,
       "likes": 1,
       "comments": 0,
       "slug": "stick_inc_charger"
@@ -143,7 +143,7 @@
       "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
       "published_at": "2026-12-22T07:34:15Z",
       "privacy": "public",
-      "views": 1429,
+      "views": 1431,
       "likes": 5,
       "comments": 0,
       "slug": "drip_later"
@@ -153,20 +153,30 @@
       "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
       "published_at": "2026-12-22T13:37:08Z",
       "privacy": "public",
-      "views": 980,
+      "views": 1003,
       "likes": 6,
       "comments": 0,
       "slug": "just_milk"
     },
-    "6g9xiw-QtNk": {
-      "title": "When the Wi-Fi dies at the final boss 😭🎮 #Shorts",
+    "_uu0Rp5WIOY": {
+      "title": "Unexpected item in the bagging area 😤 #Shorts",
       "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
-      "published_at": "2026-12-22T17:42:47Z",
+      "published_at": "2026-12-23T13:30:06Z",
       "privacy": "public",
-      "views": 4,
-      "likes": 1,
+      "views": 1167,
+      "likes": 3,
       "comments": 0,
-      "slug": "block_wifi_boss"
+      "slug": "self_checkout"
+    },
+    "ueYN8xpqrrs": {
+      "title": "Hot outside, FROZEN inside 🌯🥶 #Shorts",
+      "channel_id": "UCW2DUvozVnNpJjfypBLG3wA",
+      "published_at": "2026-12-23T18:29:06Z",
+      "privacy": "public",
+      "views": 724,
+      "likes": 5,
+      "comments": 1,
+      "slug": "microwave_burrito"
     }
   }
 }
