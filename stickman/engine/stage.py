@@ -174,6 +174,19 @@ def draw_face(p, s):
             p.ellipse((cx-4, cy-2.5, cx+4, cy+2.5), '#f2a4a0', a=.55)
 
 
+CAP_RED, CAP_DARK = '#e53935', '#c62828'
+
+
+def draw_cap(p, s):
+    """Фирменная красная кепка Стика козырьком назад (владелец 23.12). Включается s['cap'] = True."""
+    hx, hy = s['head']
+    f = s.get('facing', 1)
+    p.path([('M', hx-37, hy-6), ('Q', hx-36, hy-44, hx, hy-44), ('Q', hx+36, hy-44, hx+37, hy-6), ('L', hx-37, hy-6)],
+           CAP_RED, stroke=INK, width=2)
+    p.poly([(hx-37*f, hy-12), (hx-66*f, hy-4), (hx-64*f, hy+2), (hx-35*f, hy-4)], CAP_DARK, stroke=INK, width=2)
+    p.ellipse((hx-5, hy-48, hx+5, hy-40), CAP_DARK)
+
+
 def draw_actor(im, s, zoom, off, halo=(246, 240, 222), strength=.7, costume=None, face=True):
     layer = actor_layer(im.size, s, zoom, off)
     lp = Painter(layer, zoom, off)
@@ -182,6 +195,8 @@ def draw_actor(im, s, zoom, off, halo=(246, 240, 222), strength=.7, costume=None
         costume(lp, s)
     if face and s.get('face', True):
         draw_face(lp, s)
+    if s.get('cap'):
+        draw_cap(lp, s)
     box = layer.getbbox()
     if not box:
         return
