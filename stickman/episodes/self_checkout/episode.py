@@ -143,6 +143,8 @@ def hero(t):
     s['expr'] = track(t, EXPR)
     s['look'] = track(t, LOOK)
     s['cap'] = True
+    if t >= T_WINK+.15:
+        s['expr'] = 'wink'
     s = stretch(s, T_ERR1, t)
     s = squash(s, T_SLAM, t)
     s = stretch(s, T_ALARM, t, amount=.22)
@@ -357,8 +359,6 @@ def story_frame(t, width=1080, cam=None, shake_at=()):
     p.ellipse((s['hip'][0]-40, GROUND-6, s['hip'][0]+40, GROUND+8), '#6f8296', a=.35)
     draw_actor(im, s, z, off, halo=(143, 163, 184), strength=.7)
     goods(p, t, s)
-    if t >= T_WINK+.15:
-        wink(p, s)
     impact(im, (318, 640), t, T_SLAM, z, off, size=40)
     impact(im, (426, 468), t, T_TAP, z, off, size=18, color=(255, 255, 255))
     impact(im, (292, 452), t, T_ALARM, z, off, size=40, color=(255, 82, 82))

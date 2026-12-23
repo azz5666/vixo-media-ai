@@ -60,7 +60,7 @@ def actor_layer(size, s, zoom, off):
 
 INK = '#23232b'
 SKIN_SHADE = '#dcd8cc'
-EXPRESSIONS = ('neutral', 'happy', 'grin', 'sad', 'angry', 'shock', 'sleep', 'smug', 'tired')
+EXPRESSIONS = ('neutral', 'happy', 'grin', 'sad', 'angry', 'shock', 'sleep', 'smug', 'tired', 'wink')
 
 
 def blink_amount(t, seed=0.):
@@ -120,8 +120,10 @@ def draw_face(p, s):
         if expr == 'shock':
             w, h = 6.6*size, 8.8*size
         close = max(blink, .55 if expr in ('tired', 'smug') else 0.)
+        if expr == 'wink' and fw == 22:
+            close = 1.
         if close > .85:
-            if expr in ('happy', 'grin'):
+            if expr in ('happy', 'grin', 'wink'):
                 p.line([(ex-w, ey+1), (ex, ey-3), (ex+w, ey+1)], INK, 1.8)
             else:
                 p.line([(ex-w, ey+1), (ex+w, ey+1)], INK, 1.8)
@@ -150,7 +152,7 @@ def draw_face(p, s):
             p.line([b0, b1], INK, 2.0)
     # mouth
     mx, my = at(16, -22.0)
-    if expr in ('happy', 'smug'):
+    if expr in ('happy', 'smug', 'wink'):
         p.line([at(8, -19.0), at(16, -24.0), at(25, -19.0)], INK, 2.0)
     elif expr == 'grin':
         p.poly([at(6, -18.0), at(26, -18.0), at(22, -25.0), at(16, -27.0), at(10, -25.0)], INK)
@@ -168,7 +170,7 @@ def draw_face(p, s):
         p.line([at(10, -22.0), at(16, -23.0), at(22, -21.0)], INK, 1.8)
     else:
         p.line([at(10, -21.5), at(16, -22.5), at(22, -21.0)], INK, 1.9)
-    if expr in ('happy', 'grin'):
+    if expr in ('happy', 'grin', 'wink'):
         for fw in (3, 27):
             cx, cy = at(fw, -14)
             p.ellipse((cx-4, cy-2.5, cx+4, cy+2.5), '#f2a4a0', a=.55)
