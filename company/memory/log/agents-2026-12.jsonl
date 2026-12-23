@@ -94,3 +94,7 @@
 {"agent": "producer", "episode": "lava_blocks", "event": "step", "note": "", "round": 1, "slot": "2026-12-22T23", "ts": "2026-12-22T23:30:53Z"}
 {"agent": "board", "event": "report", "file": "2026-12-23.md", "ts": "2026-12-22T23:30:53Z"}
 {"agent": "company", "episodes": ["lava_blocks"], "event": "cycle_finish", "ok": true, "slot": "2026-12-22T23", "steps": 1, "summary": "lava_blocks published (producer 5.6, critic 68, one revision); board 2026-12-23 held", "ts": "2026-12-22T23:33:16Z"}
+{"agent": "company", "event": "cycle_start", "slot": "2026-12-23T13", "ts": "2026-12-23T13:21:53Z"}
+{"agent": "story_writer", "episode": "self_checkout", "event": "script_ok", "ts": "2026-12-23T13:25:38Z"}
+{"agent": "critic", "episode": "self_checkout", "event": "verdict", "passed": true, "round": 1, "total": 78, "ts": "2026-12-23T13:28:23Z"}
+{"agent": "producer", "episode": "self_checkout", "event": "step", "note": "", "round": 1, "slot": "2026-12-23T13", "ts": "2026-12-23T13:28:42Z"}

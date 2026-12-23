@@ -1,0 +1,16 @@
+{
+  "title": "Unexpected item in the bagging area 😤 #Shorts",
+  "format": "stick_vs",
+  "idea": "Stick vs the self-checkout: one banana, endless UNEXPECTED ITEM errors; an employee fixes it with one tap; Stick lifts his bag and the alarm starts again.",
+  "message": "The machine always wins.",
+  "duration": 11.0,
+  "continuity": "Стик в красной кепке козырьком назад (образ 23.12). Сотрудник — без кепки, синий жилет. Ракушка на полу слева. Голос — только звуки без слов. Концовка — поправил кепку и подмигнул.",
+  "scenes": [
+    {"start": 0.0, "end": 1.0, "action": "Крупно: Стик держит пакет, касса мигает UNEXPECTED ITEM REMOVED, сирена.", "emotion": "шок", "dialogue": "Caption: UNEXPECTED ITEM?!", "visual": "Красный экран, мигалка.", "sound": "Удар, сирена, вздох."},
+    {"start": 1.0, "end": 3.9, "action": "5 минут назад: сканирует банан (бип $0.25), кладёт в пакет — ошибка; вынимает — PLACE ITEM; кладёт — снова ошибка.", "emotion": "довольство → раздражение", "dialogue": "Caption: 5 MIN EARLIER", "visual": "Экран меняет надписи.", "sound": "Бип, ошибки, рык."},
+    {"start": 3.9, "end": 6.2, "action": "Туда-сюда-туда-сюда с линиями скорости, бьёт по кассе — HELP IS ON THE WAY.", "emotion": "ярость", "dialogue": "Caption: ENOUGH!", "visual": "Вспышка удара, тряска.", "sound": "Вжухи, удар, звонок."},
+    {"start": 6.2, "end": 8.5, "action": "Сотрудник подходит, жмёт один раз — THANK YOU!, уходит.", "emotion": "изумление", "dialogue": "Caption: ONE TAP.", "visual": "Синий жилет, зелёный экран.", "sound": "Шаги, тап, весёлый звон."},
+    {"start": 8.5, "end": 11.0, "action": "Стик берёт пакет — UNEXPECTED ITEM REMOVED, сирена; поправляет кепку и подмигивает.", "emotion": "шок → ухмылка", "dialogue": "Caption: ...SERIOUSLY?!", "visual": "Красный экран, крупный план, подмигивание.", "sound": "Сирена, стон, «тинь»."}
+  ],
+  "next_hook": "Свободный выбор сюжета внутри стикмена (23.12)."
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "self_checkout",
+  "title": "Unexpected item in the bagging area 😤 #Shorts",
+  "description": "Who else fights the self-checkout every time? 👇\nOne banana. $0.25. Zero mercy.\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #selfcheckout #relatable #funny #shopping",
+  "tags": [
+    "stickman",
+    "animation",
+    "self checkout",
+    "unexpected item in bagging area",
+    "grocery store",
+    "relatable",
+    "funny",
+    "2d animation",
+    "cartoon",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 11.0,
+  "made": "2026-12-23",
+  "idea": "Stick vs the self-checkout (owner 23.12: stickman only, red cap, big hero, cartoon punch, signature wink). Frame 0: Stick holding his bag, the kiosk flashes UNEXPECTED ITEM REMOVED (UNEXPECTED ITEM?!). 5 min earlier: one banana, beep $0.25, into the bag — UNEXPECTED ITEM IN BAGGING AREA; out — PLACE ITEM IN BAGGING AREA; in-out-in-out; he slams the kiosk (ENOUGH!) — HELP IS ON THE WAY; an employee taps ONCE — THANK YOU!; Stick lifts his bag to leave — UNEXPECTED ITEM REMOVED (...SERIOUSLY?!). Signature ending: cap fix and wink.",
+  "research": "Universal US frustration (self-checkout 'unexpected item in bagging area'); owner 23.12: back to stickman, hook in second 1, twist at the end; Studio: 38% swipe at second 1.",
+  "critic": {
+    "total": 78,
+    "passed": true,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 12,
+      "story": 12,
+      "visual": 11,
+      "characters": 8,
+      "pacing": 8,
+      "sound": 8,
+      "errors": 6,
+      "script_match": 8,
+      "duration": 5
+    },
+    "fixes": [
+      "7.0–7.3 s (ONE TAP): move the employee so he stands beside the kiosk, in front of or to the right of the screen post, not behind it. Show his finger hitting the screen in plain view, with a small tap flash timed to the 7.15 s cue. The screen must not cover his head or hand.",
+      "8.85–9.1 s: move the shock star off the screen (put it beside Stick's head or behind the screen, z-order under it) so 'UNEXPECTED ITEM REMOVED!' stays readable.",
+      "10.2–11.0 s, signature ending: hold the close-up framing from 10.0 s; don't push in further, so neither Stick's head nor the screen gets cropped. Have his hand grab the cap brim and visibly twist it (about 0.3 s), then wink at about 10.5 s and hold it at least 0.5 s to the end. Lengthen the 'ting' to 0.15–0.2 s.",
+      "Whole video, especially 3.9–6.2 s: raise the cap about 8–10 px (world 540×960) or draw the eyebrows over the cap brim so the brows are always visible. Add angry brows (inner ends down) at 3.9–6.2 s so 'ENOUGH!' reads as rage, not calm.",
+      "0.0–9.0 s: the yellow sign cut off at the left edge ('OUT'/'T') is clutter. Remove it or bring it fully into frame. At 0.0 s, shift Stick about 30 px to the right so the cap brim isn't cut.",
+      "3.9–5.3 s: put a whoosh on every in/out movement (4 cues, not 1) and change the screen with each pass (alternate UNEXPECTED ITEM / PLACE ITEM) so this stretch doesn't sag."
+    ],
+    "summary": "Clear, relatable 11-second gag with a strong frame 0 (big face, red alarm screen, caption at 0.0 s), readable colour-coded kiosk screens and good sound coverage. It is held back by staging and framing in the key beats: the employee's 'one tap' is hidden behind the screen, the shock star covers the screen text at 8.9 s, and the signature ending (fix the cap, then wink) is cropped and too short to read."
+  },
+  "producer": {
+    "score": 6.7,
+    "rounds": 1,
+    "passed": true,
+    "stop_scroll": 6,
+    "twist_understood": "He finally paid, and the machine still won't let him leave: UNEXPECTED ITEM REMOVED.",
+    "notes": "Один круг; одна доработка без повторной проверки: крупнее кадр 0, нарастающий наезд камеры в серии «туда-сюда», касса подпрыгивает от удара, красный строб по краям кадра на тревоге, плашка бренда под «5 MIN EARLIER», сотрудник жмёт на экран на виду, вспышка не закрывает экран, финал держит план кадра 0 и подмигивание 0.7 с со звоном, убрана обрезанная вывеска."
+  },
+  "published_by_rule": "always_publish"
+}
