@@ -104,4 +104,9 @@
 {"agent": "critic", "episode": "microwave_burrito", "event": "verdict", "passed": true, "round": 1, "total": 84, "ts": "2026-12-23T18:27:04Z"}
 {"agent": "producer", "episode": "microwave_burrito", "event": "step", "note": "", "round": 1, "slot": "2026-12-23T18", "ts": "2026-12-23T18:27:13Z"}
 {"agent": "company", "episodes": ["microwave_burrito"], "event": "cycle_finish", "ok": true, "slot": "2026-12-23T18", "steps": 1, "summary": "microwave_burrito published (producer 6.4, critic 84)", "ts": "2026-12-23T18:29:05Z"}
+{"agent": "company", "event": "cycle_start", "slot": "2026-12-23T23", "ts": "2026-12-23T23:22:01Z"}
+{"agent": "story_writer", "episode": "one_more_penny", "event": "script_ok", "ts": "2026-12-23T23:24:39Z"}
 {"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-23T23:25:53Z", "videos": 60}
+{"agent": "story_writer", "episode": "one_more_penny", "event": "script_ok", "ts": "2026-12-23T23:27:32Z"}
+{"agent": "critic", "episode": "one_more_penny", "event": "verdict", "passed": false, "round": 1, "total": 74, "ts": "2026-12-23T23:27:50Z"}
+{"agent": "producer", "episode": "one_more_penny", "event": "step", "note": "", "round": 1, "slot": "2026-12-23T23", "ts": "2026-12-23T23:28:23Z"}

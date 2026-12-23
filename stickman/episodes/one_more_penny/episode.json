@@ -1,0 +1,61 @@
+{
+  "slug": "one_more_penny",
+  "title": "Just one more penny… 💰 #Shorts",
+  "description": "Would you have stopped? 👇\nA broken ATM. A full sack. One more penny.\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #lifelesson #greed #money #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "life lesson",
+    "parable",
+    "greed",
+    "money",
+    "ATM",
+    "penny",
+    "funny",
+    "2d animation",
+    "cartoon",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 10.4,
+  "made": "2026-12-23",
+  "lesson": "Know when enough is enough.",
+  "idea": "Parable (owner example 'the last coin rips the full sack'): frame 0 — Stick squats for a penny, his overstuffed sack RIPS (JUST ONE MORE?!). 1 min earlier: a glitching ATM spits coins, the sack grows huge, OUT OF CASH (ENOUGH.). He turns to go — one last penny rolls out by the storm drain (...ONE MORE.). He squats — RIP, every coin pours into the drain. Left with one penny: ENOUGH IS ENOUGH. Signature ending: cap and wink.",
+  "research": "Owner 22–23.12: parables are allowed within stickman (the 'last coin rips the full sack' example is the owner's); US touches (ATM, penny, storm drain); hook in second 1 with a twist.",
+  "critic": {
+    "total": 74,
+    "passed": false,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 11,
+      "story": 11,
+      "visual": 10,
+      "characters": 8,
+      "pacing": 7,
+      "sound": 9,
+      "errors": 6,
+      "script_match": 7,
+      "duration": 5
+    },
+    "fixes": [
+      "6.3–7.0 с: подпись «...ONE MORE.» лежит на глазах и кепке Стика — поднять подпись к y≈60 px (мир 540×960) или опустить камеру/героя так, чтобы верх кепки был ниже нижней кромки подписи минимум на 30 px.",
+      "8.0–8.9 с: показать развязку — держать решётку ливнёвки в кадре (камера чуть ниже/шире) и анимировать, как монеты падают на тротуар и катятся в решётку, последняя монета проваливается с «дзынь» ~8.8 с.",
+      "10.0–10.5 с: добавить жест «поправил кепку»: свободная (левая) рука поднимается к козырьку, лёгкий поворот кепки на 0.25 с, затем wink на 10.25–10.8 с; заодно убрать исчезновение левой руки и обрывка мешка на 10.5–10.75 с.",
+      "1.5–4.9 с: убрать провис — подъехать камерой ближе (Стик ≥ 50% высоты кадра) и дать событие каждые ≤1.5 с: напр. 2.4 с монета прилетает в лоб, 3.5 с мешок «пухнет» рывком, 4.3 с Стик пихает монеты ногой в мешок.",
+      "0.0 с: на самом кадре 0 уже должен быть разрыв (трещина на мешке + 4–6 монет в воздухе), и сдвинуть героя/камеру на ~40 px влево, чтобы голова и козырёк не упирались в правый край.",
+      "9.3–10.75 с: банкомат обрезан до пустой рамки — либо вывести его из кадра совсем, либо показать экран OUT OF CASH; поднять уровень звука на 9.5–10.0 с (вздох/музыка), чтобы не было провала перед финальным «тинь»."
+    ],
+    "summary": "Сильная идея-притча с флэшфорвардом, правильный образ (красная кепка назад, ракушка, wink в финале) и хороший звук. Но подпись «...ONE MORE.» на 6.3–7.0 с закрывает лицо Стика, середина 1.5–4.9 с провисает на общем плане с мелким героем, ливнёвка (главная развязка) не видна в кадре, а фирменный жест «поправил кепку» отсутствует, в финале пропадает левая рука. Итого 74/100."
+  },
+  "producer": {
+    "score": 6.4,
+    "rounds": 1,
+    "passed": true,
+    "stop_scroll": 6.5,
+    "lesson_understood": "Greed: he had more than enough, bent for one last penny and lost everything but that penny.",
+    "notes": "Один круг; одна доработка без повторной проверки (правило always_publish): кадр 0 — уже порванный мешок и летящие монеты с тряской, наезды камеры в сцене наполнения, монета в лоб на 2.2 с, камера опускается к ливнёвке после разрыва, вспышка не закрывает мешок, мысль-подпись раньше (8.55), ролик короче (10.4 с)."
+  },
+  "published_by_rule": "always_publish"
+}
