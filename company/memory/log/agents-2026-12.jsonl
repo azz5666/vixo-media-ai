@@ -98,3 +98,4 @@
 {"agent": "story_writer", "episode": "self_checkout", "event": "script_ok", "ts": "2026-12-23T13:25:38Z"}
 {"agent": "critic", "episode": "self_checkout", "event": "verdict", "passed": true, "round": 1, "total": 78, "ts": "2026-12-23T13:28:23Z"}
 {"agent": "producer", "episode": "self_checkout", "event": "step", "note": "", "round": 1, "slot": "2026-12-23T13", "ts": "2026-12-23T13:28:42Z"}
+{"agent": "company", "episodes": ["self_checkout"], "event": "cycle_finish", "ok": true, "slot": "2026-12-23T13", "steps": 1, "summary": "self_checkout published (producer 6.7, critic 78)", "ts": "2026-12-23T13:30:39Z"}
