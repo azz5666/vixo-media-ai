@@ -120,3 +120,4 @@
 {"agent": "company", "episodes": ["xmas_tree"], "event": "cycle_finish", "ok": true, "slot": "2026-12-24T13", "steps": 1, "summary": "xmas_tree published (producer 6.4, critic 77; E1 Stick vs X slot)", "ts": "2026-12-24T13:30:54Z"}
 {"agent": "trend_hunter", "errors": ["нет секрета YOUTUBE_API_KEY — данные не собраны"], "event": "collect", "ts": "2026-12-24T18:09:55Z", "videos": 0}
 {"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-24T18:12:05Z", "videos": 60}
+{"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-24T18:16:25Z", "videos": 60}
