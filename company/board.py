@@ -7,7 +7,7 @@ import re
 import shutil
 from pathlib import Path
 
-from company import journal, memory, settings
+from company import growth, journal, memory, settings
 
 BOARD = Path(__file__).resolve().parent / "board"
 SECTIONS = ("1. Что было сделано", "2. Что получилось хорошо", "3. Какие проблемы обнаружены",
@@ -25,6 +25,11 @@ def pack(out: Path, mem: Path = journal.MEMORY, since_hours: int = 30) -> Path:
     stats = settings.ROOT / "stickman" / "stats" / "latest.json"
     if stats.exists():
         shutil.copy(stats, out / "stats.json")
+        (out / "growth.json").write_text(
+            json.dumps(growth.analyze(json.loads(stats.read_text(encoding="utf-8"))), ensure_ascii=False, indent=1),
+            encoding="utf-8")
+    if (Path(mem) / "experiments.md").exists():
+        shutil.copy(Path(mem) / "experiments.md", out / "experiments.md")
     tr = memory.latest_trends(mem)
     (out / "trends.json").write_text(json.dumps(tr, ensure_ascii=False, indent=1), encoding="utf-8")
     cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=since_hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
