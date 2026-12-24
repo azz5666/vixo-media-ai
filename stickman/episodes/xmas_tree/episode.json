@@ -1,0 +1,60 @@
+{
+  "slug": "xmas_tree",
+  "title": "It was PERFECT… until one tiny fix 🎄 #Shorts",
+  "description": "Who else can't leave the tree alone? 👇\nOne star. Six ornaments. One tiny fix.\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #christmas #christmastree #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "christmas",
+    "christmas tree",
+    "decorating",
+    "timber",
+    "relatable",
+    "funny",
+    "2d animation",
+    "cartoon",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 10.05,
+  "made": "2026-12-24",
+  "idea": "Stick vs the Christmas tree (Board 24.12, experiment E1 'Stick vs X' slot). Frame 0: the decorated glowing tree falls onto Stick (TIMBER?!). 10 min earlier: the star — the tree leans, he shoves it straight; an ornament — it leans the other way; ornaments left-right, it wobbles and settles (PERFECT.); lights on, he steps back proud; the star is a tiny bit crooked (...ONE TINY FIX.) — one tap — creak — TIMBER. Pinned under the tree, star on his cap: ...PERFECT. Signature ending: cap and wink.",
+  "research": "Christmas Eve 24.12; Board plan: 13:17 'Stick vs the Christmas tree'; owner 23.12 rules (stickman, red cap, big hero, punch, wink).",
+  "critic": {
+    "total": 77,
+    "passed": true,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 12,
+      "story": 11,
+      "visual": 11,
+      "characters": 8,
+      "pacing": 7,
+      "sound": 8,
+      "errors": 7,
+      "script_match": 8,
+      "duration": 5
+    },
+    "fixes": [
+      "7.4–7.95 s: make the star clearly crooked before the tap: tilt it 25–35°, add a short zoom/push-in to the star (zoom ≥1.6) and a beat of Stick looking at it (the 'hmm' at 7.4 s). The audience should see why he reaches for it.",
+      "10.2–10.85 s: signature ending. Move the right hand to the cap brim (not the chin) and visibly turn or tug the cap 5–10° in 0.2–0.3 s, then 'wink' (≤0.6 s, as now). The gesture should read on 270×480.",
+      "8.4–8.7 s: the star floats in the air at the top left and then jumps onto the cap. Give it a continuous arc from the top of the tree to the cap (≥4 in-between frames) or attach it to the cap at the moment of the crash.",
+      "1.0–4.4 s: zoom in to ≥1.4 on Stick and the top of the tree (now the top third of the frame is empty wall), and make the leans 12–15° with a camera shake of 4–6 px on each lean so the problem reads without sound.",
+      "3.3–4.4 s: drop the dead stretch. Either cut 0.5 s, or add a second lean the other way with a creak after the red ornament goes on (as in script.json: 'ornament, it leans the other way').",
+      "0.0–0.5 s: the hook. Move the yellow ornament and the branch off the eye and mouth (shift the top of the tree 30–40 px right/down) so the shocked face is fully open in frame 0, and keep TIMBER?! at full opacity until at least 0.8 s."
+    ],
+    "summary": "The cold open (a lit tree falls on Stick, TIMBER?!) hooks well, and the payoff loops cleanly back to frame 0. The middle (1.0–4.4 s) is weak: wide shots, small leans and an empty upper half of the frame. The key setup, a crooked star at 7.5–8.0 s, cannot be read on a phone. The signature ending is only half there: the wink reads, but the cap fix does not, because the hand goes to the chin instead of the cap."
+  },
+  "producer": {
+    "score": 6.4,
+    "rounds": 1,
+    "passed": true,
+    "stop_scroll": 7,
+    "twist_understood": "Don't fix what already works: one tiny tap on the star brings the whole tree down.",
+    "notes": "Один круг; одна доработка без повторной проверки: исправлена ошибка — руки тянулись к упавшей ёлке, теперь он реально вешает игрушки и касается звезды; крупный план на кривую звезду (30°) перед касанием, крены 13–14° с тряской, игрушки разлетаются при падении, финал короче (10.05 с), кадр 0 крупнее."
+  },
+  "experiment": "E1: Stick vs X (Christmas)",
+  "published_by_rule": "always_publish"
+}
