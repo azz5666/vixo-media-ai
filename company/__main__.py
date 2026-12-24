@@ -25,7 +25,7 @@ import json
 import os
 import sys
 
-from company import board, critic, cycle, journal, memory, script, series, settings, trends
+from company import board, comments, critic, cycle, journal, memory, script, series, settings, trends
 
 
 def cmd_status(_a) -> int:
@@ -102,6 +102,18 @@ def cmd_trends(_a) -> int:
     for e in data["errors"]:
         print("  ! " + e)
     return 0 if data["queries"] or not data["errors"] else 1
+
+
+def cmd_comments(_a) -> int:
+    data = comments.collect(dict(os.environ))
+    for e in data["errors"]:
+        print("  ! " + e)
+    if data["videos"] or not data["errors"]:
+        p = comments.save(data)
+        print("Комментарии: роликов %d, идей от зрителей %d → %s"
+              % (len(data["videos"]), len(data["suggestions"]), p.name))
+        return 0
+    return 1
 
 
 def cmd_ideas(a) -> int:
@@ -205,6 +217,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--by", default="board")
     p.set_defaults(fn=cmd_decision)
     sub.add_parser("trends").set_defaults(fn=cmd_trends)
+    sub.add_parser("comments").set_defaults(fn=cmd_comments)
     p = sub.add_parser("ideas")
     p.add_argument("file")
     p.add_argument("--date", default="")

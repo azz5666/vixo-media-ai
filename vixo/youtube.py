@@ -13,7 +13,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Any, Callable, Dict, Optional, Tuple, Union
+from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = ("https://www.googleapis.com/upload/youtube/v3/videos"
@@ -212,6 +212,29 @@ def _get_json(path: str, params: Dict[str, str], api_key: str, http: Optional[Ht
         # В тексте нет адреса запроса: в нём ключ.
         raise YouTubeError("YouTube не отдал статистику (HTTP %d): %s" % (status, _error_text(data)))
     return json.loads(data.decode("utf-8"))
+
+
+def comments(api_key: str, video_id: str, max_results: int = 20, http: Optional[Http] = None) -> List[dict]:
+    """Верхние комментарии ролика (публичные данные, по API-ключу). Имён авторов не отдаём.
+
+    Комментарии выключены — пустой список; остальные ошибки поднимаются (без ключа в тексте).
+    """
+    try:
+        data = _get_json("commentThreads", {"part": "snippet", "videoId": video_id, "order": "relevance",
+                                            "maxResults": str(max_results), "textFormat": "plainText"},
+                         api_key, http)
+    except YouTubeError as exc:
+        if "commentsDisabled" in str(exc):
+            return []
+        raise
+    out: List[dict] = []
+    for item in data.get("items", []):
+        sn = ((item.get("snippet") or {}).get("topLevelComment") or {}).get("snippet") or {}
+        out.append({"text": sn.get("textDisplay") or sn.get("textOriginal") or "",
+                    "likes": int(sn.get("likeCount", 0) or 0),
+                    "published_at": sn.get("publishedAt", ""),
+                    "by_channel": (sn.get("authorChannelId") or {}).get("value", "")})
+    return out
 
 
 def video_stats(api_key: str, ids, http: Optional[Http] = None) -> Dict[str, dict]:

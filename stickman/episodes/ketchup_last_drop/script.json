@@ -14,5 +14,8 @@
     {"start": 5.9, "end": 8.65, "action": "Тишина; последняя капля стекает с лампы точно на одну картошку. Он берёт её и откусывает.", "emotion": "tired → grin", "dialogue": "Caption: Perfect.", "visual": "Капля в центре кадра, крупно.", "sound": "Тишина, «плинк» капли, мягкий пэд."},
     {"start": 8.65, "end": 10.2, "action": "Надорванный шнур рвётся — лампа в кетчупе падает ему на голову.", "emotion": "grin → shock", "dialogue": "", "visual": "Белая вспышка, конец сразу после удара.", "sound": "Щелчок, clunk, wah-wah."}
   ],
-  "next_hook": "Stick vs <следующий предмет> #2 — бытовой предмет снова сильнее."
+  "next_hook": "Stick vs <следующий предмет> #2 — бытовой предмет снова сильнее.",
+  "standard": 2,
+  "cold_open": "Frame 0: the ketchup bottle already gushing over Stick's face, caption «LAST DROP.» — the result first, then the setup.",
+  "loop": "The final frame (empty bottle, Stick winks) cuts back to the gushing bottle of frame 0 — the story restarts without a visible end."
 }

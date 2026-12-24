@@ -331,3 +331,31 @@ def test_memory_series_ignores_hook_prefix_in_title(tmp_path):
     assert list(idx["series"]) == ["Stick Inc."]
     assert idx["series"]["Stick Inc."] == {"published": [5, 6], "next": 7}
     assert {e["slug"]: e["series"] for e in idx["episodes"]} == {"a5": "Stick Inc.", "a6": "Stick Inc."}
+
+
+# ---------- хук «результат в первую секунду» и петля: обязательны в новых сценариях ----------
+
+def test_script_requires_cold_open_and_loop(cfg):
+    sc = json.loads(script.path_for("ketchup_last_drop").read_text(encoding="utf-8"))
+    assert script.validate(sc, cfg) == []
+    for key in ("cold_open", "loop"):
+        bad = {k: v for k, v in sc.items() if k != key}
+        errs = script.validate(bad, cfg)
+        assert any(key in e for e in errs), (key, errs)
+        bad = dict(sc, **{key: "  "})
+        assert any(key in e for e in script.validate(bad, cfg)), key
+
+
+def test_legacy_marker_exempts_old_scripts_only_when_set_explicitly(cfg):
+    """Сценарии до 24.12 помечены `"standard": 1` и новых полей не требуют; без пометки поля обязательны."""
+    sc = json.loads(script.path_for("ketchup_last_drop").read_text(encoding="utf-8"))
+    old = {k: v for k, v in sc.items() if k not in ("cold_open", "loop")}
+    assert script.validate(dict(old, standard=1), cfg) == []
+    assert any("cold_open" in e for e in script.validate(old, cfg))
+
+
+def test_every_existing_script_is_valid_under_its_own_standard(cfg):
+    for p in sorted(script.EPISODES.glob("*/script.json")):
+        sc = json.loads(p.read_text(encoding="utf-8"))
+        errs = [e for e in script.validate(sc, cfg) if "cold_open" in e or "loop" in e]
+        assert errs == [], (p.parent.name, errs)

@@ -11,6 +11,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -164,6 +165,24 @@ def report_text(meta: dict, lines) -> str:
     return "\n".join(text)[:4000]
 
 
+CTA = "What should Stick do next? Tell us in the comments \U0001F447"
+_TAIL_TAGS = re.compile(r"^(.*?)\s+((?:#\w+\s*)+)$", re.S)
+
+
+def with_cta(description: str) -> str:
+    """Добавляет вопрос зрителям после первого абзаца (хэштеги остаются в конце); повторно не добавляет."""
+    desc = (description or "").strip()
+    if "in the comments" in desc.lower():
+        return desc
+    parts = desc.split("\n\n")
+    if len(parts) == 1:
+        m = _TAIL_TAGS.match(desc)
+        if m:
+            return "%s\n\n%s\n\n%s" % (m.group(1).strip(), CTA, m.group(2).strip())
+        return "%s\n\n%s" % (desc, CTA) if desc else CTA
+    return "\n\n".join([parts[0], CTA] + parts[1:])
+
+
 def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_dir: Path = PUBLISHED_DIR,
         ig_http=None, ig_sleep=None, platforms=("youtube", "instagram", "tiktok"), tt_http=None,
         tt_sleep=None) -> int:
@@ -201,7 +220,7 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_
     elif youtube.configured(env):
         try:
             publish_at = next_publish_at(meta.get("publish_at", ""))
-            res = youtube.publish(env, video, meta["title"], meta["description"], meta.get("tags", []),
+            res = youtube.publish(env, video, meta["title"], with_cta(meta["description"]), meta.get("tags", []),
                                   meta.get("language", "en"), http=yt_http, publish_at=publish_at)
             if publish_at:
                 res["published_at"] = publish_at

@@ -12,6 +12,7 @@ from company import settings
 
 EPISODES = settings.ROOT / "stickman" / "episodes"
 TOP = ("title", "format", "idea", "message", "duration", "scenes", "next_hook", "continuity")
+NEW_STANDARD = ("cold_open", "loop")  # с 24.12: результат в кадре 0 и петля; старые сценарии помечены "standard": 1
 SCENE = ("start", "end", "action", "emotion", "dialogue", "visual", "sound")
 
 
@@ -21,7 +22,8 @@ def path_for(slug: str, episodes: Path = EPISODES) -> Path:
 
 def validate(sc: dict, cfg: dict = None) -> list:
     cfg = cfg or settings.load()
-    errs = ["нет поля %s" % k for k in TOP if k not in sc or sc[k] in ("", None, [])]
+    required = TOP if sc.get("standard") == 1 else TOP + NEW_STANDARD
+    errs = ["нет поля %s" % k for k in required if k not in sc or str(sc[k]).strip() in ("", "None", "[]")]
     fmt = (cfg.get("formats") or {}).get(sc.get("format"))
     if sc.get("format") and not fmt:
         errs.append("format: один из %s" % ", ".join(cfg.get("formats") or {}))
