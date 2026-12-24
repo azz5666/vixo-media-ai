@@ -83,7 +83,8 @@ def _token_shape(value: str) -> str:
     return "Секрет YOUTUBE_REFRESH_TOKEN: %s, длина %d%s." % (kind, len(v), extra)
 
 
-def access_token(client_id: str, client_secret: str, refresh_token: str, http: Optional[Http] = None) -> str:
+def refresh_tokens(client_id: str, client_secret: str, refresh_token: str, http: Optional[Http] = None) -> dict:
+    """Обновляет доступ по refresh token. Возвращает ответ Google: access_token, scope (выданные доступы) и т. д."""
     for name, value in (("YOUTUBE_CLIENT_ID", client_id), ("YOUTUBE_CLIENT_SECRET", client_secret),
                         ("YOUTUBE_REFRESH_TOKEN", refresh_token)):
         if not (value or "").strip():
@@ -100,10 +101,14 @@ def access_token(client_id: str, client_secret: str, refresh_token: str, http: O
                     "токен живёт 7 дней - переведите его в In production и получите токен заново. "
                     + _token_shape(refresh_token))
         raise YouTubeError("Google не выдал доступ (HTTP %d): %s.%s" % (status, _error_text(data), hint))
-    token = json.loads(data.decode("utf-8")).get("access_token")
-    if not token:
+    tokens = json.loads(data.decode("utf-8"))
+    if not tokens.get("access_token"):
         raise YouTubeError("Google не вернул access_token")
-    return token
+    return tokens
+
+
+def access_token(client_id: str, client_secret: str, refresh_token: str, http: Optional[Http] = None) -> str:
+    return refresh_tokens(client_id, client_secret, refresh_token, http)["access_token"]
 
 
 def build_metadata(title: str, description: str, tags, privacy: str = "public",

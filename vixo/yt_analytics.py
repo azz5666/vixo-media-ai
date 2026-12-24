@@ -9,6 +9,7 @@ import json
 import urllib.parse
 from typing import Dict, List, Optional
 
+from vixo import youtube
 from vixo.youtube import Http, YouTubeError, _error_text, default_http
 
 REPORTS_URL = "https://youtubeanalytics.googleapis.com/v2/reports"
@@ -48,3 +49,15 @@ def retention(token: str, video_id: str, start: str, end: str, http: Optional[Ht
     names = [c.get("name") for c in data.get("columnHeaders", [])]
     idx = names.index("audienceWatchRatio") if "audienceWatchRatio" in names else 1
     return [float(r[idx]) for r in (data.get("rows") or [])]
+
+
+def granted_scopes(client_id: str, client_secret: str, refresh_token: str, http: Optional[Http] = None) -> set:
+    """Какие доступы реально выдал Google для этого refresh token (по ответу на обновление)."""
+    return set((youtube.refresh_tokens(client_id, client_secret, refresh_token, http).get("scope") or "").split())
+
+
+def channel_probe(token: str, start: str, end: str, http: Optional[Http] = None) -> int:
+    """Просмотры всего канала за период: самая дешёвая проверка, что Analytics API включён и доступ есть."""
+    data = _report(token, {"ids": "channel==MINE", "startDate": start, "endDate": end, "metrics": "views"}, http)
+    rows = data.get("rows") or []
+    return int(rows[0][0]) if rows else 0

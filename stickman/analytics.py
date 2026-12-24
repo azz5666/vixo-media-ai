@@ -21,6 +21,9 @@ from vixo import yt_analytics, youtube
 from vixo.youtube import Http, YouTubeError
 
 STATS_DIR = Path(__file__).resolve().parent / "stats"
+UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
+SECRETS = ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN")
 
 
 def _start_date(published_at: str, today: str) -> str:
@@ -66,12 +69,67 @@ def collect(env: Dict[str, str], stats_path: Path, out_path: Path, today: Option
     return {"ok": len(videos), "failed": len(errors), "empty": empty}
 
 
+def check(env: Dict[str, str], today: Optional[str] = None, http: Optional[Http] = None):
+    """Проверка доступа без записи файлов: (всё ли хорошо, строки отчёта). Секреты в отчёт не попадают."""
+    missing = [k for k in SECRETS if not (env.get(k) or "").strip()]
+    if missing:
+        return False, ["YouTube: не заданы секреты %s." % ", ".join(missing)]
+    try:
+        tokens = youtube.refresh_tokens(env["YOUTUBE_CLIENT_ID"], env["YOUTUBE_CLIENT_SECRET"],
+                                        env["YOUTUBE_REFRESH_TOKEN"], http)
+    except YouTubeError as exc:
+        return False, ["YOUTUBE_REFRESH_TOKEN: %s" % exc,
+                       "Нужен Refresh token (начинается с 1//) из oauthplayground; обновите секреты GitHub."]
+    ok = True
+    scopes = set((tokens.get("scope") or "").split())
+    known = "scope" in tokens
+    has_up, has_an = UPLOAD_SCOPE in scopes, ANALYTICS_SCOPE in scopes
+    if known:
+        lines = ["YOUTUBE_REFRESH_TOKEN: Google выдал доступ. Загрузка видео (youtube.upload): %s. "
+                 "Удержание зрителей (yt-analytics.readonly): %s." % ("да" if has_up else "НЕТ", "да" if has_an else "НЕТ")]
+        if not has_up:
+            ok = False
+            lines.append("Нет доступа youtube.upload: получите Refresh token заново, указав оба доступа, и обновите секрет.")
+        if not has_an:
+            ok = False
+            lines.append("Нет доступа yt-analytics.readonly: получите Refresh token заново в oauthplayground "
+                         "с двумя доступами (youtube.upload и yt-analytics.readonly) и обновите YOUTUBE_REFRESH_TOKEN.")
+    else:
+        lines = ["YOUTUBE_REFRESH_TOKEN: Google выдал доступ, но не назвал разрешения; проверяю отчётом."]
+    if known and not has_an:
+        return ok, lines
+    day = dt.datetime.strptime(today, "%Y-%m-%d") if today else dt.datetime.now(dt.timezone.utc)
+    end, start = day.strftime("%Y-%m-%d"), (day - dt.timedelta(days=7)).strftime("%Y-%m-%d")
+    try:
+        views = yt_analytics.channel_probe(tokens["access_token"], start, end, http)
+        lines.append("YouTube Analytics отвечает: просмотры канала за 7 дней — %d. Удержание зрителей будет выгружаться." % views)
+    except YouTubeError as exc:
+        ok = False
+        text = str(exc)
+        if "accessNotConfigured" in text or "has not been used" in text or "is disabled" in text:
+            lines.append("YouTube Analytics API не включён в Google Cloud: откройте "
+                         "console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com в том же проекте, "
+                         "где ключ YouTube, и нажмите Enable.")
+        else:
+            lines.append("YouTube Analytics не отдал отчёт: %s" % text)
+    return ok, lines
+
+
+def _default_http():
+    return youtube.default_http
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--stats", default=str(STATS_DIR / "latest.json"))
     ap.add_argument("--out", default=str(STATS_DIR / "analytics.json"))
+    ap.add_argument("--check", action="store_true", help="только проверить доступ, ничего не записывать")
     a = ap.parse_args(argv)
     env = dict(os.environ)
+    if a.check:
+        ok, lines = check(env, http=_default_http())
+        print("\n".join(lines))
+        return 0 if ok else 1
     if not youtube.configured(env):
         print("Нет секретов: нужны YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN.")
         return 1

@@ -191,3 +191,82 @@ def test_pack_without_analytics_has_no_retention_key(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "ROOT", root)
     out = board.pack(tmp_path / "out", mem)
     assert "retention" not in json.loads((out / "growth.json").read_text(encoding="utf-8"))
+
+
+# ---------- проверка доступа: python -m stickman.analytics --check ----------
+
+UPLOAD = "https://www.googleapis.com/auth/youtube.upload"
+ANALYTICS = "https://www.googleapis.com/auth/yt-analytics.readonly"
+
+
+class CheckHttp:
+    def __init__(self, scope=UPLOAD + " " + ANALYTICS, token_status=200, probe_status=200, views=1234):
+        self.calls, self.scope, self.token_status, self.probe_status, self.views = [], scope, token_status, probe_status, views
+
+    def __call__(self, method, url, headers, data=None):
+        self.calls.append((method, url, headers, data))
+        if "oauth2.googleapis.com" in url:
+            if self.token_status != 200:
+                return self.token_status, {}, b'{"error": "invalid_grant", "error_description": "Token has been expired or revoked."}'
+            return 200, {}, json.dumps({"access_token": "ya29.access", "scope": self.scope, "expires_in": 3599}).encode()
+        if self.probe_status != 200:
+            return self.probe_status, {}, (b'{"error": {"message": "YouTube Analytics API has not been used in project 1 before '
+                                           b'or it is disabled.", "errors": [{"reason": "accessNotConfigured"}]}}')
+        return 200, {}, _report(["views"], [[self.views]])
+
+
+def test_granted_scopes_come_from_token_response():
+    scopes = yt_analytics.granted_scopes("cid", "secret", "1//r", CheckHttp(scope=UPLOAD + " " + ANALYTICS))
+    assert scopes == {UPLOAD, ANALYTICS}
+
+
+def test_channel_probe_returns_views_for_whole_channel():
+    http = CheckHttp(views=777)
+    assert yt_analytics.channel_probe("ya29.t", "2026-12-17", "2026-12-24", http) == 777
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(http.calls[0][1]).query)
+    assert q["ids"] == ["channel==MINE"] and q["metrics"] == ["views"] and "filters" not in q
+
+
+def test_check_all_good_reports_both_permissions_and_exit_zero():
+    ok, lines = analytics.check(ENV, today="2026-12-24", http=CheckHttp())
+    text = "\n".join(lines)
+    assert ok and "YOUTUBE_REFRESH_TOKEN" in text and "удержание" in text.lower() and "1234" in text
+    assert "ya29" not in text and ENV["YOUTUBE_CLIENT_SECRET"] not in text and ENV["YOUTUBE_REFRESH_TOKEN"] not in text
+
+
+def test_check_missing_analytics_scope_tells_to_get_token_again():
+    ok, lines = analytics.check(ENV, today="2026-12-24", http=CheckHttp(scope=UPLOAD))
+    text = "\n".join(lines)
+    assert not ok and "yt-analytics.readonly" in text and "заново" in text
+
+
+def test_check_missing_upload_scope_is_a_failure_too():
+    ok, lines = analytics.check(ENV, today="2026-12-24", http=CheckHttp(scope=ANALYTICS))
+    assert not ok and "youtube.upload" in "\n".join(lines)
+
+
+def test_check_api_not_enabled_points_to_google_cloud_library():
+    ok, lines = analytics.check(ENV, today="2026-12-24", http=CheckHttp(probe_status=403))
+    text = "\n".join(lines)
+    assert not ok and "YouTube Analytics API" in text and "Enable" in text
+
+
+def test_check_revoked_token_explains_invalid_grant():
+    ok, lines = analytics.check(ENV, today="2026-12-24", http=CheckHttp(token_status=400))
+    text = "\n".join(lines)
+    assert not ok and "400" in text and "Refresh token" in text
+
+
+def test_check_without_secrets_names_them():
+    ok, lines = analytics.check({}, today="2026-12-24", http=CheckHttp())
+    assert not ok and "YOUTUBE_CLIENT_ID" in "\n".join(lines)
+
+
+def test_main_check_flag_prints_report_and_returns_exit_code(monkeypatch, capsys):
+    for k, v in ENV.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setattr(analytics, "_default_http", lambda: CheckHttp())
+    assert analytics.main(["--check"]) == 0
+    assert "удержание" in capsys.readouterr().out.lower()
+    monkeypatch.setattr(analytics, "_default_http", lambda: CheckHttp(scope=UPLOAD))
+    assert analytics.main(["--check"]) == 1
