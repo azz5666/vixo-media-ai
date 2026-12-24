@@ -127,3 +127,4 @@
 {"agent": "critic", "episode": "the_box", "event": "verdict", "passed": false, "round": 1, "total": 70, "ts": "2026-12-24T18:28:36Z"}
 {"agent": "producer", "episode": "the_box", "event": "step", "note": "", "round": 1, "slot": "2026-12-24T18", "ts": "2026-12-24T18:28:49Z"}
 {"agent": "company", "episodes": ["the_box"], "event": "cycle_finish", "ok": true, "slot": "2026-12-24T18", "steps": 1, "summary": "the_box published (producer 6.3, critic 70, one revision; E1 parable slot)", "ts": "2026-12-24T18:31:02Z"}
+{"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-24T23:22:45Z", "videos": 60}
