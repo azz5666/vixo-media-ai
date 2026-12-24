@@ -1,0 +1,61 @@
+{
+  "slug": "xmas_turkey",
+  "title": "The turkey had other plans 🦃🐶 #Shorts",
+  "description": "Who got the best Christmas dinner? 👇\nOne knife. One slippery turkey. One very good boy.\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #christmas #turkey #dog #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "christmas",
+    "christmas dinner",
+    "turkey",
+    "dog",
+    "carving",
+    "fail",
+    "funny",
+    "2d animation",
+    "cartoon",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 10.0,
+  "made": "2026-12-24",
+  "experiment": "E1: Stick vs X (Christmas)",
+  "idea": "Stick vs the Christmas turkey (E1 'Stick vs X' slot, Board 24.12). Frame 0: the roast turkey flies past Stick's face (CATCH IT!!). 5 min earlier: golden turkey, drooling dog; sharpen — first cut, it slides away; second cut, it squirts up, he juggles it (hot!), it launches, he dives full length and misses — it lands in the dog bowl (...GOOD BOY?!). The dog pushes one drumstick back to Stick; they share (MERRY CHRISTMAS.). Wink.",
+  "research": "Board 24.12 plan: 23:17 'Stick vs the Christmas turkey'; the dog returns from the_box (recurring pet); owner rules 23.12.",
+  "critic": {
+    "total": 76,
+    "passed": true,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 13,
+      "story": 11,
+      "visual": 11,
+      "characters": 7,
+      "pacing": 8,
+      "sound": 9,
+      "errors": 6,
+      "script_match": 6,
+      "duration": 5
+    },
+    "fixes": [
+      "1.0–3.6 s: bring the dog into frame at the right edge next to the DOG bowl (head and drool visible, about 25% of the frame width) so the finale is set up from the start.",
+      "7.8–8.4 s: remove the jump from the floor to table height. Either leave Stick sitting on the floor next to the dog and the bowl for the finale, or show him getting up and sitting at the table (0.3 s of motion).",
+      "8.4–10.4 s: fix the overlap where the torso and arm cross the tabletop. Put Stick's body in front of or beside the table in a readable pose (sitting, legs visible), with camera zoom ≥ 1.3 on his face.",
+      "9.5–10.35 s: make the signature ending readable. The hand clearly grabs the cap's peak and turns it (≥ 0.3 s), then a large engine 'wink' for ≤ 0.6 s at frame centre, with no hearts or turkey over the face.",
+      "8.2–9.8 s: fill the static stretch: Stick and the dog take a bite in sync (chomp + munch sound at ~8.6 and ~9.2 s), the dog wags its tail.",
+      "0.0–0.9 s: raise the CATCH IT!! caption 30–40 px or move the string of lights lower so the light bulbs do not touch the letters. Also add the shell on the floor at left (visible at 1.0–5.0 s)."
+    ],
+    "summary": "The hook is strong: a close-up of Stick, a flying turkey and CATCH IT!! from 0.0 s. The middle is lively and clear without sound. The second half is weaker. The dog is missing from the '5 MIN EARLIER' setup. From about 8.2 s Stick jumps from the floor up to table height and his body crosses the table. The signature cap fix plus wink at 9.5–10.35 s is small and hard to read. The shell from the continuity notes is missing. Total 76/100."
+  },
+  "producer": {
+    "score": 6.3,
+    "rounds": 1,
+    "passed": true,
+    "stop_scroll": 5,
+    "twist_understood": "The turkey ends up in the dog bowl, and the dog shares a drumstick with Stick.",
+    "notes": "Один круг; одна доработка без повторной проверки: кадр 0 крупнее (зум 2.6, лицо и индейка рядом), брызги подливы при падении в миску, крупный план собаки, финал короче (10.0 с), собака и миска целиком в кадре в финале."
+  },
+  "published_by_rule": "always_publish"
+}
