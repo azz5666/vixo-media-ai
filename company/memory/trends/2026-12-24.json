@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-24",
+ "taken_at": "2026-12-24T18:09:55Z",
+ "source": "YouTube Data API v3 (search.list order=viewCount, videoDuration=short ≤ 4 мин, язык en, регион US; videos.list)",
+ "period_days": 7,
+ "unavailable": {
+  "tiktok": "нет доступа: Research API TikTok выдаётся только после одобрения заявки",
+  "instagram": "нет доступа: у Instagram нет открытого API трендов Reels",
+  "retention": "нет доступа: YouTube Analytics API (удержание, досмотры) не подключён"
+ },
+ "queries": [],
+ "errors": [
+  "нет секрета YOUTUBE_API_KEY — данные не собраны"
+ ],
+ "ideas": []
+}

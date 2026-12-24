@@ -2,6 +2,7 @@
 import json
 import shutil
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -264,3 +265,20 @@ def test_republish_of_published_episode_does_not_touch_thumbnail(tmp_path, monke
     publish.run(slug, video, env=env, tg_http=Tg(), yt_http=_yt(), published_dir=tmp_path / "pub")
     publish.run(slug, video, env=env, tg_http=Tg(), yt_http=_yt(), published_dir=tmp_path / "pub")
     assert made == [slug]
+
+
+@pytest.mark.parametrize("module", ["stickman.report", "stickman.publish", "stickman.thumbnail", "company.comments"])
+def test_modules_of_plain_workflows_import_without_pillow(module):
+    """Отчёт и публикация идут в раннере без картинных библиотек: Pillow нужен только при сборке превью."""
+    import sys
+    code = (
+        "import sys, importlib.abc\n"
+        "class B(importlib.abc.MetaPathFinder):\n"
+        "    def find_spec(self, name, path, target=None):\n"
+        "        if name.split('.')[0] in ('PIL', 'numpy', 'scipy', 'cv2'):\n"
+        "            raise ImportError('blocked: ' + name)\n"
+        "sys.meta_path.insert(0, B())\n"
+        "import importlib; importlib.import_module(%r)\n" % module)
+    root = Path(__file__).resolve().parent.parent
+    res = subprocess.run([sys.executable, "-c", code], cwd=str(root), capture_output=True, text=True, timeout=60)
+    assert res.returncode == 0, res.stderr[-600:]

@@ -14,7 +14,6 @@ import tempfile
 from pathlib import Path
 from typing import List, Optional
 
-from PIL import Image, ImageDraw, ImageFont
 
 FONT = Path(__file__).resolve().parent / "engine" / "assets" / "fonts" / "Poppins-Bold.ttf"
 W, H = 1080, 1920
@@ -61,7 +60,8 @@ def split_lines(text: str) -> List[str]:
     return [" ".join(words[:best]), " ".join(words[best:])]
 
 
-def _font(size: int) -> ImageFont.FreeTypeFont:
+def _font(size: int):
+    from PIL import ImageFont  # Pillow нужен только при сборке превью: отчёт и публикация идут без него
     return ImageFont.truetype(str(FONT), size)
 
 
@@ -84,6 +84,7 @@ def frame_time(meta: dict, duration: float) -> float:
 
 
 def compose(frame: Image.Image, text: str, out) -> Path:
+    from PIL import Image, ImageDraw
     img = frame.convert("RGB")
     if img.size != (W, H):
         img = img.resize((W, H), Image.LANCZOS)
@@ -119,6 +120,7 @@ def _duration(video: Path, meta: dict) -> float:
 
 
 def make(video, meta: dict, out) -> Path:
+    from PIL import Image
     video, out = Path(video), Path(out)
     at = frame_time(meta, _duration(video, meta))
     with tempfile.TemporaryDirectory() as tmp:
