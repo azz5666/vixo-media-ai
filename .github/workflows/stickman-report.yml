@@ -7,6 +7,10 @@ on:
   schedule:
     - cron: "13 4 * * *"   # 04:13 UTC каждый день
   workflow_dispatch:
+  push:
+    # Запуск по требованию без кнопки: изменить файл-метку (кнопка Run workflow есть только у workflow из main).
+    branches: [claude/stickman-autopilot]
+    paths: ["stickman/REPORT_NOW"]
 
 permissions:
   contents: write
