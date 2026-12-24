@@ -133,3 +133,5 @@
 {"agent": "story_writer", "episode": "xmas_turkey", "event": "script_ok", "ts": "2026-12-24T23:28:33Z"}
 {"agent": "critic", "episode": "xmas_turkey", "event": "verdict", "passed": true, "round": 1, "total": 76, "ts": "2026-12-24T23:29:11Z"}
 {"agent": "producer", "episode": "xmas_turkey", "event": "step", "note": "", "round": 1, "slot": "2026-12-24T23", "ts": "2026-12-24T23:29:11Z"}
+{"agent": "board", "event": "report", "file": "2026-12-25.md", "ts": "2026-12-24T23:30:48Z"}
+{"agent": "company", "episodes": ["xmas_turkey"], "event": "cycle_finish", "ok": true, "slot": "2026-12-24T23", "steps": 1, "summary": "xmas_turkey published (producer 6.3, critic 76); board 2026-12-25 held; E1 continues", "ts": "2026-12-24T23:31:43Z"}
