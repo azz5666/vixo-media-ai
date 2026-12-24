@@ -179,6 +179,27 @@ def publish(env: Dict[str, str], path: Union[str, Path], title: str, description
             "channel_id": snippet.get("channelId", ""), "published_at": snippet.get("publishedAt", "")}
 
 
+THUMBNAIL_URL = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
+
+
+def set_thumbnail(env: Dict[str, str], video_id: str, path: Union[str, Path], http: Optional[Http] = None) -> None:
+    """Ставит своё превью (JPEG до 2 МБ). Каналу нужно подтверждение по телефону: youtube.com/verify."""
+    path = Path(path)
+    if not path.is_file():
+        raise ValueError("Файл превью не найден: %s" % path.name)
+    token = access_token(env.get("YOUTUBE_CLIENT_ID", ""), env.get("YOUTUBE_CLIENT_SECRET", ""),
+                         env.get("YOUTUBE_REFRESH_TOKEN", ""), http)
+    body = path.read_bytes()
+    url = THUMBNAIL_URL + "?" + urllib.parse.urlencode({"videoId": video_id, "uploadType": "media"})
+    status, _, data = (http or default_http)("POST", url, {"Authorization": "Bearer %s" % token,
+                                                         "Content-Type": "image/jpeg",
+                                                         "Content-Length": str(len(body))}, body)
+    if status != 200:
+        hint = " Подтвердите канал по телефону: youtube.com/verify (после этого превью начнут ставиться)." \
+            if status == 403 else ""
+        raise YouTubeError("YouTube не принял превью (HTTP %d): %s.%s" % (status, _error_text(data), hint))
+
+
 API_URL = "https://www.googleapis.com/youtube/v3/"
 
 

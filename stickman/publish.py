@@ -12,10 +12,11 @@ import datetime as dt
 import json
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 from stickman.build import load_meta
-from stickman import secrets
+from stickman import secrets, thumbnail
 from vixo import instagram, telegram, tiktok, youtube
 from company import gate as company_gate
 
@@ -40,6 +41,17 @@ def _video_size(video):
 
 
 PUBLISHED_DIR = Path(__file__).resolve().parent / "published"
+
+
+def _set_thumbnail(video: Path, meta: dict, video_id: str, env: dict, http=None) -> str:
+    """Превью - приятное дополнение: любой сбой не должен ломать публикацию. Возвращает текст проблемы или ''."""
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            image = thumbnail.make(video, meta, Path(tmp) / "thumb.jpg")
+            youtube.set_thumbnail(env, video_id, image, http=http)
+        return ""
+    except Exception as exc:  # noqa: BLE001
+        return "Превью не поставлено: %s" % exc
 
 
 def _load_record(slug: str, out_dir: Path) -> dict:
@@ -197,6 +209,9 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_
             else:
                 published.append("YouTube: %s (%s)" % (res["url"], res["privacy"]))
             record(slug, meta, res, published_dir)
+            problem = _set_thumbnail(video, meta, res["id"], env, yt_http)
+            if problem:
+                errors.append(problem)
             if not publish_at and res["privacy"] != "public":
                 published.append("YouTube оставил ролик приватным: приложению Google нужна проверка (аудит), "
                                  "см. docs/YOUTUBE_SETUP.md")
