@@ -315,3 +315,19 @@ def test_series_counter_adds_real_likes(tmp_path):
     assert r["counter_start"] == -3 and "нет данных" in r["why"]
     assert series.money(-3) == "-$3" and series.money(1234) == "$1,234"
     assert series.next_episode(episodes=tmp_path / "none", stats=stats)["episode"] == 1
+
+
+def test_memory_series_ignores_hook_prefix_in_title(tmp_path):
+    """Заголовок «<крючок> | Stick Inc. #6» — это серия Stick Inc., а не отдельная серия с крючком в названии."""
+    eps = tmp_path / "eps"
+    for slug, title in (("a5", "Stick Inc. #5 — $500 on one billboard #Shorts"),
+                        ("a6", "When your phone is at 1% 😭 | Stick Inc. #6 #Shorts")):
+        (eps / slug).mkdir(parents=True)
+        (eps / slug / "episode.json").write_text(json.dumps({"slug": slug, "title": title}), encoding="utf-8")
+    mem_dir = tmp_path / "mem"
+    mem_dir.mkdir()
+    idx = memory.build(episodes=eps, published=tmp_path / "pub", stats=tmp_path / "none.json",
+                       memory=mem_dir, write=False)
+    assert list(idx["series"]) == ["Stick Inc."]
+    assert idx["series"]["Stick Inc."] == {"published": [5, 6], "next": 7}
+    assert {e["slug"]: e["series"] for e in idx["episodes"]} == {"a5": "Stick Inc.", "a6": "Stick Inc."}

@@ -49,12 +49,13 @@ def build(episodes: Path = EPISODES, published: Path = PUBLISHED, stats: Path = 
         prod = m.get("producer") or {}
         crit = m.get("critic") or {}
         sm = SERIES_RE.match(m.get("title", ""))
+        sname = sm.group("series").split("|")[-1].strip() if sm else ""  # «<крючок> | Серия #N» — серия после «|»
         if sm:
-            name, n = sm.group("series").strip(), int(sm.group("n"))
-            series.setdefault(name, []).append(n)
+            n = int(sm.group("n"))
+            series.setdefault(sname, []).append(n)
         eps.append({
             "slug": slug, "title": m.get("title", ""), "made": m.get("made", ""), "duration": m.get("duration"),
-            "idea": m.get("idea", ""), "series": sm.group("series").strip() if sm else "",
+            "idea": m.get("idea", ""), "series": sname,
             "producer": {k: prod.get(k) for k in ("score", "passed", "owner_override", "rounds") if k in prod},
             "critic": {k: crit.get(k) for k in ("total", "passed", "rounds") if k in crit},
             "critic_notes": (critic.get(slug) or {}).get("fixes", []),
