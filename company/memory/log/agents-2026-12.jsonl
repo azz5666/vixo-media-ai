@@ -121,3 +121,8 @@
 {"agent": "trend_hunter", "errors": ["нет секрета YOUTUBE_API_KEY — данные не собраны"], "event": "collect", "ts": "2026-12-24T18:09:55Z", "videos": 0}
 {"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-24T18:12:05Z", "videos": 60}
 {"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-24T18:16:25Z", "videos": 60}
+{"agent": "company", "event": "cycle_start", "slot": "2026-12-24T18", "ts": "2026-12-24T18:21:54Z"}
+{"agent": "story_writer", "episode": "the_box", "event": "script_ok", "ts": "2026-12-24T18:24:59Z"}
+{"agent": "story_writer", "episode": "the_box", "event": "script_ok", "ts": "2026-12-24T18:28:08Z"}
+{"agent": "critic", "episode": "the_box", "event": "verdict", "passed": false, "round": 1, "total": 70, "ts": "2026-12-24T18:28:36Z"}
+{"agent": "producer", "episode": "the_box", "event": "step", "note": "", "round": 1, "slot": "2026-12-24T18", "ts": "2026-12-24T18:28:49Z"}
