@@ -270,3 +270,56 @@ def test_main_check_flag_prints_report_and_returns_exit_code(monkeypatch, capsys
     assert "удержание" in capsys.readouterr().out.lower()
     monkeypatch.setattr(analytics, "_default_http", lambda: CheckHttp(scope=UPLOAD))
     assert analytics.main(["--check"]) == 1
+
+
+# ---------- подсказки при invalid_client: что именно не так с секретами (значения не раскрываются) ----------
+
+class InvalidClientHttp(CheckHttp):
+    def __call__(self, method, url, headers, data=None):
+        if "oauth2.googleapis.com" in url:
+            self.calls.append((method, url, headers, data))
+            return 401, {}, b'{"error": "invalid_client", "error_description": "The OAuth client was not found."}'
+        return super().__call__(method, url, headers, data)
+
+
+def _check_with(env_patch):
+    env = dict(ENV, **env_patch)
+    ok, lines = analytics.check(env, today="2026-12-24", http=InvalidClientHttp())
+    return ok, "\n".join(lines), env
+
+
+def test_invalid_client_when_client_id_holds_the_secret_says_so_without_leaking_it():
+    ok, text, env = _check_with({"YOUTUBE_CLIENT_ID": "GOCSPX-pasted-into-wrong-secret"})
+    assert not ok and "YOUTUBE_CLIENT_ID не похож" in text and "это Client secret" in text
+    assert "GOCSPX-pasted-into-wrong-secret" not in text
+
+
+def test_invalid_client_when_client_id_holds_refresh_token_says_so():
+    ok, text, _ = _check_with({"YOUTUBE_CLIENT_ID": "1//token-in-wrong-place"})
+    assert "YOUTUBE_CLIENT_ID не похож" in text and "это Refresh token" in text and "1//token-in-wrong-place" not in text
+
+
+def test_invalid_client_when_client_id_has_no_google_suffix_says_it_must_end_with_it():
+    ok, text, _ = _check_with({"YOUTUBE_CLIENT_ID": "just-some-text"})
+    assert ".apps.googleusercontent.com" in text and "just-some-text" not in text
+
+
+def test_invalid_client_when_secret_does_not_start_with_gocspx_flags_the_secret():
+    ok, text, _ = _check_with({"YOUTUBE_CLIENT_SECRET": "1//oops-refresh-token-here"})
+    assert "YOUTUBE_CLIENT_SECRET" in text and "GOCSPX-" in text and "1//oops-refresh-token-here" not in text
+
+
+def test_invalid_client_when_refresh_token_does_not_start_with_1_slash_flags_it():
+    ok, text, _ = _check_with({"YOUTUBE_REFRESH_TOKEN": "GOCSPX-secret-in-token-slot"})
+    assert "YOUTUBE_REFRESH_TOKEN не похож на Refresh token" in text and "GOCSPX-secret-in-token-slot" not in text
+
+
+def test_invalid_client_with_good_looking_secrets_says_client_differs_from_playground_and_shows_id_tail():
+    ok, text, _ = _check_with({"YOUTUBE_CLIENT_ID": "123456-abcdef.apps.googleusercontent.com"})
+    assert not ok and "oauthplayground" in text.lower() and "Use your own OAuth credentials" in text
+    assert "YOUTUBE_CLIENT_ID начинается с 123456" in text
+
+
+def test_invalid_grant_does_not_blame_client_id():
+    ok, lines = analytics.check(ENV, today="2026-12-24", http=CheckHttp(token_status=400))
+    assert "Refresh token" in "\n".join(lines) and "не нашёл" not in "\n".join(lines)

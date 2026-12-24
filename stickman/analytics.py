@@ -69,6 +69,38 @@ def collect(env: Dict[str, str], stats_path: Path, out_path: Path, today: Option
     return {"ok": len(videos), "failed": len(errors), "empty": empty}
 
 
+def _shape_problems(env: Dict[str, str]) -> list:
+    """Что не так с видом секретов (значения не раскрываются, только вид)."""
+    cid = env["YOUTUBE_CLIENT_ID"].strip()
+    secret = env["YOUTUBE_CLIENT_SECRET"].strip()
+    token = env["YOUTUBE_REFRESH_TOKEN"].strip()
+    out = []
+    if not cid.endswith(".apps.googleusercontent.com"):
+        what = "это Client secret (начинается с GOCSPX-)" if cid.startswith("GOCSPX-") else \
+            "это Refresh token (начинается с 1//)" if cid.startswith("1//") else "он должен заканчиваться на .apps.googleusercontent.com"
+        out.append("YOUTUBE_CLIENT_ID не похож на Client ID: %s." % what)
+    if not secret.startswith("GOCSPX-"):
+        out.append("YOUTUBE_CLIENT_SECRET не похож на Client secret: он начинается с GOCSPX-.")
+    if not token.startswith("1//"):
+        out.append("YOUTUBE_REFRESH_TOKEN не похож на Refresh token: он начинается с 1//.")
+    return out
+
+
+def _refresh_failure_hints(error_text: str, env: Dict[str, str]) -> list:
+    if "invalid_client" in error_text:
+        problems = _shape_problems(env)
+        if problems:
+            return problems + ["Исправьте эти секреты в GitHub (Settings → Secrets and variables → Actions)."]
+        return ["Google не нашёл OAuth-клиент: три секрета похожи на правильные, но YOUTUBE_CLIENT_ID начинается с %s. "
+                "Сравните это начало с Client ID, который вы вводили в oauthplayground (Use your own OAuth credentials), "
+                "и вставьте в YOUTUBE_CLIENT_ID именно его; YOUTUBE_CLIENT_SECRET нужен от того же клиента."
+                % env["YOUTUBE_CLIENT_ID"].strip()[:6]]
+    if "invalid_grant" in error_text:
+        return ["Refresh token отозван, просрочен или получен для другого клиента: получите новый в oauthplayground "
+                "и обновите YOUTUBE_REFRESH_TOKEN."]
+    return _shape_problems(env) or ["Проверьте три секрета YOUTUBE_* в GitHub."]
+
+
 def check(env: Dict[str, str], today: Optional[str] = None, http: Optional[Http] = None):
     """Проверка доступа без записи файлов: (всё ли хорошо, строки отчёта). Секреты в отчёт не попадают."""
     missing = [k for k in SECRETS if not (env.get(k) or "").strip()]
@@ -78,8 +110,7 @@ def check(env: Dict[str, str], today: Optional[str] = None, http: Optional[Http]
         tokens = youtube.refresh_tokens(env["YOUTUBE_CLIENT_ID"], env["YOUTUBE_CLIENT_SECRET"],
                                         env["YOUTUBE_REFRESH_TOKEN"], http)
     except YouTubeError as exc:
-        return False, ["YOUTUBE_REFRESH_TOKEN: %s" % exc,
-                       "Нужен Refresh token (начинается с 1//) из oauthplayground; обновите секреты GitHub."]
+        return False, ["YouTube: Google не выдал доступ: %s" % exc] + _refresh_failure_hints(str(exc), env)
     ok = True
     scopes = set((tokens.get("scope") or "").split())
     known = "scope" in tokens
