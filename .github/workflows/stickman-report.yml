@@ -1,0 +1,55 @@
+name: Stickman report
+
+# Ежедневная сводка в Telegram: сколько роликов вышло за сутки, просмотры, лайки, комментарии,
+# подписчики и прирост. Снимок статистики сохраняется в stickman/stats/ - по нему автопилот
+# видит, какие идеи заходят зрителям.
+on:
+  schedule:
+    - cron: "13 4 * * *"   # 04:13 UTC каждый день
+  workflow_dispatch:
+  push:
+    # Запуск по требованию без кнопки: изменить файл-метку (кнопка Run workflow есть только у workflow из main).
+    branches: [claude/stickman-autopilot]
+    paths: ["stickman/REPORT_NOW"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stickman-publish
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: claude/stickman-autopilot
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Ежедневные задачи (шаги описаны в stickman/daily.py)
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m stickman.daily
+      - name: Сохранить снимок статистики
+        if: ${{ always() }}
+        run: |
+          git add stickman/stats company/memory/trends company/memory/comments.json company/memory/log || true
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="vixo-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Stats: $(date -u +%F)"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin claude/stickman-autopilot && git push -q origin HEAD:claude/stickman-autopilot && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
