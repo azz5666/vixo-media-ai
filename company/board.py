@@ -25,9 +25,16 @@ def pack(out: Path, mem: Path = journal.MEMORY, since_hours: int = 30) -> Path:
     stats = settings.ROOT / "stickman" / "stats" / "latest.json"
     if stats.exists():
         shutil.copy(stats, out / "stats.json")
-        (out / "growth.json").write_text(
-            json.dumps(growth.analyze(json.loads(stats.read_text(encoding="utf-8"))), ensure_ascii=False, indent=1),
-            encoding="utf-8")
+        report = growth.analyze(json.loads(stats.read_text(encoding="utf-8")))
+        analytics = stats.with_name("analytics.json")
+        if analytics.exists():
+            try:
+                retention = growth.retention_summary(json.loads(analytics.read_text(encoding="utf-8")))
+            except ValueError:
+                retention = {}
+            if retention:
+                report["retention"] = retention
+        (out / "growth.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     if (Path(mem) / "experiments.md").exists():
         shutil.copy(Path(mem) / "experiments.md", out / "experiments.md")
     tr = memory.latest_trends(mem)

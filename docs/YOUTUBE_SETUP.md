@@ -24,7 +24,8 @@
 1. Откройте https://developers.google.com/oauthplayground
 2. Шестерёнка справа вверху → включите **Use your own OAuth credentials** → вставьте Client ID и Client secret.
 3. Слева в поле «Input your own scopes» введите
-   `https://www.googleapis.com/auth/youtube.upload` → **Authorize APIs** → выберите аккаунт и **канал** → разрешите.
+   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/yt-analytics.readonly`
+   (второй доступ нужен для данных об удержании зрителей; в Google Cloud включите ещё **YouTube Analytics API**) → **Authorize APIs** → выберите аккаунт и **канал** → разрешите.
 4. **Exchange authorization code for tokens** → скопируйте **Refresh token** (начинается с `1//`).
 
 ## 5. Секреты GitHub

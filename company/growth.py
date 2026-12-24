@@ -52,3 +52,27 @@ def analyze(stats: dict, min_age_h: float = 24.0, outlier_x: float = 2.0, recent
         "immature": [r["slug"] for r in rows if not r["mature"]],
         "trend": {"recent": rec_med, "previous": prev_med, "ratio": ratio},
     }
+
+
+_CHECKPOINTS = (("10%", 0.10), ("25%", 0.25), ("50%", 0.50), ("75%", 0.75), ("100%", 1.00))
+
+
+def retention_summary(analytics: dict) -> dict:
+    """Кратко по каждому ролику из stickman/stats/analytics.json: доля досмотра, подписчики на 1000 просмотров
+    и доля зрителей, оставшихся к 10/25/50/75/100 % длины. Значения выше 1.0 — пересмотры."""
+    out = {}
+    for vid, v in ((analytics or {}).get("videos") or {}).items():
+        curve = v.get("retention") or []
+        at = {}
+        if curve:
+            for label, share in _CHECKPOINTS:
+                at[label] = round(curve[max(0, min(len(curve) - 1, round(share * len(curve)) - 1))], 3)
+        views = v.get("views") or 0
+        out[v.get("slug") or vid] = {
+            "avg_view_pct": v.get("avg_view_pct"),
+            "avg_view_s": v.get("avg_view_s"),
+            "subs_per_1000_views": round(v.get("subs_gained", 0) / views * 1000, 2) if views else None,
+            "rewatch": (v.get("avg_view_pct") or 0) > 100,
+            "at": at,
+        }
+    return out
