@@ -397,7 +397,7 @@ def build_effects():
     add(fx, sparkle(1.2), T_PLUG+.05, .5, 0, 'every bulb lights up: shimmer', 'foley')
     add(fx, bell_ring(1.2), T_PLUG+.1, .3, 0, None, 'foley')
     add(fx, voice(.5, 360, 520), T_STAND+.1, .22, 0, 'Stick: proud ta-daa (wordless)', 'voice')
-    add(fx, whoosh(.3, 2000, 400), T_STAR-.3, .35, 0, 'a star drops from above', 'foley')
+    add(fx, whoosh(.3, 400, 2000)[::-1].copy(), T_STAR-.3, .35, 0, 'a star drops from above', 'foley')
     add(fx, bell_ring(.9), T_STAR, .4, 0, 'BONK-ting: the star lands on his cap', 'foley')
     add(fx, S.stick_logo(), T_END+.25, .5, 0, 'logo', 'foley')
     return fx
