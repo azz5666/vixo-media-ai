@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "taken_at": "2026-12-25T18:11:06Z",
+ "taken_at": "2026-12-25T23:22:30Z",
  "source": "YouTube Data API v3 (search.list order=viewCount, videoDuration=short ≤ 4 мин, язык en, регион US; videos.list)",
  "period_days": 7,
  "unavailable": {
@@ -18,10 +18,10 @@
      "title": "Who are you smiling for? #shorts #motivation #animation #stickman",
      "channel_id": "UCNT91goU-DeQ7Cj5pFxFu6w",
      "published_at": "2026-12-22T16:09:24Z",
-     "views": 24381533,
-     "likes": 173548,
-     "comments": 823,
-     "views_per_day": 7904477,
+     "views": 24468103,
+     "likes": 174081,
+     "comments": 827,
+     "views_per_day": 7412856,
      "likes_per_100": 0.71
     },
     {
@@ -30,10 +30,10 @@
      "title": "What If You Were the Only One Who Looked Up?",
      "channel_id": "UC95UMwwBaJnfEN12AHoKQ1Q",
      "published_at": "2026-12-22T03:23:36Z",
-     "views": 27855663,
-     "likes": 208945,
-     "comments": 895,
-     "views_per_day": 7702749,
+     "views": 28009726,
+     "likes": 209822,
+     "comments": 899,
+     "views_per_day": 7308337,
      "likes_per_100": 0.75
     },
     {
@@ -42,35 +42,11 @@
      "title": "Would you have stayed quiet?",
      "channel_id": "UCTb0WEEZKva-8K05UbjxTCg",
      "published_at": "2026-12-23T14:25:13Z",
-     "views": 12329816,
-     "likes": 77366,
-     "comments": 148,
-     "views_per_day": 5716528,
-     "likes_per_100": 0.63
-    },
-    {
-     "id": "A5bmUijGxFU",
-     "url": "https://youtube.com/shorts/A5bmUijGxFU",
-     "title": "Nobody Checked If The Door Was Locked #motivation #animation  #discipline #beatsaber #edit",
-     "channel_id": "UCRebdHSR0v4fLqEz9PkbIAw",
-     "published_at": "2026-12-23T17:43:05Z",
-     "views": 7351370,
-     "likes": 29061,
-     "comments": 25,
-     "views_per_day": 3640258,
-     "likes_per_100": 0.4
-    },
-    {
-     "id": "FLhl0_YG4Zk",
-     "url": "https://youtube.com/shorts/FLhl0_YG4Zk",
-     "title": "Breaking Free! Who Would You Go Back For? #discipline #stickman #animation",
-     "channel_id": "UCV4HS8mya4ICtei0zVxNZdw",
-     "published_at": "2026-12-23T18:19:11Z",
-     "views": 6563231,
-     "likes": 37023,
-     "comments": 62,
-     "views_per_day": 3290839,
-     "likes_per_100": 0.56
+     "views": 13704894,
+     "likes": 83612,
+     "comments": 154,
+     "views_per_day": 5775064,
+     "likes_per_100": 0.61
     },
     {
      "id": "WH3ogPbPT4E",
@@ -78,11 +54,23 @@
      "title": "What If You Were the Only One Who Looked Up #shorts #motivation",
      "channel_id": "UC1ZOGjRy8X7ZSP-BHHNxwFg",
      "published_at": "2026-12-23T02:21:42Z",
-     "views": 8397152,
+     "views": 8683742,
      "likes": 0,
-     "comments": 84,
-     "views_per_day": 3157639,
+     "comments": 86,
+     "views_per_day": 3019846,
      "likes_per_100": 0.0
+    },
+    {
+     "id": "FLhl0_YG4Zk",
+     "url": "https://youtube.com/shorts/FLhl0_YG4Zk",
+     "title": "Breaking Free! Who Would You Go Back For? #discipline #stickman #animation",
+     "channel_id": "UCV4HS8mya4ICtei0zVxNZdw",
+     "published_at": "2026-12-23T18:19:11Z",
+     "views": 6658478,
+     "likes": 37660,
+     "comments": 62,
+     "views_per_day": 3012015,
+     "likes_per_100": 0.57
     },
     {
      "id": "Ln0Nc1BeaTA",
@@ -90,11 +78,23 @@
      "title": "Send this to the mom who says \"We're leaving now\" #shorts",
      "channel_id": "UCTQrXWGmHr5C2nANbGg_2EQ",
      "published_at": "2026-12-24T03:15:32Z",
-     "views": 3369880,
-     "likes": 42435,
-     "comments": 886,
-     "views_per_day": 2077698,
+     "views": 3384808,
+     "likes": 42633,
+     "comments": 894,
+     "views_per_day": 1841397,
      "likes_per_100": 1.26
+    },
+    {
+     "id": "76bc_xuGbvg",
+     "url": "https://youtube.com/shorts/76bc_xuGbvg",
+     "title": "He followed the string. Then he saw the hand. #shorts",
+     "channel_id": "UCfp9a8991HMz7G85s0g3k8g",
+     "published_at": "2026-12-23T11:31:28Z",
+     "views": 3602553,
+     "likes": 25588,
+     "comments": 89,
+     "views_per_day": 1444618,
+     "likes_per_100": 0.71
     },
     {
      "id": "mx7-CzohYnw",
@@ -102,10 +102,10 @@
      "title": "When did you last look up? #shorts #motivation #phoneaddiction #animation #stickman",
      "channel_id": "UCNT91goU-DeQ7Cj5pFxFu6w",
      "published_at": "2026-12-21T15:36:14Z",
-     "views": 5961944,
-     "likes": 40248,
-     "comments": 183,
-     "views_per_day": 1451458,
+     "views": 6165934,
+     "likes": 41643,
+     "comments": 184,
+     "views_per_day": 1426045,
      "likes_per_100": 0.68
     },
     {
@@ -114,10 +114,10 @@
      "title": "Who's pulling yours?#shorts #motivation #mindset #animation #stickman",
      "channel_id": "UCNT91goU-DeQ7Cj5pFxFu6w",
      "published_at": "2026-12-20T17:49:28Z",
-     "views": 5623906,
-     "likes": 37850,
-     "comments": 169,
-     "views_per_day": 1121410,
+     "views": 5680608,
+     "likes": 38177,
+     "comments": 170,
+     "views_per_day": 1085893,
      "likes_per_100": 0.67
     },
     {
@@ -126,22 +126,22 @@
      "title": "He thought he was free #animation #stickman #puppet",
      "channel_id": "UCvPD7XBSaB-eLhrHqulHw5Q",
      "published_at": "2026-12-22T16:31:54Z",
-     "views": 3314643,
-     "likes": 11777,
+     "views": 3333646,
+     "likes": 11831,
      "comments": 23,
-     "views_per_day": 1080076,
-     "likes_per_100": 0.36
+     "views_per_day": 1014764,
+     "likes_per_100": 0.35
     }
    ],
-   "median_views": 5623906,
+   "median_views": 5563922,
    "top_title_words": [
-    "who",
     "stickman",
+    "who",
     "motivation",
-    "only",
+    "one",
     "were",
     "looked",
-    "one",
+    "only",
     "would"
    ]
   },
@@ -149,16 +149,28 @@
    "query": "funny animation shorts",
    "videos": [
     {
+     "id": "BWTpEWeVsQc",
+     "url": "https://youtube.com/shorts/BWTpEWeVsQc",
+     "title": "Quiet! Mom is sleeping 🤯🤦 Animation Meme #superbearadventure #funny",
+     "channel_id": "UCVDke1Y3ILMp8uQEv3QzfDA",
+     "published_at": "2026-12-24T10:35:57Z",
+     "views": 10802158,
+     "likes": 34041,
+     "comments": 103,
+     "views_per_day": 7049505,
+     "likes_per_100": 0.32
+    },
+    {
      "id": "lQyhVdBpeBk",
      "url": "https://youtube.com/shorts/lQyhVdBpeBk",
      "title": "Send this to a friend for surprise present #funny #cute #animation #relatable #meme ",
      "channel_id": "UC9WD7bBsWR1r6qwiazpNw3g",
      "published_at": "2026-12-23T18:40:26Z",
-     "views": 6702069,
-     "likes": 387455,
-     "comments": 6528,
-     "views_per_day": 3385503,
-     "likes_per_100": 5.78
+     "views": 6830131,
+     "likes": 393629,
+     "comments": 6671,
+     "views_per_day": 3110427,
+     "likes_per_100": 5.76
     },
     {
      "id": "D_wScNnXVOI",
@@ -166,23 +178,11 @@
      "title": "शादी & couple🤣 #comedy #animation #funny #doomsday #funnyvideo #viral #ytshorts #reels #indian #of",
      "channel_id": "UC67q15sYfrohzkIkhcbdRvg",
      "published_at": "2026-12-24T02:00:23Z",
-     "views": 5221109,
-     "likes": 117308,
-     "comments": 355,
-     "views_per_day": 3118724,
-     "likes_per_100": 2.25
-    },
-    {
-     "id": "8kevVHzmhNE",
-     "url": "https://youtube.com/shorts/8kevVHzmhNE",
-     "title": "The chess champ 🤣♟️🏆|#viral #3danimation #funnyanimation #chess",
-     "channel_id": "UCJl2EbDWLXWghHsCla99uTw",
-     "published_at": "2026-12-24T01:30:30Z",
-     "views": 5103995,
-     "likes": 0,
-     "comments": 52,
-     "views_per_day": 3011439,
-     "likes_per_100": 0.0
+     "views": 5415523,
+     "likes": 118780,
+     "comments": 358,
+     "views_per_day": 2864809,
+     "likes_per_100": 2.19
     },
     {
      "id": "MOszZ7MgQgE",
@@ -190,11 +190,35 @@
      "title": "Grim Reaper Vs The Angel. episode 101 #funny #animation #illustration #grimreaper #angel",
      "channel_id": "UCT40llTayDiKPp28PjLKDJQ",
      "published_at": "2026-12-20T14:30:35Z",
-     "views": 14660022,
-     "likes": 83295,
+     "views": 14858511,
+     "likes": 83811,
      "comments": 95,
-     "views_per_day": 2844869,
-     "likes_per_100": 0.57
+     "views_per_day": 2767263,
+     "likes_per_100": 0.56
+    },
+    {
+     "id": "8kevVHzmhNE",
+     "url": "https://youtube.com/shorts/8kevVHzmhNE",
+     "title": "The chess champ 🤣♟️🏆|#viral #3danimation #funnyanimation #chess",
+     "channel_id": "UCJl2EbDWLXWghHsCla99uTw",
+     "published_at": "2026-12-24T01:30:30Z",
+     "views": 5214176,
+     "likes": 0,
+     "comments": 52,
+     "views_per_day": 2728344,
+     "likes_per_100": 0.0
+    },
+    {
+     "id": "rJ__xKn96hc",
+     "url": "https://youtube.com/shorts/rJ__xKn96hc",
+     "title": "أنس زقّ أخوه الصغير... وبندق علّمه يعمل إيه 😮 #حكاويتو #قصص_أطفال #أطفال #cartoon #كرتوناطفال #شورت",
+     "channel_id": "UCsq5NU6a5bScCzk1ignFIMQ",
+     "published_at": "2026-12-20T13:30:01Z",
+     "views": 12963340,
+     "likes": 90233,
+     "comments": 0,
+     "views_per_day": 2395539,
+     "likes_per_100": 0.7
     },
     {
      "id": "-OKYxfyp3Bk",
@@ -202,11 +226,23 @@
      "title": "Pick a chimney #cute #animation #funny #interactive #christmas ",
      "channel_id": "UC9WD7bBsWR1r6qwiazpNw3g",
      "published_at": "2026-12-22T17:29:59Z",
-     "views": 5983356,
-     "likes": 125842,
-     "comments": 2248,
-     "views_per_day": 1975643,
-     "likes_per_100": 2.1
+     "views": 6049976,
+     "likes": 127520,
+     "comments": 2263,
+     "views_per_day": 1864511,
+     "likes_per_100": 2.11
+    },
+    {
+     "id": "7PLxRYwPstU",
+     "url": "https://youtube.com/shorts/7PLxRYwPstU",
+     "title": "How to Annoy Someone on Christmas Ft. Gojo 🎅 #viral #jjk #jujutsukaisen #relatable",
+     "channel_id": "UCdzJJmpLTQ90QDiBPAiEgVQ",
+     "published_at": "2026-12-22T15:39:56Z",
+     "views": 5752295,
+     "likes": 0,
+     "comments": 6716,
+     "views_per_day": 1731977,
+     "likes_per_100": 0.0
     },
     {
      "id": "dPca6xhkR10",
@@ -214,11 +250,11 @@
      "title": "How to annoy someone on christmas #cute #funny #animation #relatable #interactive ",
      "channel_id": "UC9WD7bBsWR1r6qwiazpNw3g",
      "published_at": "2026-12-21T17:27:01Z",
-     "views": 5533518,
-     "likes": 202965,
-     "comments": 1618,
-     "views_per_day": 1372869,
-     "likes_per_100": 3.67
+     "views": 5703258,
+     "likes": 207900,
+     "comments": 1658,
+     "views_per_day": 1342933,
+     "likes_per_100": 3.65
     },
     {
      "id": "GLfmmTlmL2Y",
@@ -226,59 +262,23 @@
      "title": "Sonic vs Shadow! Giant Switch Challenge #sonic #animation #funny",
      "channel_id": "UCFA_ga_AVU_3a_6bdItTx0w",
      "published_at": "2026-12-21T10:30:04Z",
-     "views": 4707815,
-     "likes": 15460,
+     "views": 4760292,
+     "likes": 15688,
      "comments": 12,
-     "views_per_day": 1089729,
+     "views_per_day": 1049351,
      "likes_per_100": 0.33
-    },
-    {
-     "id": "RV6kiOxprIo",
-     "url": "https://youtube.com/shorts/RV6kiOxprIo",
-     "title": "Commas Matter 😩 (Animation Meme) Anim: Mansurella #shorts",
-     "channel_id": "UChFs0d8syPIK6x8q4C6BrJw",
-     "published_at": "2026-12-21T18:00:19Z",
-     "views": 4089514,
-     "likes": 45412,
-     "comments": 724,
-     "views_per_day": 1020466,
-     "likes_per_100": 1.11
-    },
-    {
-     "id": "gVAKMUGgPDk",
-     "url": "https://youtube.com/shorts/gVAKMUGgPDk",
-     "title": "gas station simulator #shorts #comedy #gaming #funny #animation #gasstation",
-     "channel_id": "UClmqaM3KYjV5I87U_s2Br2A",
-     "published_at": "2026-12-20T18:36:43Z",
-     "views": 4786966,
-     "likes": 262601,
-     "comments": 2144,
-     "views_per_day": 960810,
-     "likes_per_100": 5.49
-    },
-    {
-     "id": "zSMeg4OXuyw",
-     "url": "https://youtube.com/shorts/zSMeg4OXuyw",
-     "title": "Commas Matter 😭 (Animation Meme) Anim: Mansurella #shorts",
-     "channel_id": "UChFs0d8syPIK6x8q4C6BrJw",
-     "published_at": "2026-12-20T19:15:37Z",
-     "views": 4748621,
-     "likes": 62111,
-     "comments": 903,
-     "views_per_day": 958309,
-     "likes_per_100": 1.31
     }
    ],
-   "median_views": 4786966,
+   "median_views": 5686849,
    "top_title_words": [
     "cute",
-    "meme",
     "relatable",
     "viral",
-    "comedy",
-    "interactive",
     "christmas",
-    "commas"
+    "meme",
+    "interactive",
+    "someone",
+    "annoy"
    ]
   },
   {
@@ -290,23 +290,11 @@
      "title": "age with money 🤑💯💯...#shorts #ytshorts #moneytips #motivation #power #moneygain #true #relo",
      "channel_id": "UCyEaN6nOqbleoPvkC9S6IwA",
      "published_at": "2026-12-24T14:05:28Z",
-     "views": 381898,
-     "likes": 875,
+     "views": 391238,
+     "likes": 882,
      "comments": 17,
-     "views_per_day": 326244,
+     "views_per_day": 282109,
      "likes_per_100": 0.23
-    },
-    {
-     "id": "bbJr4MdSmOU",
-     "url": "https://youtube.com/shorts/bbJr4MdSmOU",
-     "title": "उधार सोच-समझकर दें, पैसा और रिश्ता दोनों बचेंगे! #MoneyTips #Shorts #Business",
-     "channel_id": "UCd6CxfXJJ8bQjt7wa7ZIzzg",
-     "published_at": "2026-12-25T05:48:39Z",
-     "views": 78650,
-     "likes": 773,
-     "comments": 5,
-     "views_per_day": 152541,
-     "likes_per_100": 0.98
     },
     {
      "id": "SERnghUKFms",
@@ -314,11 +302,23 @@
      "title": "Holiday Saving Hacks | Scotia Advice",
      "channel_id": "UCNfSAkrm8MoSfmLo1PgaquQ",
      "published_at": "2026-12-22T14:47:58Z",
-     "views": 405110,
-     "likes": 455,
+     "views": 460472,
+     "likes": 482,
      "comments": 0,
-     "views_per_day": 128971,
-     "likes_per_100": 0.11
+     "views_per_day": 137154,
+     "likes_per_100": 0.1
+    },
+    {
+     "id": "bbJr4MdSmOU",
+     "url": "https://youtube.com/shorts/bbJr4MdSmOU",
+     "title": "उधार सोच-समझकर दें, पैसा और रिश्ता दोनों बचेंगे! #MoneyTips #Shorts #Business",
+     "channel_id": "UCd6CxfXJJ8bQjt7wa7ZIzzg",
+     "published_at": "2026-12-25T05:48:39Z",
+     "views": 82990,
+     "likes": 798,
+     "comments": 5,
+     "views_per_day": 113398,
+     "likes_per_100": 0.96
     },
     {
      "id": "kwXEORkaFEQ",
@@ -326,11 +326,11 @@
      "title": "ભાઈ બંધ કે રૂપિયા ભાગ ૨…🥺 #viral #shorts #friendshipstory #moneytips #trending",
      "channel_id": "UCGLIN5AVZCN-qXtQKfFluQA",
      "published_at": "2026-12-25T12:00:05Z",
-     "views": 27921,
-     "likes": 642,
+     "views": 41580,
+     "likes": 671,
      "comments": 0,
-     "views_per_day": 108364,
-     "likes_per_100": 2.3
+     "views_per_day": 87739,
+     "likes_per_100": 1.61
     },
     {
      "id": "zEQIn9bxMsw",
@@ -338,23 +338,23 @@
      "title": "Retirement Pension Calculation 2026: CCS Pension Rules  | Money Tips India",
      "channel_id": "UCi9YZGB0LyrCCEBymYU-QUQ",
      "published_at": "2026-12-24T02:30:06Z",
-     "views": 109711,
-     "likes": 174,
+     "views": 114957,
+     "likes": 178,
      "comments": 1,
-     "views_per_day": 66351,
-     "likes_per_100": 0.16
+     "views_per_day": 61483,
+     "likes_per_100": 0.15
     },
     {
-     "id": "PfJoVnvlYVo",
-     "url": "https://youtube.com/shorts/PfJoVnvlYVo",
-     "title": "Amazon Holiday Discount Hack! 🤑💸 #amazon #moneytips #savemoney",
-     "channel_id": "UC2zVhoKml5z9cGsiptWxCgA",
-     "published_at": "2026-12-18T22:57:03Z",
-     "views": 281109,
-     "likes": 7327,
-     "comments": 39,
-     "views_per_day": 41330,
-     "likes_per_100": 2.61
+     "id": "QmTorUah0a4",
+     "url": "https://youtube.com/shorts/QmTorUah0a4",
+     "title": "WHEN YOU HAVE LITTLE MONEY... #growthmindset #moneytips #xyzbca #shorts #moneymanagement #viralvideo",
+     "channel_id": "UCtdN4dwPW8zjW9842WcYO-w",
+     "published_at": "2026-12-24T19:21:55Z",
+     "views": 36085,
+     "likes": 242,
+     "comments": 1,
+     "views_per_day": 30919,
+     "likes_per_100": 0.67
     },
     {
      "id": "wzEFPqlbLfM",
@@ -362,11 +362,11 @@
      "title": "Five Tips #tattoo #tattooartist #shortsviral #fyp #tattoos #tattoohumor #tattooshop",
      "channel_id": "UCXQxQR7UPxERXl12OGz1m1g",
      "published_at": "2026-12-21T18:00:07Z",
-     "views": 115140,
-     "likes": 3578,
+     "views": 116305,
+     "likes": 3608,
      "comments": 94,
-     "views_per_day": 28730,
-     "likes_per_100": 3.11
+     "views_per_day": 27535,
+     "likes_per_100": 3.1
     },
     {
      "id": "CumHS7opQxg",
@@ -374,11 +374,11 @@
      "title": "How Much A Chick-Fil-A Costs! 💸 #chickfila #finance #moneytips",
      "channel_id": "UC2zVhoKml5z9cGsiptWxCgA",
      "published_at": "2026-12-23T00:45:25Z",
-     "views": 77208,
-     "likes": 1381,
+     "views": 78470,
+     "likes": 1400,
      "comments": 19,
-     "views_per_day": 28320,
-     "likes_per_100": 1.79
+     "views_per_day": 26668,
+     "likes_per_100": 1.78
     },
     {
      "id": "chJMFWUWoIU",
@@ -386,10 +386,10 @@
      "title": "#moneyplant#money#vastu#vastutips#indoorplants#airpurifier#planttips#tips#tipsandtricks#tricks#care",
      "channel_id": "UCjlOYpcA4O4WPtC8QGhMWag",
      "published_at": "2026-12-20T04:31:42Z",
-     "views": 151421,
-     "likes": 504,
+     "views": 153782,
+     "likes": 505,
      "comments": 0,
-     "views_per_day": 27189,
+     "views_per_day": 26581,
      "likes_per_100": 0.33
     },
     {
@@ -398,46 +398,33 @@
      "title": "ถ้าพรุ่งนี้คุณไม่อยู่แล้ว คนที่บ้านจะรู้ไหมว่าเงินคุณอยู่ที่ไหน ?",
      "channel_id": "UCL39ePYu3HL1Bkld_Mzew_Q",
      "published_at": "2026-12-23T02:00:03Z",
-     "views": 41412,
-     "likes": 961,
+     "views": 41877,
+     "likes": 975,
      "comments": 8,
-     "views_per_day": 15484,
-     "likes_per_100": 2.32
+     "views_per_day": 14487,
+     "likes_per_100": 2.33
     }
    ],
-   "median_views": 77208,
+   "median_views": 61417,
    "top_title_words": [
     "moneytips",
     "money",
-    "tips",
-    "holiday"
+    "tips"
    ]
   },
   {
    "query": "side hustle",
    "videos": [
     {
-     "id": "-1yFk3AfZgU",
-     "url": "https://youtube.com/shorts/-1yFk3AfZgU",
-     "title": "How You Started a Car Detailing Business With One Spilled Milkshake",
-     "channel_id": "UCKe3cwdfTQ0l0HO7olAFv9A",
-     "published_at": "2026-12-18T20:02:56Z",
-     "views": 1550308,
-     "likes": 19696,
-     "comments": 49,
-     "views_per_day": 223957,
-     "likes_per_100": 1.27
-    },
-    {
      "id": "ifwjVyIG6tg",
      "url": "https://youtube.com/shorts/ifwjVyIG6tg",
      "title": "Making Money By Selling Can",
      "channel_id": "UCE841iNgofG-89E-vqbY2SA",
      "published_at": "2026-12-20T15:15:15Z",
-     "views": 770989,
+     "views": 777202,
      "likes": 0,
      "comments": 122,
-     "views_per_day": 150521,
+     "views_per_day": 145587,
      "likes_per_100": 0.0
     },
     {
@@ -446,10 +433,10 @@
      "title": "Взяла подработку на свою голову... @vera_mama1",
      "channel_id": "UCdThaKt9Ylb7cUGyKkB1w7g",
      "published_at": "2026-12-19T20:30:34Z",
-     "views": 643772,
-     "likes": 9225,
-     "comments": 490,
-     "views_per_day": 109055,
+     "views": 648764,
+     "likes": 9272,
+     "comments": 493,
+     "views_per_day": 106017,
      "likes_per_100": 1.43
     },
     {
@@ -458,10 +445,10 @@
      "title": "Mike Epps reveals his secret 7-Eleven side hustle 😭😂 #mikeepps #comedy #7eleven @deoncole",
      "channel_id": "UCOnsaSYbvdsaipYkNZYyLww",
      "published_at": "2026-12-23T18:19:05Z",
-     "views": 139547,
+     "views": 157444,
      "likes": 0,
-     "comments": 42,
-     "views_per_day": 69967,
+     "comments": 49,
+     "views_per_day": 71218,
      "likes_per_100": 0.0
     },
     {
@@ -470,11 +457,11 @@
      "title": "How much I made this weekend from my side hustles",
      "channel_id": "UC4_aeHO9Et1h3rEpQAtMAPw",
      "published_at": "2026-12-21T01:18:34Z",
-     "views": 327849,
-     "likes": 13893,
-     "comments": 163,
-     "views_per_day": 69708,
-     "likes_per_100": 4.24
+     "views": 331049,
+     "likes": 14018,
+     "comments": 164,
+     "views_per_day": 67294,
+     "likes_per_100": 4.23
     },
     {
      "id": "ULp5QRAs7pg",
@@ -482,23 +469,11 @@
      "title": "CRAZIEST Side Hustle in Financial Audit History",
      "channel_id": "UCLe_q9axMaeTbjN0hy1Z9xA",
      "published_at": "2026-12-19T20:00:16Z",
-     "views": 351654,
-     "likes": 5126,
-     "comments": 202,
-     "views_per_day": 59358,
+     "views": 352139,
+     "likes": 5139,
+     "comments": 203,
+     "views_per_day": 57347,
      "likes_per_100": 1.46
-    },
-    {
-     "id": "b3CM3QXxA2k",
-     "url": "https://youtube.com/shorts/b3CM3QXxA2k",
-     "title": "Don’t let this pass you by #picsartpartner #sidehustle #newyorkcity @Picsart",
-     "channel_id": "UCOY6COLegYtORIlB8Ou5zUA",
-     "published_at": "2026-12-18T20:48:39Z",
-     "views": 315697,
-     "likes": 19289,
-     "comments": 506,
-     "views_per_day": 45815,
-     "likes_per_100": 6.11
     },
     {
      "id": "Z7ZioKvDCJM",
@@ -506,11 +481,11 @@
      "title": "Comment 'LINK' and I will send you the business starter kit. A simple product can become much more a",
      "channel_id": "UCLV3K1nt8xcLsTf1MXALqQA",
      "published_at": "2026-12-22T13:47:55Z",
-     "views": 109288,
-     "likes": 1934,
-     "comments": 168,
-     "views_per_day": 34337,
-     "likes_per_100": 1.77
+     "views": 115728,
+     "likes": 2001,
+     "comments": 171,
+     "views_per_day": 34047,
+     "likes_per_100": 1.73
     },
     {
      "id": "7eEL-2YxGz8",
@@ -518,10 +493,10 @@
      "title": "Never Live On One Income #Shorts",
      "channel_id": "UCMXyiUqI5f4DsxQST4WKo5Q",
      "published_at": "2026-12-22T16:15:30Z",
-     "views": 79297,
+     "views": 79896,
      "likes": 0,
      "comments": 2,
-     "views_per_day": 25743,
+     "views_per_day": 24236,
      "likes_per_100": 0.0
     },
     {
@@ -530,18 +505,40 @@
      "title": "Follow to see how I flip it! #pov #facebookmarketplace #sidehustle #fordranger #truckdeals",
      "channel_id": "UCI1Y_H1PTAnHU0W8RqW4V6A",
      "published_at": "2026-12-21T14:15:11Z",
-     "views": 98799,
-     "likes": 1414,
+     "views": 99724,
+     "likes": 1430,
      "comments": 39,
-     "views_per_day": 23727,
+     "views_per_day": 22767,
      "likes_per_100": 1.43
+    },
+    {
+     "id": "JkteaWkxg0s",
+     "url": "https://youtube.com/shorts/JkteaWkxg0s",
+     "title": "Tonton video ini sampai habis !!! @Picsart #sidehustle #picsartmcp #picsartpartner",
+     "channel_id": "UCVeFzLUoHXOIq939ao3WpoQ",
+     "published_at": "2026-12-19T16:40:26Z",
+     "views": 113042,
+     "likes": 3109,
+     "comments": 315,
+     "views_per_day": 18002,
+     "likes_per_100": 2.75
+    },
+    {
+     "id": "hrxch6XRArA",
+     "url": "https://youtube.com/shorts/hrxch6XRArA",
+     "title": "This might be my biggest adult beverage delivery yet… 🫣 #delivery #shopping #sidehustles #party",
+     "channel_id": "UCE1-t5kUSwVSsvJyqwvunEg",
+     "published_at": "2026-12-20T15:12:08Z",
+     "views": 86113,
+     "likes": 6141,
+     "comments": 65,
+     "views_per_day": 16124,
+     "likes_per_100": 7.13
     }
    ],
-   "median_views": 112044,
+   "median_views": 99724,
    "top_title_words": [
     "side",
-    "business",
-    "one",
     "can",
     "hustle",
     "much",
@@ -557,11 +554,11 @@
      "title": "The Genius Business Model Behind \"No-Cost EMI\"",
      "channel_id": "UC7PpdeYy683snrw6mrm_qwQ",
      "published_at": "2026-12-25T05:23:42Z",
-     "views": 376431,
-     "likes": 6765,
+     "views": 434087,
+     "likes": 7139,
      "comments": 23,
-     "views_per_day": 706349,
-     "likes_per_100": 1.8
+     "views_per_day": 579424,
+     "likes_per_100": 1.64
     },
     {
      "id": "uxm8RIvWmOk",
@@ -569,10 +566,10 @@
      "title": "20 लाख का खाली प्लॉट बना ₹60,000 कमाई का जरिया! 😱 | Unique Business Idea #shorts",
      "channel_id": "UCsFmz7Cg3C2hRS58okpyauA",
      "published_at": "2026-12-21T12:39:44Z",
-     "views": 2192975,
+     "views": 2243826,
      "likes": 0,
      "comments": 9,
-     "views_per_day": 518418,
+     "views_per_day": 504642,
      "likes_per_100": 0.0
     },
     {
@@ -581,10 +578,10 @@
      "title": "Shaadi Photographer 📸 #animation #business #kahani #hindishorts",
      "channel_id": "UCNHPWqvF9ckqEhT3Ne4iW_g",
      "published_at": "2026-12-20T13:57:47Z",
-     "views": 1365797,
-     "likes": 16088,
+     "views": 1369399,
+     "likes": 16123,
      "comments": 18,
-     "views_per_day": 263875,
+     "views_per_day": 253960,
      "likes_per_100": 1.18
     },
     {
@@ -593,11 +590,11 @@
      "title": "६०० रुपयांच्या टपरीपासून ₹३०० कोटींचा प्रवास!#businessstory#marathibusiness#lakshyavedh",
      "channel_id": "UCIl5v4KPxIeby-RtqbQ8wQA",
      "published_at": "2026-12-22T11:30:36Z",
-     "views": 772902,
-     "likes": 28500,
-     "comments": 279,
-     "views_per_day": 235775,
-     "likes_per_100": 3.69
+     "views": 789485,
+     "likes": 28762,
+     "comments": 283,
+     "views_per_day": 225930,
+     "likes_per_100": 3.64
     },
     {
      "id": "btLZ3DSpuBQ",
@@ -605,11 +602,11 @@
      "title": "Low Investment Business Idea 2026 | Waste Cloth Rags Business #Shorts #Openpot2D",
      "channel_id": "UCml3ElTOzgmGRXLfqNmEoUg",
      "published_at": "2026-12-21T04:35:43Z",
-     "views": 936201,
-     "likes": 23265,
+     "views": 958775,
+     "likes": 23622,
      "comments": 17,
-     "views_per_day": 205026,
-     "likes_per_100": 2.49
+     "views_per_day": 200476,
+     "likes_per_100": 2.46
     },
     {
      "id": "wZDA9SVJpRs",
@@ -617,11 +614,23 @@
      "title": "\"If You Win, The Pump Is Yours\" 😳 ₹4.5 Lakh/Month Idea",
      "channel_id": "UCzREv3uWnhEe_73L-ko2Yhg",
      "published_at": "2026-12-20T14:24:12Z",
-     "views": 816553,
-     "likes": 14815,
+     "views": 819982,
+     "likes": 14865,
      "comments": 13,
-     "views_per_day": 158321,
+     "views_per_day": 152588,
      "likes_per_100": 1.81
+    },
+    {
+     "id": "IM2oz8m9sTQ",
+     "url": "https://youtube.com/shorts/IM2oz8m9sTQ",
+     "title": "अमीर आदमी ने भिखारी के साथ व्यापार क्यों शुरू किया ||#motivation #shorts",
+     "channel_id": "UCY_p22CQgxZX6f6M6PZuuFw",
+     "published_at": "2026-12-24T13:30:33Z",
+     "views": 198859,
+     "likes": 0,
+     "comments": 0,
+     "views_per_day": 140926,
+     "likes_per_100": 0.0
     },
     {
      "id": "ToQ-rCKqgoA",
@@ -629,11 +638,11 @@
      "title": "ശ്രീജ - full story❤️",
      "channel_id": "UCry4Ky6kerZzURGwOy53yuQ",
      "published_at": "2026-12-21T11:43:22Z",
-     "views": 505647,
-     "likes": 12454,
+     "views": 509439,
+     "likes": 12495,
      "comments": 430,
-     "views_per_day": 118438,
-     "likes_per_100": 2.46
+     "views_per_day": 113574,
+     "likes_per_100": 2.45
     },
     {
      "id": "wOclJ-cWQvM",
@@ -641,10 +650,10 @@
      "title": "Smart Chaiwala ☕😂 #shorts #business #animation",
      "channel_id": "UCErqZsrmlMOva518zNZMdvQ",
      "published_at": "2026-12-23T03:39:28Z",
-     "views": 210501,
-     "likes": 1037,
+     "views": 211099,
+     "likes": 1041,
      "comments": 5,
-     "views_per_day": 80796,
+     "views_per_day": 74816,
      "likes_per_100": 0.49
     },
     {
@@ -653,26 +662,14 @@
      "title": "രശ്‌മിക ഓർഡർ ചെയ്ത കേക്കിന്റെ വില |Lijimol's Success Story",
      "channel_id": "UCXLRocZAVQ11gPQYYXi6OBw",
      "published_at": "2026-12-21T06:07:53Z",
-     "views": 336790,
-     "likes": 2324,
+     "views": 342866,
+     "likes": 2335,
      "comments": 58,
-     "views_per_day": 74804,
-     "likes_per_100": 0.69
-    },
-    {
-     "id": "8PBlBvH7oM4",
-     "url": "https://youtube.com/shorts/8PBlBvH7oM4",
-     "title": "From ₹19 Crore Debt to a ₹2,800 Crore Brand! 😲🔥#IndiaBusiness #SuccessStory #BusinessMotivation",
-     "channel_id": "UCf1krUKCmBj3vI27EDgXFmg",
-     "published_at": "2026-12-21T10:34:00Z",
-     "views": 265421,
-     "likes": 412,
-     "comments": 1,
-     "views_per_day": 61476,
-     "likes_per_100": 0.16
+     "views_per_day": 72664,
+     "likes_per_100": 0.68
     }
    ],
-   "median_views": 336790,
+   "median_views": 342866,
    "top_title_words": [
     "business",
     "idea",
@@ -688,10 +685,10 @@
      "title": "Biggest Shark Tank Offer By Mark Cuban ($30 Million). #sharktank #business #entrepreneur",
      "channel_id": "UCqwkIXG_HDsPPj9FPYPcU7Q",
      "published_at": "2026-12-21T15:30:30Z",
-     "views": 1425527,
+     "views": 1427674,
      "likes": 0,
      "comments": 190,
-     "views_per_day": 346714,
+     "views_per_day": 329886,
      "likes_per_100": 0.0
     },
     {
@@ -700,11 +697,11 @@
      "title": "Branding ki takat! Pani ki bottle ka tagdabusiness💧💧",
      "channel_id": "UC7NyXJfprZ3VrzLNXjAyW3g",
      "published_at": "2026-12-19T06:37:20Z",
-     "views": 445411,
-     "likes": 7663,
-     "comments": 37,
-     "views_per_day": 68717,
-     "likes_per_100": 1.72
+     "views": 474810,
+     "likes": 7782,
+     "comments": 39,
+     "views_per_day": 70887,
+     "likes_per_100": 1.64
     },
     {
      "id": "uzagtoNe5Ws",
@@ -712,10 +709,10 @@
      "title": "No one can question her professionalism😎|Landman#shorts  #movie #film #funny #tvshow",
      "channel_id": "UCWsiAFdrPfAB7rkeJ6jNHrA",
      "published_at": "2026-12-22T15:49:13Z",
-     "views": 178305,
-     "likes": 3864,
-     "comments": 40,
-     "views_per_day": 57544,
+     "views": 187632,
+     "likes": 4077,
+     "comments": 41,
+     "views_per_day": 56604,
      "likes_per_100": 2.17
     },
     {
@@ -724,11 +721,11 @@
      "title": "THERE IS NO FREE ENERGY #energy #electrical #funny",
      "channel_id": "UCJ0-OtVpF0wOKEqT2Z1HEtA",
      "published_at": "2026-12-23T15:35:59Z",
-     "views": 119745,
-     "likes": 4215,
-     "comments": 219,
-     "views_per_day": 56812,
-     "likes_per_100": 3.52
+     "views": 122993,
+     "likes": 4300,
+     "comments": 221,
+     "views_per_day": 52923,
+     "likes_per_100": 3.5
     },
     {
      "id": "AkJKrL1CmmE",
@@ -736,10 +733,10 @@
      "title": "Shopping for women in 2026…😂😂😂 #shorts #shortvideo #comedy #funny #shopping",
      "channel_id": "UCny2WYmI92BpZvc3pA0aKjg",
      "published_at": "2026-12-22T23:05:08Z",
-     "views": 118537,
-     "likes": 7628,
-     "comments": 364,
-     "views_per_day": 42397,
+     "views": 121249,
+     "likes": 7807,
+     "comments": 366,
+     "views_per_day": 40254,
      "likes_per_100": 6.44
     },
     {
@@ -748,11 +745,23 @@
      "title": "Gen Z is unprepared for the workplace #comedy #jokes #funny",
      "channel_id": "UCQM8a6dHLiZ3kAQcyWQaCSA",
      "published_at": "2026-12-22T21:31:11Z",
-     "views": 89205,
-     "likes": 5773,
-     "comments": 243,
-     "views_per_day": 31178,
-     "likes_per_100": 6.47
+     "views": 92602,
+     "likes": 5913,
+     "comments": 245,
+     "views_per_day": 30091,
+     "likes_per_100": 6.39
+    },
+    {
+     "id": "2hly0zfZ9pA",
+     "url": "https://youtube.com/shorts/2hly0zfZ9pA",
+     "title": "আম্মার আচারের ব্যবসায় বাজিমাত! শূন্য থেকে শুরু #entrepreneur #shorts",
+     "channel_id": "UCqQo6t-kdMxsQ2nW0kIzjrw",
+     "published_at": "2026-12-24T09:19:45Z",
+     "views": 45560,
+     "likes": 274,
+     "comments": 2,
+     "views_per_day": 28740,
+     "likes_per_100": 0.6
     },
     {
      "id": "MbhPYhxZm8o",
@@ -760,10 +769,10 @@
      "title": "This 10 year old knows business better than most adults. #sharktank #business #entrepreneur",
      "channel_id": "UCLNHFV9tP-7CBYwuT75BNeA",
      "published_at": "2026-12-22T15:48:32Z",
-     "views": 86085,
+     "views": 86137,
      "likes": 0,
      "comments": 4,
-     "views_per_day": 27778,
+     "views_per_day": 25981,
      "likes_per_100": 0.0
     },
     {
@@ -772,10 +781,10 @@
      "title": "When you're an introvert but also an entrepreneur.",
      "channel_id": "UCzrTsagimO8Ao2qCRnVPUHA",
      "published_at": "2026-12-19T20:30:27Z",
-     "views": 97161,
+     "views": 97223,
      "likes": 888,
      "comments": 12,
-     "views_per_day": 16458,
+     "views_per_day": 15887,
      "likes_per_100": 0.91
     },
     {
@@ -784,34 +793,19 @@
      "title": "quitting your job two years in advance #comedy #funny #shorts",
      "channel_id": "UCQM8a6dHLiZ3kAQcyWQaCSA",
      "published_at": "2026-12-19T05:30:55Z",
-     "views": 94142,
-     "likes": 5988,
+     "views": 94346,
+     "likes": 6002,
      "comments": 41,
-     "views_per_day": 14421,
+     "views_per_day": 13989,
      "likes_per_100": 6.36
-    },
-    {
-     "id": "F1eDcEiL7RA",
-     "url": "https://youtube.com/shorts/F1eDcEiL7RA",
-     "title": "The Most Successful Startup in Shark Tank History. #sharktank #business #entrepreneur",
-     "channel_id": "UCqwkIXG_HDsPPj9FPYPcU7Q",
-     "published_at": "2026-12-22T15:41:04Z",
-     "views": 41325,
-     "likes": 0,
-     "comments": 7,
-     "views_per_day": 13312,
-     "likes_per_100": 0.0
     }
    ],
-   "median_views": 89768,
+   "median_views": 92602,
    "top_title_words": [
     "entrepreneur",
-    "business",
-    "sharktank",
     "comedy",
-    "tank",
-    "shark",
-    "most"
+    "business",
+    "sharktank"
    ]
   }
  ],
