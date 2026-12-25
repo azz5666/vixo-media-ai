@@ -2,10 +2,12 @@
   "_comment": "Пульт AI-компании. Меняет только владелец (кнопка Actions → Company control или прямая правка). Агенты этот файл не трогают: изменения отслеживает Company guard.",
   "agents": {
     "trend_hunter": true,
+    "creative_manager": true,
     "story_writer": true,
     "producer": true,
     "critic": true,
-    "board": true
+    "board": true,
+    "revenue_scout": true
   },
   "publishing": true,
   "critic": {

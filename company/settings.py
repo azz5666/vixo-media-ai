@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = Path(__file__).resolve().parent / "config.json"
-AGENTS = ("trend_hunter", "story_writer", "producer", "critic", "board")
+AGENTS = ("trend_hunter", "creative_manager", "story_writer", "producer", "critic", "board", "revenue_scout")
 
 
 class ConfigError(ValueError):
