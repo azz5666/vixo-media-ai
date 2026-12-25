@@ -32,3 +32,4 @@
 - 24.12 18:17 (E1, притча): $499 gift… and he only wants the box — собака выбирает пустую коробку, а не робота за $499; в итоге в коробке Стик, собака и даже робот. Урок: Simple things make the happiest gifts.
 - 24.12 23:17 (E1, Stick vs X): The turkey had other plans — индейка выскальзывает, летит и падает в миску собаки; собака делится ножкой.
 - 25.12 13:17 (E1, притча): I'll buy the gift tomorrow — «потом» до 24-го, доставка 3 января, Стик дарит IOU, а друг дарит ему IOU в ответ. Урок: Tomorrow comes faster than you think. Первая серия с stage.cap_fix + stick_logo.
+- 25.12 18:17 (E1, Stick vs X): Untangling Christmas lights — распутывал гирлянду, обмотался, упал, случайно включил и стал ёлкой; звезда падает на кепку.

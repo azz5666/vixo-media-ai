@@ -1,0 +1,60 @@
+{
+  "slug": "tangled_lights",
+  "title": "Untangling Christmas lights be like… 🎄💡 #Shorts",
+  "description": "Every. Single. Year. 👇\nOne knot. One spin. One very bright idea.\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #christmas #christmaslights #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "christmas",
+    "christmas lights",
+    "tangled lights",
+    "untangling",
+    "relatable",
+    "funny",
+    "2d animation",
+    "cartoon",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 9.4,
+  "made": "2026-12-25",
+  "experiment": "E1: Stick vs X (Christmas)",
+  "idea": "Stick vs the tangled lights (E1 'Stick vs X' slot, Board 25.12). Frame 0: Stick mid-struggle, the lights coiling around him (JUST UNTANGLE?!). 5 min earlier: a giant tangled ball; pull one end — tighter (TIGHTER?!); shake — it loops his arm; spin to unwind — it wraps him head to toe; hop, topple (THUD); wriggling, the plug slides into the socket — CLICK: every bulb lights up, he stands glowing like a Christmas tree (...NAILED IT.), a tree-topper star drops onto his cap (I'M THE TREE.). Signature ending: stage.cap_fix + stick_logo.",
+  "research": "Board 25.12 plan: 18:17 'Stick vs the tangled lights'; universal holiday struggle; owner 25.12 signature ending.",
+  "critic": {
+    "total": 84,
+    "passed": true,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 14,
+      "story": 13,
+      "visual": 11,
+      "characters": 8,
+      "pacing": 8,
+      "sound": 9,
+      "errors": 7,
+      "script_match": 9,
+      "duration": 5
+    },
+    "fixes": [
+      "5.2–6.9 с: камера должна вести упавшего Стика. Сдвинуть кадр влево и вниз (или поднять тело примерно на 250 px мира), чтобы голова с лицом была целиком в кадре, не ближе 40 px к левому краю, а лицо было видно (tired → shock).",
+      "6.3–6.4 с: включение показать крупнее: на 0.3 с наехать камерой на вилку и розетку (зум примерно 1.6) или сделать вспышку крупнее, чтобы момент «щёлк» читался на телефоне.",
+      "6.35–9.65 с: тёмно-коричневые лампочки сделать горящими или мигающими (в фазах цвета, без «выключенного» коричневого), иначе они выглядят перегоревшими и спорят с «загорелись все».",
+      "7.3–8.9 с: убрать провис. Добавить событие около 8.0 с: например, гирлянда мигает волной снизу вверх со звуком «блинк», или Стик гордо выпячивает грудь с эффектом. Как вариант, начать cap_fix на 0.4 с раньше.",
+      "0.0–1.0 с: оживить кадр 0: провод в 0–1.0 с должен заметно наматываться (+1 виток), а Стик дёргаться, чтобы за первую секунду было движение, а не одна поза.",
+      "Музыка: либо начать музыкальную подложку с 0.0 с (тихо, под стинг), либо исправить в cue-manifest старт музыки на 1.0 с, чтобы манифест совпадал со звуком."
+    ],
+    "summary": "Сильный ролик: кадр 0 крупный, с конфликтом и подписью, сюжет «распутать → обмотался → упал → случайно включил → сияет» понятен без звука, кепка на месте во всех кадрах, концовка stage.cap_fix с подмигиванием (около 8.9–9.6 с) и stick_logo (9.05 с) читаются. Главный дефект: на 5.4–6.6 с голова уезжает за левый край кадра, лица не видно, а верхние две трети кадра пустые. Слабее: часть лампочек после включения остаётся тёмно-коричневой, похожей на перегоревшие, и на 7.3–8.9 с почти статичная поза."
+  },
+  "producer": {
+    "score": 6.6,
+    "rounds": 1,
+    "passed": true,
+    "stop_scroll": 6,
+    "twist_understood": "Trying to untangle the lights, he wraps himself up, accidentally plugs them in and becomes the Christmas tree.",
+    "notes": "Один круг; одна доработка без повторной проверки: кадр 0 крупнее и обмотан сильнее; при падении лицо в кадре (камера ведёт лежащего Стика, розетка рядом); все лампочки горят без «перегоревших»; новый финальный бит — звезда-верхушка падает на кепку (I'M THE TREE.), подпись SPIN IT? в середине; концовка stage.cap_fix + stick_logo."
+  },
+  "published_by_rule": "always_publish"
+}

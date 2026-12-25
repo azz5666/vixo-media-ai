@@ -143,3 +143,8 @@
 {"agent": "producer", "episode": "gift_tomorrow", "event": "step", "note": "", "round": 1, "slot": "2026-12-25T13", "ts": "2026-12-25T13:27:50Z"}
 {"agent": "company", "episodes": ["gift_tomorrow"], "event": "cycle_finish", "ok": true, "slot": "2026-12-25T13", "steps": 1, "summary": "gift_tomorrow published (producer 6.0, critic 70, one revision; first cap_fix ending; publish runner was slow on apt ~20 min)", "ts": "2026-12-25T13:47:19Z"}
 {"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-25T18:11:09Z", "videos": 60}
+{"agent": "company", "event": "cycle_start", "slot": "2026-12-25T18", "ts": "2026-12-25T18:21:59Z"}
+{"agent": "story_writer", "episode": "tangled_lights", "event": "script_ok", "ts": "2026-12-25T18:24:18Z"}
+{"agent": "story_writer", "episode": "tangled_lights", "event": "script_ok", "ts": "2026-12-25T18:27:08Z"}
+{"agent": "critic", "episode": "tangled_lights", "event": "verdict", "passed": true, "round": 1, "total": 84, "ts": "2026-12-25T18:27:09Z"}
+{"agent": "producer", "episode": "tangled_lights", "event": "step", "note": "", "round": 1, "slot": "2026-12-25T18", "ts": "2026-12-25T18:27:09Z"}
