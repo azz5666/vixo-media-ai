@@ -182,11 +182,38 @@ CAP_RED, CAP_DARK = '#e53935', '#c62828'
 def draw_cap(p, s):
     """Фирменная красная кепка Стика козырьком назад (владелец 23.12). Включается s['cap'] = True."""
     hx, hy = s['head']
+    hy -= s.get('cap_lift', 0.)
     f = s.get('facing', 1)
     p.path([('M', hx-37, hy-6), ('Q', hx-36, hy-44, hx, hy-44), ('Q', hx+36, hy-44, hx+37, hy-6), ('L', hx-37, hy-6)],
            CAP_RED, stroke=INK, width=2)
     p.poly([(hx-37*f, hy-12), (hx-66*f, hy-4), (hx-64*f, hy+2), (hx-35*f, hy-4)], CAP_DARK, stroke=INK, width=2)
     p.ellipse((hx-5, hy-48, hx+5, hy-40), CAP_DARK)
+
+
+def cap_fix(s, t, at, dur=.7):
+    """Фирменная концовка (владелец 25.12): Стик берётся за кепку, чуть приподнимает и поправляет, затем
+    подмигивает. Вызывать на готовом состоянии героя: s = cap_fix(s, t, T_END). Звук — sound.stick_logo() в at+.25."""
+    u = (t-at)/dur
+    if u < 0:
+        return s
+    s = dict(s)
+    s['cap'] = True
+    hx, hy = s['head']
+    f = s.get('facing', 1)
+    sx, sy = s['shoulder']
+    reach = min(1., u/.3) if u < 1 else max(0., 1-(u-1)/.25)
+    reach = reach*reach*(3-2*reach)
+    tx, ty = hx-62*f, hy-6   # козырёк сзади
+    hand = (s['hand'][0]+(tx-s['hand'][0])*reach, s['hand'][1]+(ty-s['hand'][1])*reach)
+    elbow_t = (sx-52*f, sy-6)
+    s['elbow'] = (s['elbow'][0]+(elbow_t[0]-s['elbow'][0])*reach, s['elbow'][1]+(elbow_t[1]-s['elbow'][1])*reach)
+    s['hand'] = hand
+    s['cap_hand'] = reach > .5
+    if .3 <= u < .7:  # приподнял и опустил
+        s['cap_lift'] = 7*math.sin(math.pi*(u-.3)/.4)
+    if u >= .45:
+        s['expr'] = 'wink'
+    return s
 
 
 def draw_actor(im, s, zoom, off, halo=(246, 240, 222), strength=.7, costume=None, face=True):
@@ -199,6 +226,9 @@ def draw_actor(im, s, zoom, off, halo=(246, 240, 222), strength=.7, costume=None
         draw_face(lp, s)
     if s.get('cap'):
         draw_cap(lp, s)
+        if s.get('cap_hand'):  # рука поверх козырька, когда Стик поправляет кепку
+            x, y = s['hand']
+            lp.ellipse((x-8, y-8, x+8, y+8), CORE, stroke='#d9d4c6', width=1)
     box = layer.getbbox()
     if not box:
         return

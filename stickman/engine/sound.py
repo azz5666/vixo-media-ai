@@ -277,3 +277,20 @@ def lufs(path):
 
 if __name__ == '__main__':
     main()
+
+
+def stick_logo():
+    """Фирменный звук канала One Minute Stick (~0.8 с, владелец 25.12): щелчок козырька, свист,
+    две ноты вверх и «дзынь». Ставить на подмигивание в концовке: add(fx, stick_logo(), T, .5, 0, 'logo', 'foley')."""
+    out = np.zeros(int(SR*.85))
+
+    def put(x, at, g):
+        i = int(at*SR)
+        n = min(len(x), len(out)-i)
+        out[i:i+n] += x[:n]*g
+    put(click_metal(.04, 2400), 0, .5)
+    put(whoosh(.18, 600, 3000), .02, .3)
+    put(pluck(midi(76), .35), .12, .6)
+    put(pluck(midi(83), .55), .24, .65)
+    put(bell_ring(.55, 1975), .30, .22)
+    return fade(out)
