@@ -149,3 +149,4 @@
 {"agent": "critic", "episode": "tangled_lights", "event": "verdict", "passed": true, "round": 1, "total": 84, "ts": "2026-12-25T18:27:09Z"}
 {"agent": "producer", "episode": "tangled_lights", "event": "step", "note": "", "round": 1, "slot": "2026-12-25T18", "ts": "2026-12-25T18:27:09Z"}
 {"agent": "company", "episodes": ["tangled_lights"], "event": "cycle_finish", "ok": true, "slot": "2026-12-25T18", "steps": 1, "summary": "tangled_lights published (producer 6.6, critic 84). First publish build failed on audio (whoosh band order); fixed in 8c6d275, published via manual workflow_dispatch by the parent session. Lesson: after a fix to a pushed episode, dispatch stickman-publish with episode=<slug>.", "ts": "2026-12-25T18:51:24Z"}
+{"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-25T23:22:32Z", "videos": 60}
