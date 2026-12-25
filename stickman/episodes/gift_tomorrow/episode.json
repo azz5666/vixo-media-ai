@@ -1,0 +1,62 @@
+{
+  "slug": "gift_tomorrow",
+  "title": "\"I'll buy the gift tomorrow…\" 🎁😬 #Shorts",
+  "description": "Be honest — who did this? 👇\nDec 20: later. Dec 21: later. Dec 24: delivery Jan 3.\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #christmas #procrastination #gift #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "christmas",
+    "christmas gift",
+    "procrastination",
+    "last minute",
+    "IOU",
+    "parable",
+    "relatable",
+    "funny",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 10.5,
+  "made": "2026-12-25",
+  "lesson": "Tomorrow comes faster than you think.",
+  "experiment": "E1: parable (Christmas)",
+  "idea": "Christmas parable (E1 parable slot, Board 25.12 'I'll buy gifts tomorrow…'). Frame 0: Christmas morning, Stick hands his friend a sticky note IOU (NO GIFT?!). 5 days earlier: Dec 20–23 on the couch, the phone pings BUY GIFTS!, he swipes LATER, the snack pile grows; Dec 24 the laptop says DELIVERY: JAN 3 (JAN 3?!); Dec 25 he hands over the IOU — his friend hands him a box with an IOU too (...SAME.); they laugh. TOMORROW COMES FAST. Signature ending: stage.cap_fix + stick_logo.",
+  "research": "Board 25.12 plan; universal last-minute-gift guilt; US touch (delivery date); owner 25.12 signature ending.",
+  "critic": {
+    "total": 70,
+    "passed": false,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 12,
+      "story": 9,
+      "visual": 10,
+      "characters": 7,
+      "pacing": 7,
+      "sound": 7,
+      "errors": 6,
+      "script_match": 7,
+      "duration": 5
+    },
+    "fixes": [
+      "7.6–8.2 s: show a SECOND IOU as a separate object. The friend opens the box and pulls out his own IOU (different colour, e.g. pale green, with a 'pop'), while Stick's yellow IOU stays in his hand. Then they hold both up side by side at 8.2–8.75.",
+      "1.0–4.6 s: start the flashback at DEC 20 (not 19). Replace the coloured 'pile of wrapping' with an obvious pile of junk/pizza boxes, or remove it, so it doesn't read as gifts bought.",
+      "2.5–4.6 s: add a calendar-flip sound and a reminder ping on each day 21/22/23. Escalate the gag on each day (louder alarm, bigger phone, Stick lying down further) instead of repeating the same pose.",
+      "3.0 s: the BUY GIFTS! pop-up overlaps the calendar. Move it to the left of Stick's head (≈ x 60–200, y 260). 4.0 s: remove the doubled 23 page mid-flip. 4.5 s: shift the DEC 24 calendar 60 px left so it's fully in frame.",
+      "0.0–1.0 and 6.0–10.05 s: move the door calendar 120 px right/up so it doesn't sit right behind Stick's head and the 25 is visible in frame 0. Move the door wreath away from the friend's shoulder (≥ 60 px) so the scarf reads on its own.",
+      "8.75–9.5 s: shift TOMORROW COMES FAST. left/shrink it so there's ≥ 40 px from the right edge, and keep it up until the end of the cap_fix (to 10.05). Add the hidden seashell on the floor at the bottom left in the room scenes (as in previous episodes)."
+    ],
+    "summary": "Strong cold open (NO GIFT?! + IOU + sting at 0.0) and a correct signature ending: the cap_fix pose at 9.5–10.05 s with a wink and stick_logo at 9.55 s. The twist doesn't read, though. Only one IOU note is ever on screen, so without sound a viewer won't see that the friend also gave an IOU. The middle section (2.5–4.6 s) is the same sofa pose with no sound, and there are several overlaps and edge crops."
+  },
+  "producer": {
+    "score": 6.0,
+    "rounds": 1,
+    "passed": true,
+    "stop_scroll": 5,
+    "lesson_understood": "He kept saying later, ran out of time and gave an IOU — and so did his friend.",
+    "notes": "Один круг; одна доработка без повторной проверки (always_publish): кадр 0 крупнее, друг расстроен; отсчёт с 20 декабря; второй IOU — отдельный зелёный стикер, первый остаётся у друга, оба видны рядом; гора упаковок заменена коробками от пиццы; мысль-подпись держится до конца, концовка stage.cap_fix + stick_logo."
+  },
+  "published_by_rule": "always_publish"
+}
