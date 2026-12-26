@@ -159,3 +159,7 @@
 {"agent": "company", "episodes": ["big_box"], "event": "cycle_finish", "ok": true, "slot": "2026-12-25T23", "steps": 1, "summary": "big_box published (producer 5.8, critic 71, one revision; Part 2 of the_box per Creative Manager brief); board 2026-12-26 + Revenue Scout held", "ts": "2026-12-25T23:32:27Z"}
 {"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-26T04:50:11Z", "videos": 60}
 {"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-26T07:06:36Z", "videos": 60}
+{"agent": "company", "event": "cycle_start", "slot": "2026-12-26T13", "ts": "2026-12-26T13:22:22Z"}
+{"agent": "story_writer", "episode": "find_the_dog", "event": "script_ok", "ts": "2026-12-26T13:25:20Z"}
+{"agent": "critic", "episode": "find_the_dog", "event": "verdict", "passed": true, "round": 1, "total": 81, "ts": "2026-12-26T13:28:22Z"}
+{"agent": "producer", "episode": "find_the_dog", "event": "step", "note": "", "round": 1, "slot": "2026-12-26T13", "ts": "2026-12-26T13:28:22Z"}

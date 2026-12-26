@@ -1,0 +1,60 @@
+{
+  "slug": "find_the_dog",
+  "title": "Find the dog in 3 seconds 🐶⏱️ #Shorts",
+  "description": "Can you find the dog in 3 seconds? 👀\nComment how fast you found it! 👇\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #findthedog #puzzle #challenge #dog #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "find the dog",
+    "puzzle",
+    "brain teaser",
+    "can you find it",
+    "challenge",
+    "dog",
+    "funny",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 8.8,
+  "made": "2026-12-26",
+  "rubric": "mini-game",
+  "idea": "Mini-game (owner rubric 26.12, Creative Manager brief 26.12T13): FIND THE DOG with a 3-2-1 timer over a living room full of brown things; the dog is curled on the sofa like one more cushion (ear, black nose, tail tip). Stick searches with a magnifier in the wrong places. TIME'S UP → zoom, red circle: HERE! — the dog opens an eye. Twist: Stick plops down on the sofa right on the dog; both jump (...OOPS.). DID YOU FIND IT? Signature ending: stage.cap_fix + stick_logo.",
+  "research": "Owner 26.12: daily mini-game rubric; brief: the dog is the channel's most liked recurring character; puzzle videos drive rewatches and comments.",
+  "critic": {
+    "total": 81,
+    "passed": true,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 13,
+      "story": 12,
+      "visual": 11,
+      "characters": 9,
+      "pacing": 8,
+      "sound": 8,
+      "errors": 7,
+      "script_match": 8,
+      "duration": 5
+    },
+    "fixes": [
+      "0.0–3.0 s: move Stick right by about 60–80 px (world 540) so his whole head and face are in frame, with the magnifier clearly pointing at the left cushion (searching «in the wrong place»).",
+      "5.8–6.4 s: make it a real sit: bend his knees and put his pelvis on the dog-cushion, then have the dog pop up from under him (jump about 40 px, eyes wide, yip at 5.95), and Stick jumps too (shock).",
+      "5.9–6.3 s: shrink the impact star by about 40% and move it off the dog, to the side and above the contact point, so the dog stays visible.",
+      "about 6.0 s: draw the wall clock behind Stick (lower its layer) so it doesn't cover his raised hand.",
+      "6.6–8.1 s: fill the sag. Stick looks at the dog and back at the viewer, points at it under DID YOU FIND IT?, with a whoosh/step on each move, so the effects track isn't silent before the logo.",
+      "8.4–8.8 s: after the cap_fix + wink, pull the camera back to the frame 0 wide shot of the room (dog among the cushions) so the loop takes you back into the question."
+    ],
+    "summary": "The mini-game works: FIND THE DOG! and the 3-2-1 timer are on screen from 0.0 s with a sting and ticks, the puzzle runs 3 s, and the answer is honest (the dog-cushion with its ear, nose and eye can be found on a phone). The twist, Stick sitting on the dog, is not readable. Stick never really sits, the dog doesn't jump and the impact star covers the dog. Stick is cut in half at the left edge for the whole puzzle, and the ending from 6.6 to 8.1 s is static and silent before the cap_fix and wink."
+  },
+  "producer": {
+    "score": 6.2,
+    "rounds": 1,
+    "passed": true,
+    "stop_scroll": 6.5,
+    "puzzle_fair": "Fair: ear, black nose and tail tip findable at phone size; decoys added after review.",
+    "notes": "Один круг; одна доработка без повторной проверки: Стик правее и целиком в кадре, больше обманок (коричневая сумка, плюшевый зверь с ушами, подушка с тёмным пятном), ухо пса менее контрастное, ухо дёргается в ответе, зум к ответу сразу после TIME'S UP, поворот читается — Стик садится на пса, пёс выскакивает с YIPE!, вспышка не закрывает пса, часы перенесены."
+  },
+  "published_by_rule": "always_publish"
+}
