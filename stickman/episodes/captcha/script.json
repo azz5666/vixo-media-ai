@@ -1,0 +1,60 @@
+{
+  "title": "When the captcha says you're a robot 🤖😤 #Shorts",
+  "format": "stick_vs",
+  "standard": 2,
+  "idea": "Stick inside a giant captcha fails every test, is declared a robot, and the dog passes with one paw.",
+  "message": "The internet trusts the dog more.",
+  "cold_open": "Кадр 0 — последствие: крупно Стик в шоке под мигающим баннером ROBOT DETECTED. Подпись: I'M NOT A ROBOT!",
+  "loop": "Финал — та же капча и тот же чекбокс, теперь с галочкой; последний кадр с интерфейсом ведёт обратно к баннеру ROBOT DETECTED в кадре 0.",
+  "trend_ref": "Рубрика владельца 26.12 «Стик внутри интернета»; бриф креативного директора 26.12T18.",
+  "duration": 10.5,
+  "continuity": "Стик в красной кепке козырьком назад, пёс из the_box. Без реальных логотипов. Ракушка на полу. Голос — только звуки без слов. Концовка — stage.cap_fix + sound.stick_logo.",
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 1.0,
+      "action": "Крупно: Стик в шоке, баннер ROBOT DETECTED.",
+      "emotion": "возмущение",
+      "dialogue": "Caption: I'M NOT A ROBOT!",
+      "visual": "Мигающий красный баннер, плитки с его лицом.",
+      "sound": "Удар, сирена, вздох."
+    },
+    {
+      "start": 1.0,
+      "end": 3.7,
+      "action": "Минуту назад: внутри браузера Стик бьёт по гигантскому чекбоксу; спиннер; сетка со светофорами — он жмёт плитки.",
+      "emotion": "уверенность",
+      "dialogue": "Caption: 1 MIN EARLIER",
+      "visual": "Окно браузера, чекбокс, сетка 3×3.",
+      "sound": "Бум, бипы, клики."
+    },
+    {
+      "start": 3.7,
+      "end": 5.7,
+      "action": "TRY AGAIN; велосипеды — жмёт всё подряд; снова TRY AGAIN.",
+      "emotion": "злость",
+      "dialogue": "",
+      "visual": "Красная плашка с тряской, линии скорости.",
+      "sound": "Ошибки, частые клики, рык."
+    },
+    {
+      "start": 5.7,
+      "end": 7.2,
+      "action": "«Select all squares with A ROBOT» — на плитках его лицо; ROBOT DETECTED.",
+      "emotion": "шок",
+      "dialogue": "Caption: ...WAIT.",
+      "visual": "Суперкрупно, баннер.",
+      "sound": "«хм?», сирена."
+    },
+    {
+      "start": 7.2,
+      "end": 10.5,
+      "action": "Пёс кладёт лапу на чекбокс (крупная вставка) — VERIFIED HUMAN; крупно ошарашенный Стик; вопрос зрителю; фирменная концовка.",
+      "emotion": "поражение → ухмылка",
+      "dialogue": "Caption: ...GOOD BOY. / HOW MANY DID YOU FAIL TODAY?",
+      "visual": "Зелёная галочка, конфетти, cap_fix.",
+      "sound": "Гав, клик, перезвон, stick_logo."
+    }
+  ],
+  "next_hook": "Stick inside the internet #2: реклама «Skip in 5»."
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "captcha",
+  "title": "When the captcha says you're a robot 🤖😤 #Shorts",
+  "description": "How many captchas did YOU fail today? 👇\nTraffic lights. Bicycles. …Yourself?\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #captcha #imnotarobot #internet #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "captcha",
+    "i'm not a robot",
+    "internet",
+    "select all squares",
+    "relatable",
+    "funny",
+    "dog",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 10.5,
+  "made": "2026-12-26",
+  "rubric": "stick inside the internet",
+  "idea": "Stick inside the internet #1 (owner rubric 26.12, Creative Manager brief 26.12T18). Frame 0: Stick in shock under a flashing ROBOT DETECTED banner (I'M NOT A ROBOT!). 1 min earlier: inside a giant browser window he slams the door-sized 'I'm not a robot' checkbox; traffic lights — TRY AGAIN; bicycles, frantic tapping — TRY AGAIN; 'Select all squares with A ROBOT' — every tile shows his own face (...WAIT.) — ROBOT DETECTED. The dog puts a paw on the checkbox: VERIFIED HUMAN (...GOOD BOY.). No real logos or service names. Revision: banners in screen space, TRY AGAIN above Stick, paw insert on the checkbox, dumbfounded close-up, 'HOW MANY DID YOU FAIL TODAY?', shell by his feet. Signature ending: stage.cap_fix + stick_logo.",
+  "research": "Owner rubric 26.12; universal captcha frustration; the dog is the channel's favourite recurring character.",
+  "critic": {
+    "total": 75,
+    "passed": true,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 11,
+      "story": 12,
+      "visual": 10,
+      "characters": 8,
+      "pacing": 9,
+      "sound": 9,
+      "errors": 6,
+      "script_match": 8,
+      "duration": 2
+    },
+    "fixes": [
+      "3.7–4.2 с и 5.25–5.7 с: голова Стика закрывает «TRY AGAIN.» — поднять плашку над сеткой (y≈180–240 в мире 540×960) или сдвинуть Стика вбок от неё, чтобы надпись читалась целиком; тряску оставить.",
+      "0.0–1.0 с и 7.0–7.4 с: баннер ROBOT DETECTED X обрезан слева, 7.9–9.75 с: VERIFIED HUMAN обрезан слева — центрировать баннеры по ширине кадра с полями ≥30 px с каждой стороны (уменьшить шрифт или ширину), убрать конфетти с текста баннера на 7.9 с.",
+      "0.0–1.0 с: подпись I'M NOT A ROBOT! лежит на кепке и лбу — поднять подпись на ~60 px (над головой, в зону y≈60–150) и приблизить лицо Стика (зум ≥1.5), чтобы глаза и рот были крупно над баннером.",
+      "1.5–5.7 с: Стик мелкий на фоне капчи — поднять зум камеры до ≥1.3 на героя (или увеличить Стика относительно окна), добавить тёмный контур/тень телу, чтобы белое тело не сливалось с белым интерфейсом.",
+      "Весь ролик: добавить ракушку (например, на полу у ног Стика на 1.0–3.7 с или в углу финального кадра 8.0–9.75 с) — она требуется по continuity.",
+      "Длительность: довести до 10.5–11 с — например, удержать финальную галочку и реакцию Стика на 8.0–8.5 с ещё на ~0.5–0.8 с перед cap_fix и показать лапу пса на чекбоксе крупнее (7.5–7.9 с); крайние элементы (лапа пса, правый чекбокс) держать внутри кадра."
+    ],
+    "summary": "Сильная узнаваемая идея по рубрике «Стик внутри интернета»: интерфейс капчи без реальных логотипов, ясная цепочка hook → провал → поворот с псом → cap_fix + wink, звук по всем действиям. Ролик тянут вниз ошибки читаемости: голова Стика закрывает «TRY AGAIN», баннеры ROBOT DETECTED и VERIFIED HUMAN обрезаны краем кадра, подпись в кадре 0 лежит на кепке. Стик мелкий в средних сценах, нет ракушки, длительность 9.75 с — меньше окна рубрики 10–15 с."
+  },
+  "producer": {
+    "score": 6.4,
+    "rounds": 1,
+    "passed": true,
+    "stop_scroll": 6,
+    "notes": "Один круг; одна доработка без повторной проверки: баннеры ROBOT DETECTED / VERIFIED HUMAN в экранных координатах и целиком в кадре, векторная галочка, TRY AGAIN над Стиком с поп-анимацией (второй крупнее, окно краснеет), вставка с лапой пса на чекбоксе, крупный план ошарашенного Стика вместо улыбки, вопрос HOW MANY DID YOU FAIL TODAY?, кадр 0 крупнее, пёс в кадре, ракушка у ног, 10.5 с."
+  },
+  "published_by_rule": "always_publish"
+}
