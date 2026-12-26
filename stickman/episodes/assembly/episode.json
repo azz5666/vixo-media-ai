@@ -1,0 +1,61 @@
+{
+  "slug": "assembly",
+  "title": "Stick vs the flat-pack shelf — 1 screw left?! 🔩 #Shorts",
+  "description": "Where does the extra screw go? 👇\nInstructions: 3 easy steps. Me: …\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #diy #furniture #relatable #funny #extrascrew",
+  "tags": [
+    "stickman",
+    "animation",
+    "flat pack",
+    "furniture assembly",
+    "extra screw",
+    "instructions",
+    "diy fail",
+    "relatable",
+    "funny",
+    "dog",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 9.75,
+  "made": "2026-12-26",
+  "idea": "Stick vs the flat-pack shelf (Board 27.12 decision 2: repeat of the tangled_lights outlier formula + one new variable, split-screen; Creative Manager brief 26.12T23). Frame 0: Stick stares at one golden screw while the shelf behind him folds flat (1 SCREW LEFT?!). 1 hour earlier, split-screen INSTRUCTIONS / ME: a board upside down, the hammer hits his thumb (OW!), a crooked shelf (DONE!). One screw is left on the floor (+1?); he shrugs and puts it on top — the shelf folds flat, the screw bounces back into his hand. The dog sits in the empty shelf box and wags. Revision after one review round (critic 74, producer 6.4). Signature ending: stage.cap_fix + stick_logo.",
+  "research": "Board 27.12: tangled_lights is the channel's first outlier (2,960 views, 2.13x baseline) — struggle with an object that gets worse each try; post-Christmas week, universal 'extra screw' experience.",
+  "critic": {
+    "total": 74,
+    "passed": false,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 10,
+      "story": 11,
+      "visual": 10,
+      "characters": 8,
+      "pacing": 7,
+      "sound": 8,
+      "errors": 7,
+      "script_match": 8,
+      "duration": 5
+    },
+    "fixes": [
+      "0.0–0.8 с (кадр 0): отодвинуть камеру или сместить полку, чтобы за плечом Стика читалась целая полка в наклоне 20–30° с линиями движения и пылью; голову увеличить до ≥40% высоты (зум ~1.8 на лицо и винт); на 0.4 с (грохот) — shake + impact (белая вспышка/кольцо) по punch.py, чтобы первый удар был виден в пределах 0.5 с.",
+      "2.4–3.0 с: молоток должен бить по пальцу левой руки на доске, а не по лицу; на 2.6 с — squash кисти, вспышка impact, «OW!» крупнее (×2, жёлтый #ffc531 с чернильной обводкой #23232b) у пальца с поп-анимацией; лицо Стика — shock/stretch.",
+      "1.0–4.2 с split-screen: ширину колонок сделать 40/60 в пользу «ME» или поднять зум на Стика, чтобы он занимал ≥60% высоты; убрать клиппинг козырька разделителем (сдвинуть Стика на 40–60 px вправо); в пустом низе колонки INSTRUCTIONS поставить крупную картинку готовой полки и «3 EASY STEPS».",
+      "4.5–5.2 с: заменить суперкрупный план ног на макро винта (винт на ¼ экрана, блик) и затем крупно лицо Стика с «hm?» (смена крупности без обрезанной головы); убрать позу с переломленным туловищем; «+1?» сделать крупнее и жёлтым на тёмной плашке.",
+      "5.6–7.3 с: сжать на ~0.5 с и снять повтор двух одинаковых средних планов: пожатие плечами крупно (лицо smug), укладка винта — средний план с наездом на винт на полке.",
+      "7.35–8.0 с: растянуть складывание полки до ≥0.6 с с промежуточными фазами (шатание → наклон → складывание), на 7.6 с squash полки + shake + impact + speed_lines; в кадре держать всю полку целиком (сейчас обломки за правым краем); показать отскок винта в руку дугой.",
+      "8.8–9.75 с (петля): финальный кадр сделать тем же крупным планом, что кадр 0 (лицо + винт у носа + полка за плечом), чтобы склейка в кадр 0 была бесшовной; на время cap_fix переложить винт в другую руку, чтобы он не перекрывал козырёк.",
+      "Звук: поднять room tone на 4–6 дБ, чтобы не было «пустых» мест в 4.0–4.2 и 5.0–5.4 с; добавить низкий thump под удар молотка (2.6 с) и под падение полки (7.6 с)."
+    ],
+    "summary": "Идея сильная и узнаваемая (лишний винт, split-screen «INSTRUCTIONS / ME», пёс в коробке, полку валит винт), все фирменные элементы на месте: кепка козырьком назад, ракушка, cap_fix с подмигиванием и stick_logo. Слабые места: в кадре 0 полка почти не видна, суперкрупный план 4.5–5.2 с режет голову и показывает неестественную позу, сам момент складывания полки (7.5–7.85 с) проскакивает, а финальный кадр — средний план, поэтому петля в кадр 0 не замыкается. До порога 75 не хватает одного балла."
+  },
+  "producer": {
+    "score": 6.4,
+    "rounds": 1,
+    "passed": false,
+    "stop_scroll": 6.5,
+    "notes": "Один круг; одна доработка без повторной проверки: кадр 0 шире — полка складывается за Стиком (к нему), stretch + shake + impact в 0.4 с; винт не лежит на полу во время split-screen; OW! и +1? крупные жёлтые с обводкой; крупный план винта вместе с головой; наезд камеры на винт перед падением, падение медленнее; финал — Стик, сложенная полка и пёс в одном кадре (петля к кадру 0); рука с винтом опущена перед cap_fix; громче фон комнаты."
+  },
+  "published_by_rule": "always_publish"
+}
