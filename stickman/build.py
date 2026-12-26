@@ -73,7 +73,7 @@ def _render_range(args):
     return str(out)
 
 
-def render_picture(slug: str, ep, out: Path, width: int = 1080, workers: int = 0) -> Path:
+def render_picture(slug: str, ep, out: Path, width: int = 1440, workers: int = 0) -> Path:
     fps = int(ep.FPS)
     n = int(round(fps*ep.DURATION))
     workers = workers or max(1, min(8, os.cpu_count() or 1))
@@ -126,7 +126,7 @@ def board(slug: str, ep, out: Path, count: int = 18) -> Path:
     return out
 
 
-def build(slug: str, out_dir: Path, width: int = 1080) -> dict:
+def build(slug: str, out_dir: Path, width: int = 1440) -> dict:
     meta = load_meta(slug)
     ep = load_episode(slug)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -168,7 +168,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog='python -m stickman.build')
     ap.add_argument('slug')
     ap.add_argument('--out', default='data/output/stickman')
-    ap.add_argument('--width', type=int, default=1080)
+    ap.add_argument("--width", type=int, default=1440)
     ap.add_argument('--board', action='store_true', help='только раскадровка (jpg), без видео')
     a = ap.parse_args(argv)
     out = Path(a.out)
