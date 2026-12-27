@@ -1,0 +1,60 @@
+{
+  "title": "When you can't find the TV remote 😤 Find it in 3 seconds! #Shorts",
+  "format": "stick_vs",
+  "standard": 2,
+  "idea": "Mini-game around a shared pain: the TV remote is lost again. Find it in 3 seconds among dark decoys; Stick finds it by sitting on it.",
+  "message": "The remote is always where you already looked.",
+  "cold_open": "Кадр 0 — боль названа: WHEN YOU LOSE THE REMOTE... FIND IT IN 3! и таймер 3 с тиканьем; Стик в злости швыряет подушку прямо в камеру.",
+  "loop": "Финал — Стик сидит с пультом, а под подписью DID YOU FIND IT? хочется пересмотреть загадку и найти пульт самому.",
+  "trend_ref": "Главный фильтр владельца 27.12 (общая боль); рубрика «мини-игра» 26.12; бриф креативного директора 27.12T13.",
+  "duration": 8.9,
+  "continuity": "Стик в красной кепке козырьком назад; пёс спит у дивана и просыпается от телевизора; ракушка на полу. Голос — только звуки без слов. Без брендов. Концовка — stage.cap_fix + sound.stick_logo.",
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 1.0,
+      "action": "Вопрос FIND THE REMOTE! и таймер 3; Стик отшвыривает подушку и ищет с лупой.",
+      "emotion": "злость",
+      "dialogue": "Caption: WHEN YOU LOSE THE REMOTE... FIND IT IN 3!",
+      "visual": "Общий план гостиной, миска попкорна на переднем плане.",
+      "sound": "Удар, тиканье, ворчание."
+    },
+    {
+      "start": 1.0,
+      "end": 3.0,
+      "action": "Таймер 2-1: Стик ищет не там.",
+      "emotion": "недоумение",
+      "dialogue": "",
+      "visual": "Обманки: телефон, книга, геймпад, шоколадка.",
+      "sound": "Тиканье, «хм»."
+    },
+    {
+      "start": 3.0,
+      "end": 5.1,
+      "action": "TIME'S UP; наезд — пульт торчит между подушками, красный круг.",
+      "emotion": "шок",
+      "dialogue": "Caption: TIME'S UP! / HERE!",
+      "visual": "Суперкрупно пульт с красной кнопкой.",
+      "sound": "Зуммер, «динь»."
+    },
+    {
+      "start": 5.1,
+      "end": 6.9,
+      "action": "Стик плюхается на диван прямо на пульт — телевизор включается; достаёт пульт из-под себя.",
+      "emotion": "усталость → шок",
+      "dialogue": "Caption: ...FOUND IT.",
+      "visual": "CLICK! у телевизора, пёс просыпается.",
+      "sound": "Плюх, щелчок, включение ТВ, вскрик."
+    },
+    {
+      "start": 6.9,
+      "end": 8.9,
+      "action": "DID YOU FIND IT?; фирменная концовка.",
+      "emotion": "смирение",
+      "dialogue": "Caption: DID YOU FIND IT?",
+      "visual": "Стик с пультом, cap_fix.",
+      "sound": "Джингл ТВ, stick_logo."
+    }
+  ],
+  "next_hook": "Мини-игра: «Spot what changed» в той же гостиной."
+}

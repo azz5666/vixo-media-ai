@@ -1,0 +1,66 @@
+{
+  "slug": "lost_remote",
+  "title": "When you can't find the TV remote 😤 Find it in 3 seconds! #Shorts",
+  "description": "Comment how fast you found it! 👇\nIt's ALWAYS where you already looked.\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #findit #puzzle #tvremote #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "find it",
+    "puzzle",
+    "mini game",
+    "tv remote",
+    "lost remote",
+    "relatable",
+    "funny",
+    "dog",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 8.9,
+  "made": "2026-12-27",
+  "rubric": "mini-game",
+  "idea": "Mini-game around a shared pain (owner main idea filter 27.12; Creative Manager brief 27.12T13): FIND THE REMOTE with a 3-2-1 timer from frame 0. The remote honestly sticks out between two sofa cushions (black edge + red button) among dark decoys (phone, book, controller, chocolate bar); Stick searches with a magnifier in the wrong places. TIME'S UP — zoom + red ring. Twist: Stick flops onto the sofa right on the remote, the TV clicks on, he pulls it out from under himself (...FOUND IT.); the sleeping dog wakes up and watches TV. Revision after one review round (critic 69, producer 5.8). Signature ending: stage.cap_fix + stick_logo.",
+  "research": "Owner channel audit 27.12: the top 4 videos are all shared pains; losing the TV remote is a near-universal pain.",
+  "critic": {
+    "total": 69,
+    "passed": false,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 10,
+      "story": 10,
+      "visual": 9,
+      "characters": 8,
+      "pacing": 7,
+      "sound": 7,
+      "errors": 6,
+      "script_match": 7,
+      "duration": 5
+    },
+    "fixes": [
+      "0.0–3.0 с (загадка): спрятать пульт честно, но не на виду: опустить его в щель между 2-й и 3-й подушками, чтобы был виден только чёрный торец ~25 px и красная кнопка. Добавить 4 обманки по брифу: телефон на полу, книгу на подлокотнике, геймпад на столике у дивана и шоколадку на подушке, все тёмные прямоугольники близкого размера.",
+      "Кадр 0 (главный фильтр владельца): назвать боль. Над FIND THE REMOTE! дать маленькую строку «WHEN THE REMOTE IS GONE AGAIN» или заменить подпись на «WHERE'S THE REMOTE?!». Отразить композицию относительно find_the_dog: диван слева, Стик справа, другой цвет дивана или стены, чтобы ролик не выглядел повтором.",
+      "0.0–0.5 с: бросок подушки показать в кадре. Подушка летит к центру через камеру (stretch + speed_lines), а не за левый край. Сдвинуть Стика на 60–80 px вправо, чтобы голова и козырёк не срезались в 0.0–3.0 с, и укрупнить до лица ≥ 20% высоты в кадре 0 (zoom 1.3 на Стика и диван).",
+      "0.0–3.0 с: таймер перенести под заголовок (например x=440, y=300) так, чтобы круг не касался «!» в REMOTE! и угла ТВ. Вторую иконку часов убрать или вписать целиком (с отступом ≥ 24 px от края). То же для «0» в 3.0 с.",
+      "6.5–8.9 с: убрать обрезанную дугу часов у левого края кадра (x≈0, y≈180), это артефакт.",
+      "6.5–8.9 с: подписи «...FOUND IT.» и «DID YOU FIND IT?» поднять из нижней зоны Shorts в верхнюю треть (y≈120–220, над ТВ или вместо зоны заголовка) и не перекрывать ими собаку и ноги Стика.",
+      "5.5–6.2 с (поворот): дать короткий крупный план 0.4 с, как Стик садится на щель с пультом, со squash + shake + impact. Затем CLICK! крупнее (×1.6), жёлтый #ffc531 с тёмной обводкой #23232b, с поп-анимацией прямо у ТВ, плюс поп-звук.",
+      "6.2–7.5 с: показать пса: он поднимает голову, уши вверх, поворачивается к ТВ и виляет хвостом (вставка 0.5 с или поднять пса в кадр). Это закрывает провис и обещание сценария. Добавить Foley «вытаскивает пульт» в ~6.2 с и короткий «вуф» пса в ~6.6 с.",
+      "6.5–8.0 с: сменить выражение Стика (tired → smug → grin), добавить микродвижение (жмёт кнопку, ТВ переключает канал с новой картинкой), чтобы не было 1.5 с статики.",
+      "Акцент: сделать кнопку пульта самой насыщенной точкой. Попкорн перевести в приглушённые полосы (красный → #c66 с 70% насыщенности) или частично размыть как передний план.",
+      "Звук: в 4.2–5.1 и 7.0–8.2 с поднять музыку на 6–8 дБ (game-show pulse под ответ, TV jingle после щелчка слышимый). Зуммер в 3.0 с укоротить до 0.25 с и опустить на 4 дБ."
+    ],
+    "summary": "Механика мини-игры на месте: вопрос FIND THE REMOTE!, таймер 3-2-1 с тиканьем и стинг с 0.0 с, честный ответ с наездом и красным кругом, поворот «сел на пульт», cap_fix и подмигивание в финале, кепка, ракушка, 8.9 с. Но загадка слишком лёгкая: пульт лежит на виду поверх подушек, обманок почти нет. Кадр 0 почти копирует find_the_dog, и боль в нём не названа. Поворот (сел, CLICK!) не показан крупно. Есть технический брак: таймер наезжает на «!», иконки часов обрезаны краями, нижние подписи стоят в небезопасной зоне Shorts поверх собаки."
+  },
+  "producer": {
+    "score": 5.8,
+    "rounds": 1,
+    "passed": false,
+    "stop_scroll": 6,
+    "puzzle_fair": "Fair but too easy in the first cut; decoys added in the revision.",
+    "notes": "Один круг; одна доработка без повторной проверки: 5 тёмных обманок с красными деталями (телефон между подушками, шоколадка, футляр, книга, геймпад), пульт в щели у правой подушки с мелкой тёмно-красной кнопкой; боль названа в кадре 0 (WHEN YOU LOSE THE REMOTE...); подушка летит в камеру в 0.2 с; Стик падает на пульт, пульт торчит из-под него, вытаскивает его другой рукой; таймер исчезает на TIME'S UP; часы убраны; подписи сверху; CLICK! крупнее с обводкой; Стик целиком в кадре; тише зуммер."
+  },
+  "published_by_rule": "always_publish"
+}
