@@ -184,3 +184,4 @@
 {"agent": "critic", "episode": "lost_remote", "event": "verdict", "passed": false, "round": 1, "total": 69, "ts": "2026-12-27T13:28:36Z"}
 {"agent": "story_writer", "episode": "lost_remote", "event": "script_ok", "ts": "2026-12-27T13:28:52Z"}
 {"agent": "producer", "episode": "lost_remote", "event": "step", "note": "", "round": 1, "slot": "2026-12-27T13", "ts": "2026-12-27T13:28:52Z"}
+{"agent": "company", "episodes": ["lost_remote"], "event": "cycle_finish", "ok": true, "slot": "2026-12-27T13", "steps": 1, "summary": "lost_remote published (j2V__mcv9U8), critic 69, producer 5.8, one revision, always_publish; first video under the shared-pain filter", "ts": "2026-12-27T13:30:57Z"}
