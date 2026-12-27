@@ -1,0 +1,64 @@
+{
+  "slug": "skip_ad",
+  "title": "When the ad says \"Skip in 5\"… 😤 #Shorts",
+  "description": "Do you skip ads… or buy the socks? 👇\nSkip in 5. Ad 2 of 2. Skip in 30. 💀\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #ads #skipad #internet #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "skip ad",
+    "unskippable ad",
+    "ad 2 of 2",
+    "internet",
+    "relatable",
+    "funny",
+    "socks",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 10.5,
+  "made": "2026-12-27",
+  "rubric": "stick inside the internet",
+  "idea": "Stick inside the internet #2 (owner rubric 26.12 + main idea filter 'shared pain' 27.12; Creative Manager brief 27.12T18). Frame 0: Stick in shock as the plate flips from 'Skip in 5' to 'Skip in 30' (WHEN THE AD SAYS \"SKIP IN 5\"...). 30 seconds earlier: inside a giant video player his video starts — a sock ad slams in (dancing sock mascot, BUY SOCKS!). 5-4-3-2-1, sprinter crouch, dash, SLAM on SKIP AD — AD 2 OF 2, Skip in 30. He sits down defeated, the mascot throws him socks, he puts them on — ORDER PLACED. When SKIP finally appears he waves it off (NAH.) and dances with the sock: THE AD WON. No real logos or service names. Revision after one review round (critic 72, producer 6.8). Signature ending: stage.cap_fix + stick_logo.",
+  "research": "Owner audit 27.12: shared pains top the channel; unskippable ads / 'Ad 1 of 2' are a universal internet pain.",
+  "critic": {
+    "total": 72,
+    "passed": false,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 11,
+      "story": 11,
+      "visual": 9,
+      "characters": 8,
+      "pacing": 8,
+      "sound": 8,
+      "errors": 5,
+      "script_match": 7,
+      "duration": 5
+    },
+    "fixes": [
+      "9.6–10.45 с: перед появлением «THE AD WON.» убрать или погасить заголовок «BUY MORE SOCKS!» со сноской (fade за 0.15 с) либо опустить «THE AD WON.» на зону ~y=560 между головой и кнопкой, чтобы тексты не пересекались.",
+      "5.0–5.9 с: плашку «AD 2 OF 2» поднять выше (y≈470, над руками) и сделать её «AD 2 OF 2 · SKIP IN 30». Кнопку «Skip in 30» не закрывать, а дать ей поп и тряску (stretch), чтобы цифра 30 читалась хотя бы 0.5 с.",
+      "0.0–0.9 с (кадр 0): камеру приблизить к лицу Стика (зум ~2.2, голова ≥40% высоты), подпись поднять над кепкой (y≤120) или уменьшить на 15%. С 0.0 с показывать жёлтую плашку «Ad 2 of 2», а в 0.3 с перещёлкивать «Skip in 5» → «Skip in 30», как в брифе.",
+      "0.0–1.0 с и весь ролик: талисмана-носок сдвинуть вправо на ~60 px, чтобы были видны глаза и полностью силуэт, а не срез левым краем.",
+      "Смена крупности (обязательная фишка кадра): на 4.85 с (удар по SKIP) суперкрупно рука и кнопка, на 5.2 с суперкрупно лицо в шоке (zoom ~2.5) ↔ общий план плеера на 6.0 с. Сейчас камера весь ролик держит один план.",
+      "Сноску «*socks may not fit. or exist.» увеличить до ~22 px шрифта в мире 540×960 (сейчас ~12) и дать ей короткий поп на 2.0 с, иначе новая пасхалка на телефоне не видна.",
+      "7.25–7.6 с: показать причину заказа: Стик тапает по кнопке «BUY» на плашке (или носок жмёт за него), и только затем всплывает «ORDER PLACED ✓».",
+      "8.7–9.8 с: добавить обещанный танец с носком (2–3 шага с покачиванием, музыкальный удар на каждый шаг), чтобы не было провиса перед cap_fix.",
+      "9.6–10.45 с: кнопку SKIP AD сдвинуть влево на ~70 px и вверх из правого нижнего угла (зона интерфейса Shorts), чтобы она не срезалась краем.",
+      "5.5 с: при тряске не показывать край мира: ограничить смещение shake или расширить фон вверх на 40 px. Таймкод плеера сдвинуть вправо на 30 px, чтобы не был срезан слева.",
+      "Весь ролик: добавить Стику тёмный контур (#23232b, 3–4 px), как в библии («тёмный контур»), иначе белое тело сливается с бело-розовыми полосами."
+    ],
+    "summary": "Общая боль (реклама «Skip in 5» → «Ad 2 of 2») названа и в заголовке, и в кадре 0, сюжет читается без звука, кепка, удары, cap_fix с подмиганием и stick_logo на месте. Но есть ошибки сборки: финальная подпись «THE AD WON.» налезает на «BUY MORE SOCKS!», плашка «AD 2 OF 2» закрывает главную цифру «30», в кадре 0 лицо мелкое, а подпись лежит на кепке. Смены крупности почти нет, новая фишка (сноска) на телефоне не читается. Нужна одна доработка: подписи, кадр 0, крупность."
+  },
+  "producer": {
+    "score": 6.8,
+    "rounds": 1,
+    "passed": false,
+    "stop_scroll": 6,
+    "notes": "Один круг; одна доработка без повторной проверки: кадр 0 крупнее — лицо Стика рядом с плашкой «Ad 2 of 2 · Skip in 30»; плашка AD 2 OF 2 сверху и не закрывает Skip in 30; заголовок рекламы скрыт под баннером и финальной подписью; его видео читается как видео (NOW PLAYING + кнопка play); вспышки удара меньше и не закрывают кнопку; NAH. крупно у головы; кнопка BUY NOW, которую Стик нажимает перед ORDER PLACED; сноска крупнее; финальная кнопка SKIP в кадре."
+  },
+  "published_by_rule": "always_publish"
+}
