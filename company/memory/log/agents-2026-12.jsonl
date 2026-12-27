@@ -198,3 +198,4 @@
 {"agent": "critic", "episode": "one_more_episode", "event": "verdict", "passed": false, "round": 1, "total": 73, "ts": "2026-12-27T23:30:25Z"}
 {"agent": "story_writer", "episode": "one_more_episode", "event": "script_ok", "ts": "2026-12-27T23:30:25Z"}
 {"agent": "producer", "episode": "one_more_episode", "event": "step", "note": "", "round": 1, "slot": "2026-12-27T23", "ts": "2026-12-27T23:30:25Z"}
+{"agent": "company", "episodes": ["one_more_episode"], "event": "cycle_finish", "ok": true, "slot": "2026-12-27T23", "steps": 1, "summary": "one_more_episode published, critic 73, producer 6.8, one revision, always_publish; board 28.12 saved (E1 closed, E3 opened)", "ts": "2026-12-27T23:32:56Z"}
