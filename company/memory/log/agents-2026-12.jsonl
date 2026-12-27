@@ -191,3 +191,4 @@
 {"agent": "story_writer", "episode": "skip_ad", "event": "script_ok", "ts": "2026-12-27T18:29:24Z"}
 {"agent": "producer", "episode": "skip_ad", "event": "step", "note": "", "round": 1, "slot": "2026-12-27T18", "ts": "2026-12-27T18:29:24Z"}
 {"agent": "company", "episodes": ["skip_ad"], "event": "cycle_finish", "ok": true, "slot": "2026-12-27T18", "steps": 1, "summary": "skip_ad published (Xu5lKw1FXSM), critic 72, producer 6.8, one revision, always_publish", "ts": "2026-12-27T18:31:28Z"}
+{"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-27T23:22:22Z", "videos": 60}
