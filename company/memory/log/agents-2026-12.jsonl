@@ -178,3 +178,4 @@
 {"agent": "story_writer", "episode": "assembly", "event": "script_ok", "ts": "2026-12-26T23:32:46Z"}
 {"agent": "producer", "episode": "assembly", "event": "step", "note": "", "round": 1, "slot": "2026-12-26T23", "ts": "2026-12-26T23:32:46Z"}
 {"agent": "company", "episodes": ["assembly"], "event": "cycle_finish", "ok": true, "slot": "2026-12-26T23", "steps": 1, "summary": "assembly published, critic 74, producer 6.4, one revision, always_publish; board 27.12 saved", "ts": "2026-12-26T23:34:57Z"}
+{"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-27T04:53:12Z", "videos": 60}
