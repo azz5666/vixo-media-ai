@@ -1,0 +1,60 @@
+{
+  "title": "When you say \"just one more episode\"… 📺😵 #Shorts",
+  "format": "stick_vs",
+  "standard": 2,
+  "idea": "Parable shot from the TV's point of view: Stick presses 'one more episode' from 11 PM to 4 AM; at 6 AM the alarm rings — and 'Next episode in 5' sits him back down.",
+  "message": "One more is never one.",
+  "cold_open": "Кадр 0 — последствие: суперкрупно Стик-зомби в синем свете экрана, часы 4:00 AM, плашка Next episode in 5. Подпись: JUST ONE MORE EPISODE...",
+  "loop": "Финал — Стик снова садится на диван под «Next episode in 5», как в кадре 0: петля бесконечного «ещё одну».",
+  "trend_ref": "Главный фильтр владельца 27.12 (общая боль); совет 28.12 (E1 закрыт: притчи вокруг общей боли); бриф креативного директора 27.12T23.",
+  "duration": 10.35,
+  "continuity": "Стик в красной кепке козырьком назад; пёс на диване засыпает и просыпается от будильника; ракушка на полу. Голос — только звуки без слов. Без логотипов сервисов. Концовка — stage.cap_fix + sound.stick_logo.",
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 1.0,
+      "action": "Суперкрупно: Стик-зомби, 4:00 AM, автозапуск следующей серии.",
+      "emotion": "изнеможение",
+      "dialogue": "Caption: JUST ONE MORE EPISODE...",
+      "visual": "Ракурс «глазами телевизора», синий свет, плашка Next episode.",
+      "sound": "Дзинь автозапуска, удар, стон."
+    },
+    {
+      "start": 1.0,
+      "end": 5.7,
+      "action": "11 PM: бодрый Стик жмёт «ещё одну»; часы прыгают 12-1-2-3, он сползает, попкорн кончается, пёс засыпает.",
+      "emotion": "радость → усталость",
+      "dialogue": "",
+      "visual": "Таймлапс по часам и окну, камера с каждым кругом ближе.",
+      "sound": "Щелчки пульта, колыбельная замедляется."
+    },
+    {
+      "start": 5.7,
+      "end": 7.1,
+      "action": "4 AM: ARE YOU STILL WATCHING? — Стик жмёт YES.",
+      "emotion": "зомби",
+      "dialogue": "",
+      "visual": "Диалог поверх кадра.",
+      "sound": "Сигнал, щелчок."
+    },
+    {
+      "start": 7.1,
+      "end": 8.65,
+      "action": "6 AM: будильник, рассвет — Стик вскакивает; на экране снова Next episode in 5.",
+      "emotion": "шок → усталость",
+      "dialogue": "Caption: ONE MORE IS NEVER ONE.",
+      "visual": "Рассвет в окне, BEEP BEEP у часов.",
+      "sound": "Будильник, вскрик."
+    },
+    {
+      "start": 8.65,
+      "end": 10.35,
+      "action": "Стик медленно садится обратно; фирменная концовка.",
+      "emotion": "смирение",
+      "dialogue": "Caption: WHAT TIME DID YOU SLEEP?",
+      "visual": "Петля к кадру 0, cap_fix.",
+      "sound": "Плюх, stick_logo."
+    }
+  ],
+  "next_hook": "Притча: «I'll start on January 1st»."
+}

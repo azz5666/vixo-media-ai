@@ -39,3 +39,4 @@
 - 26.12 23:17 (Stick vs X, совет 27.12: повтор выброса tangled_lights + split-screen): flat-pack shelf — INSTRUCTIONS / ME, лишний винт на полке складывает всю полку; пёс в коробке от полки.
 - 27.12 13:17 (мини-игра, первый ролик по главному фильтру «общая боль»): When you can't find the TV remote — найди пульт за 3 с среди обманок; Стик садится на пульт, включается DOG TV.
 - 27.12 18:17 («Стик внутри интернета» #2, общая боль): When the ad says "Skip in 5" — после Skip приходит Ad 2 of 2 · Skip in 30; Стик сдаётся и покупает носки. THE AD WON. Следом: Loading 99%.
+- 27.12 23:17 (притча, общая боль; совет 28.12 закрыл E1): When you say "just one more episode" — ракурс глазами ТВ, 11 PM → 4 AM → будильник 6 AM, и снова Next episode in 5. Урок: One more is never one.

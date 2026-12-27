@@ -1,0 +1,61 @@
+{
+  "slug": "one_more_episode",
+  "title": "When you say \"just one more episode\"… 📺😵 #Shorts",
+  "description": "What time did YOU go to sleep? 👇\n11 PM: one more. 4 AM: one more. 6 AM: …one more.\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #binge #onemoreepisode #relatable #funny #parable",
+  "tags": [
+    "stickman",
+    "animation",
+    "one more episode",
+    "binge watching",
+    "autoplay",
+    "are you still watching",
+    "relatable",
+    "funny",
+    "parable",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 10.35,
+  "made": "2026-12-27",
+  "idea": "Parable around a shared pain (owner main idea filter 27.12; Board 28.12: E1 closed — keep shared-pain stories; Creative Manager brief 27.12T23). The camera is the TV: frame 0 — zombie Stick at 4:00 AM in the blue screen light, 'Next episode in 5' (JUST ONE MORE EPISODE...). 11 PM: fresh Stick with popcorn clicks 'one more'; the LED clock jumps 12-1-2-3, he slides lower, the popcorn runs out, the dog falls asleep, the TV-camera creeps closer. 4 AM: ARE YOU STILL WATCHING? — YES. 6 AM: the alarm and sunrise, he gets up like a zombie — 'Next episode in 5' — and slowly sits back down. ONE MORE IS NEVER ONE. Revision after one review round (critic 73, producer 6.8). Signature ending: stage.cap_fix + stick_logo.",
+  "research": "Board 28.12: the best videos are all shared pains; binge-watching past midnight is near-universal for 10–25.",
+  "critic": {
+    "total": 73,
+    "passed": false,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 12,
+      "story": 11,
+      "visual": 9,
+      "characters": 8,
+      "pacing": 7,
+      "sound": 7,
+      "errors": 7,
+      "script_match": 7,
+      "duration": 5
+    },
+    "fixes": [
+      "Весь ролик, 0.0–10.35 с: сделать ракурс «глазами ТВ» видимым — тёмная рамка экрана 12–16 px по краю, лёгкая виньетка и блик стекла по диагонали, тонкая полоса прогресса серии внизу. Плашку Next episode оформить жёлтой (#ffc531, тёмный текст), как в брифе, чтобы она отличалась от тёмного «Skip in 5» из skip_ad.",
+      "0.0–10.35 с: поднять плашку Next episode с y≈80–87% до y≈64–70% высоты (на 540×960 это примерно на 150 px выше), чтобы она не уходила под название и описание Shorts. В кадре 0 сдвинуть пульт и пса левее, на x ≤ 420 из 540, подальше от правых кнопок.",
+      "0.0–1.0 с: цифры 4:00 AM сделать ярко-красными (#ff3b30) со свечением на почти чёрной плашке; лицо Стика увеличить до ≥45% ширины кадра (zoom примерно 2.2), чтобы суперкрупный план читался.",
+      "2.0–5.7 с: развести круги — на каждой смене часа опускать Стика на 25–30 px ниже по дивану и наклонять корпус на +8°, веки закрывать сильнее; zoom камеры 1.3 → 1.5 → 1.7 → 1.9 → 2.1 на 12/1/2/3/4 AM; на каждом круге нажатие пульта со squash и щелчком. На 11 PM пёс бодрый (сидит, хвост виляет) и засыпает только к 2 AM.",
+      "Звук 2.0–5.7 с: на каждую смену часа (≈2.0, 2.9, 3.8, 4.7 с) добавить тик-флип часов и щелчок пульта, а на 12 и 2 AM — короткий звук без слов (зевок или хм), чтобы закрыть дыру в Foley.",
+      "7.1–7.4 с: всплеск BEEP BEEP перенести выше и правее часов (+60 px вверх), чтобы цифры 6:00 AM оставались видны; stretch Стика при вскакивании оставить.",
+      "7.6–10.35 с: подпись ONE MORE IS / NEVER ONE. показывать сразу непрозрачной (появление ≤0.15 с с поп-анимацией вместо медленного проявления) и подложить тёмную полупрозрачную плашку или толще обвести (#23232b, 6 px), чтобы буквы не сливались с жёлтым окном и солнцем.",
+      "9.7–10.35 с (петля): к последнему кадру приглушить свет до синего и сбросить плашку на «Next episode in 5», как в кадре 0, либо в кадре 0 показать тот же 6 AM. Сейчас переход день/in 2 → ночь/in 5 рвёт бесшовную петлю.",
+      "1.0–1.9 с: на общем плане 11 PM держать zoom ≥1.3 по библии; ночной цветокор не накладывать на кепку, чтобы она оставалась #e53935."
+    ],
+    "summary": "Общая боль («ещё одну серию» → 4 утра) выбрана точно и названа и в кадре 0, и в заголовке; кепка козырьком назад, cap_fix с подмигиванием и stick_logo на месте, длительность в окне. Но главная новая фишка брифа, ракурс «глазами телевизора», не читается: рамки ТВ нет, есть только плашка плеера, а она почти повторяет «Skip in 5» из skip_ad. Средняя часть 2.0–5.7 с — четыре одинаковых круга без сползания, без наезда камеры и почти без звуков; плашка плеера и пёс с пультом в кадре 0 попадают под интерфейс Shorts. 73/100 — ниже порога 75, нужна одна доработка."
+  },
+  "producer": {
+    "score": 6.8,
+    "rounds": 1,
+    "passed": false,
+    "stop_scroll": 6.5,
+    "notes": "Один круг; одна доработка без повторной проверки: кадр 0 суперкрупно; рамка экрана ТВ и метка LIVE (ракурс «глазами телевизора»); плашка Next episode выше, вне зоны интерфейса Shorts; камера заметно ближе каждый час, squash на каждом нажатии, попкорн заметно кончается; диалог выше, нажатие YES со вспышкой; BEEP BEEP крупнее и над часами; синий свет возвращается, когда Стик садится обратно (петля к кадру 0); финальный вопрос WHAT TIME DID YOU SLEEP?."
+  },
+  "published_by_rule": "always_publish"
+}
