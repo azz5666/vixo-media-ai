@@ -1,0 +1,64 @@
+{
+  "slug": "asleep_midnight",
+  "title": "When you fall asleep 2 minutes before midnight… 🎆😴 #Shorts",
+  "description": "Did YOU make it to midnight? 👇 Be honest.\nBiscuit won again 🐶🎉\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #newyear #newyearseve #midnight #relatable #funny #dog #biscuit",
+  "tags": [
+    "stickman",
+    "animation",
+    "new year",
+    "new years eve",
+    "midnight",
+    "fell asleep",
+    "dog",
+    "biscuit",
+    "relatable",
+    "funny",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 9.6,
+  "made": "2026-12-28",
+  "idea": "New Year week (owner 28.12) around a shared pain (falling asleep right before midnight); Biscuit's twist; Creative Manager brief 28.12T23. Frame 0: Stick drools and nods off on the couch under a glowing 11:58 clock (JUST 2 MORE MINUTES), his head drops and he jerks awake. He slaps his cheeks, gulps coffee — 11:59 — falls asleep. 12:00: fireworks, HAPPY NEW YEAR!, Biscuit in a party hat blows a horn, dances and eats the snacks while Stick sleeps. 12:30: Stick wakes in shock, Biscuit blows the horn into his nose. BISCUIT WON AGAIN. Signature ending: stage.cap_fix + stick_logo, then Biscuit's wink.",
+  "research": "Owner 28.12: New Year week ideas ('fell asleep before midnight'); shared-pain filter; Biscuit wins.",
+  "hook": {
+    "score": 8,
+    "rounds": 3
+  },
+  "critic": {
+    "total": 77,
+    "passed": true,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 12,
+      "story": 12,
+      "visual": 10,
+      "characters": 8,
+      "pacing": 8,
+      "sound": 8,
+      "errors": 6,
+      "script_match": 8,
+      "duration": 5
+    },
+    "fixes": [
+      "7.0–9.6 с: подпись «BISCUIT WON AGAIN.» перекрывает часы «12:30» — опустить подпись под часы (y≈300–360 из 960) или сдвинуть часы влево/вниз, чтобы «12:30» оставалось читаемым до конца петли.",
+      "8.8–9.6 с: финальный наезд на Бисквита обрезает часы (видно только «0») и оставляет обрубки руки/ноги Стика у края — либо держать в кадре часы целиком и Стика хотя бы до плеч, либо наезжать так, чтобы Стик и часы полностью ушли за край.",
+      "6.4 с: дудка Бисквита упирается в грудь Стика — поднять конец дудки к носу (≈на 90 px выше в мире 540×960) и добавить impact/shake на попадании.",
+      "1.5–5.6 с: на общем плане голова Стика ≈10 % высоты кадра — держать зум ≥1.3 на Стике (библия) или вставить суперкрупный план лица на 2.7–3.2 с (глаза закрываются сами) — это и ещё одна смена крупности.",
+      "1.5–3.5 с: Бисквит обрезан правым краем — сдвинуть его на 60–80 px влево, чтобы спящий пёс читался целиком (это сетап его победы).",
+      "4.0–5.0 с: «ест закуски» не читается — поставить тарелку перед мордой Бисквита и дать 2–3 укуса (закуска пропадает с тарелки) с хрустом в звуке.",
+      "0.75–1.0 с: провал звука до −34 dB — завести музыку (шкатулку) с 0.0 с или растянуть хрюк/тик, чтобы в первую секунду не было тишины.",
+      "0.0 с: козырёк кепки срезан левым краем — сдвинуть Стика на 20–30 px вправо (лицо и часы остаются в кадре целиком)."
+    ],
+    "summary": "Понятная новогодняя «общая боль» (уснул до полуночи): таймлапс по часам 11:58→11:59→12:00→12:30 и салют в окне рассказывают сюжет без слов, Бисквит в колпаке выигрывает, есть cap_fix + stick_logo и подмигивание Бисквита. Проходит с запасом в 2 балла; главные минусы — финальная подпись перекрывает часы «12:30» (7.0–9.6 с), обрезанный Стик и часы на финальном наезде (8.8–9.6 с), дудка бьёт в грудь, а не в нос (6.4 с), и мелкий герой на общем плане 1.5–5.6 с."
+  },
+  "producer": {
+    "score": 7.0,
+    "rounds": 1,
+    "passed": true,
+    "stop_scroll": 8,
+    "notes": "Один круг; критик и продюсер приняли; одна доработка: вечеринка Бисквита живее (дудка дважды, наезд камеры), засыпание с ударом и крупными Z, крупная чашка кофе с паром, подпись BISCUIT WON AGAIN внизу и не закрывает 12:30, финальный крупный план только на Бисквите, музыка с кадра 0."
+  }
+}

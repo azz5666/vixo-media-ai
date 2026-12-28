@@ -1,0 +1,20 @@
+{
+  "title": "When you fall asleep 2 minutes before midnight… 🎆😴 #Shorts",
+  "format": "stick_vs",
+  "standard": 2,
+  "idea": "Stick swears he'll stay up to midnight, slaps his cheeks and drinks coffee — and falls asleep at 11:59; Biscuit celebrates the New Year in a party hat, eats the snacks and wakes Stick at 12:30 with a party horn. Biscuit won again.",
+  "message": "Biscuit never misses a party.",
+  "cold_open": "Кадр 0 — Стик клюёт носом на диване, слюна течёт, над ним крупно светящиеся часы 11:58 и гирлянда. Подпись: JUST 2 MORE MINUTES",
+  "loop": "Финал — те же часы, теперь 12:30, Стик в слезах; Бисквит в колпаке подмигивает — хочется пересмотреть, как Стик пытался не уснуть.",
+  "trend_ref": "Новогодняя неделя владельца 28.12 (идея «уснул до полуночи»); фильтр «общая боль»; Бисквит 28.12; проверка хука 8/10 (3 круга); бриф 28.12T23.",
+  "duration": 9.6,
+  "continuity": "Стик в красной кепке козырьком назад; Бисквит через dog.draw_dog, в праздничном колпаке, выигрывает; ракушка на полу. Выражения sleep, panic, cry, determined. Голос — только звуки без слов. Концовка — stage.cap_fix + sound.stick_logo, затем подмигивание Бисквита.",
+  "scenes": [
+    {"start": 0.0, "end": 1.0, "action": "Крупно: Стик клюёт носом под часами 11:58, голова падает — вздрагивает.", "emotion": "сонливость → испуг", "dialogue": "Caption: JUST 2 MORE MINUTES", "visual": "Лицо и часы в одном кадре, слюна.", "sound": "Удар, тик часов, хрюк."},
+    {"start": 1.0, "end": 2.7, "action": "Бьёт себя по щекам (SLAP!), пьёт кофе — 11:59.", "emotion": "решимость", "dialogue": "", "visual": "Подпись SLAP!, часы.", "sound": "Шлепки, глоток."},
+    {"start": 2.7, "end": 3.6, "action": "Глаза закрываются сами — ZZZ.", "emotion": "сон", "dialogue": "", "visual": "Буквы z.", "sound": "Храп, музыкальная шкатулка замедляется."},
+    {"start": 3.6, "end": 5.6, "action": "12:00 — салют в окне, HAPPY NEW YEAR!, Бисквит в колпаке дудит, танцует и ест закуски; конфетти; Стик спит.", "emotion": "сон", "dialogue": "Caption: HAPPY NEW YEAR!", "visual": "Салют, конфетти, колпак.", "sound": "Салют, дудка, вечеринка."},
+    {"start": 5.6, "end": 9.6, "action": "12:30 — Стик просыпается в шоке, Бисквит дудит ему в нос; BISCUIT WON AGAIN; фирменная концовка.", "emotion": "паника → слёзы", "dialogue": "Caption: 12:30?! / BISCUIT WON AGAIN.", "visual": "Дудка, cap_fix, подмигивание Бисквита.", "sound": "Вскрик, дудка, stick_logo."}
+  ],
+  "next_hook": "Новогодняя неделя: салют пугает Бисквита."
+}
