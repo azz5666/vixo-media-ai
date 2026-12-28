@@ -60,7 +60,8 @@ def actor_layer(size, s, zoom, off):
 
 INK = '#23232b'
 SKIN_SHADE = '#dcd8cc'
-EXPRESSIONS = ('neutral', 'happy', 'grin', 'sad', 'angry', 'shock', 'sleep', 'smug', 'tired', 'wink')
+EXPRESSIONS = ('neutral', 'happy', 'grin', 'sad', 'angry', 'shock', 'sleep', 'smug', 'tired', 'wink',
+               'panic', 'cry', 'rage', 'love', 'determined', 'disgust')  # second row: owner 28.12, stronger hooks
 
 
 def blink_amount(t, seed=0.):
@@ -117,9 +118,15 @@ def draw_face(p, s):
     for fw, size in ((8, .9), (22, 1.)):
         ex, ey = at(fw, -2)
         w, h = 5.4*size, 7.4*size
-        if expr == 'shock':
+        if expr in ('shock', 'panic'):
             w, h = 6.6*size, 8.8*size
-        close = max(blink, .55 if expr in ('tired', 'smug') else 0.)
+        if expr == 'love':
+            hx2, hy2, r = ex, ey, 5.5*size
+            p.ellipse((hx2-r, hy2-r, hx2, hy2), '#e53935')
+            p.ellipse((hx2, hy2-r, hx2+r, hy2), '#e53935')
+            p.poly([(hx2-r, hy2-r*.45), (hx2+r, hy2-r*.45), (hx2, hy2+r)], '#e53935')
+            continue
+        close = max(blink, .55 if expr in ('tired', 'smug') else (.4 if expr in ('determined', 'disgust', 'rage') else 0.))
         if expr == 'wink' and fw == 22:
             close = 1.
         if close > .85:
@@ -131,25 +138,31 @@ def draw_face(p, s):
         hh = h*(1-close)
         p.ellipse((ex-w-1.2, ey-h-1.2, ex+w+1.2, ey+h+1.2), '#ffffff')
         px, py = ex+fx*1.2+lx*1.8, ey-hh*.15+ly*2.2
-        p.ellipse((px-w*.72, py-min(hh, h*.8), px+w*.72, py+min(hh, h*.8)), INK)
+        pk = .32 if expr == 'panic' else .72  # panic: tiny pupils
+        p.ellipse((px-w*pk, py-min(hh, h*.8)*(pk/.72), px+w*pk, py+min(hh, h*.8)*(pk/.72)), INK)
         p.ellipse((px+.8-1.2, py-hh*.45-1.2, px+.8+1.2, py-hh*.45+1.2), '#ffffff')
         if close > 0:
             # eyelid coming down
             p.rect((ex-w-1.5, ey-h-2, ex+w+1.5, ey-h+2*h*close), CORE)
             p.line([(ex-w-1, ey-h+2*h*close), (ex+w+1, ey-h+2*h*close)], INK, 1.4)
         # brows
-        bx, by = at(fw, 9.5)
-        if expr == 'angry':
-            tilt = (3 if fw < 15 else -3)
-        elif expr in ('sad', 'tired'):
+        bx, by = at(fw, 9.5 if not s.get('cap') else 6.0)  # under the cap brim brows sit lower, or they vanish
+        if expr in ('angry', 'rage', 'determined'):
+            tilt = (4 if expr == 'rage' else 3) * (1 if fw < 15 else -1)
+        elif expr in ('sad', 'tired', 'cry', 'panic'):
             tilt = (-3 if fw < 15 else 3)
         else:
             tilt = 0
-        lift = 3 if expr == 'shock' else (-1 if expr == 'angry' else 0)
+        lift = 3 if expr in ('shock', 'panic') else (-1 if expr in ('angry', 'rage', 'determined') else 0)
+        if expr == 'disgust':
+            tilt = 3 if fw < 15 else -1
         b0 = (bx-fx*5+ux*(lift+tilt), by-fy*5+uy*(lift+tilt))
         b1 = (bx+fx*5+ux*(lift-tilt), by+fy*5+uy*(lift-tilt))
-        if expr in ('angry', 'sad', 'shock', 'tired', 'smug'):
-            p.line([b0, b1], INK, 2.0)
+        if expr in ('angry', 'sad', 'shock', 'tired', 'smug', 'panic', 'cry', 'rage', 'determined', 'disgust'):
+            p.line([b0, b1], INK, 2.4 if expr == 'rage' else 2.0)
+        if expr == 'cry':  # tear streams
+            tx, ty = at(fw, -8)
+            p.line([(tx, ty), (tx-fx*1.5, ty+uy*-14), (tx, ty+uy*-26)], '#5ec8ff', 3.0)
     # mouth
     mx, my = at(16, -22.0)
     if expr in ('happy', 'smug', 'wink'):
@@ -164,16 +177,42 @@ def draw_face(p, s):
     elif expr == 'shock':
         p.ellipse((mx-4.5, my-5.5, mx+4.5, my+5.5), INK)
         p.ellipse((mx-2.2, my-1, mx+2.2, my+3.5), '#c4555a')
+    elif expr == 'panic':  # wobbly open mouth
+        p.line([at(8, -24.0), at(11, -21.5), at(14, -24.5), at(17, -21.5), at(20, -24.5), at(24, -22.0)], INK, 2.0)
+    elif expr == 'cry':
+        p.ellipse((mx-5, my-3, mx+5, my+5), INK)
+        p.line([at(8, -20.0), at(16, -18.0), at(24, -20.0)], INK, 1.6)
+    elif expr == 'rage':  # gritted teeth
+        p.rect((mx-9, my-4, mx+9, my+4), '#ffffff')
+        p.line([(mx-9, my-4), (mx+9, my-4), (mx+9, my+4), (mx-9, my+4), (mx-9, my-4)], INK, 1.8)
+        p.line([(mx-9, my), (mx+9, my)], INK, 1.2)
+        for k in (-4.5, 0, 4.5):
+            p.line([(mx+k, my-4), (mx+k, my+4)], INK, 1.0)
+    elif expr == 'love':
+        p.line([at(8, -19.0), at(16, -25.0), at(25, -19.0)], INK, 2.2)
+    elif expr == 'determined':
+        p.line([at(9, -22.0), at(23, -22.5)], INK, 2.4)
+    elif expr == 'disgust':
+        p.line([at(8, -21.0), at(12, -24.0), at(16, -21.0), at(20, -24.0), at(24, -21.5)], INK, 1.9)
     elif expr == 'sleep':
         p.ellipse((mx-2.6, my-2.2, mx+2.6, my+2.2), INK)
     elif expr == 'tired':
         p.line([at(10, -22.0), at(16, -23.0), at(22, -21.0)], INK, 1.8)
     else:
         p.line([at(10, -21.5), at(16, -22.5), at(22, -21.0)], INK, 1.9)
-    if expr in ('happy', 'grin', 'wink'):
+    if expr in ('happy', 'grin', 'wink', 'love', 'rage'):
         for fw in (3, 27):
             cx, cy = at(fw, -14)
-            p.ellipse((cx-4, cy-2.5, cx+4, cy+2.5), '#f2a4a0', a=.55)
+            p.ellipse((cx-4, cy-2.5, cx+4, cy+2.5), '#ff6b6b' if expr == 'rage' else '#f2a4a0', a=.7 if expr == 'rage' else .55)
+    if expr in ('panic', 'determined'):  # sweat drop at the back of the head
+        dx, dy = at(-8, 2)
+        p.poly([(dx, dy-7), (dx-4, dy+2), (dx+4, dy+2)], '#5ec8ff')
+        p.ellipse((dx-4, dy-2, dx+4, dy+6), '#5ec8ff')
+    if expr == 'rage':  # anger vein
+        vx, vy = at(-10, -6)
+        for a1, a2 in ((0, 1), (2, 3)):
+            p.line([(vx-5, vy-5+a1), (vx-1, vy-1), (vx-5, vy+3+a2)], '#e53935', 2.2)
+            vx += 9
 
 
 CAP_RED, CAP_DARK = '#e53935', '#c62828'
