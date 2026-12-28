@@ -1,0 +1,65 @@
+{
+  "slug": "new_year_start",
+  "title": "When you say \"I'll start on January 1st\"… 📅😅 #Shorts",
+  "description": "Who else is starting on January 1st? 👇 (be honest)\nBiscuit won again 🐶\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #newyear #newyearsresolution #relatable #funny #dog #biscuit",
+  "tags": [
+    "stickman",
+    "animation",
+    "new year",
+    "new years resolution",
+    "january 1st",
+    "procrastination",
+    "dog",
+    "biscuit",
+    "relatable",
+    "funny",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 9.4,
+  "made": "2026-12-28",
+  "reserve": true,
+  "idea": "Reserve episode (owner 28.12, idea 2) around a shared pain (putting everything off until January 1st). Frame 0: Stick in panic on the couch with chips, a grease-stained 2027 GOALS list and a DEC 31 calendar next to his face (STARTING JANUARY 1ST!). Dec 29-30-31 the calendar pages rip away while he lies with chips. JAN 1: fireworks, 6:00 alarm, headband, jogging in place — he opens the door and a blizzard blasts him back. He slaps FEB 1 on the calendar. Biscuit brings his leash and drags Stick out into the snow; Stick lands in a snowdrift, Biscuit bounces. BISCUIT WON AGAIN. Signature ending: stage.cap_fix + stick_logo.",
+  "research": "Owner 28.12: reserve of 3 Biscuit episodes; idea 2 'When you say I'll start on January 1st' — timely for the New Year week.",
+  "hook": {
+    "score": 8,
+    "rounds": 3
+  },
+  "critic": {
+    "total": 76,
+    "passed": true,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 12,
+      "story": 10,
+      "visual": 11,
+      "characters": 8,
+      "pacing": 8,
+      "sound": 8,
+      "errors": 7,
+      "script_match": 7,
+      "duration": 5
+    },
+    "fixes": [
+      "6.0–7.3 с: Бисквит берёт поводок в зубы, тянет (speed_lines + stretch на Стике) и сам выводит Стика за дверь. Поводок виден до падения в сугроб на 7.0 с: поворот делает Бисквит, а не дверь.",
+      "7.3–9.0 с: Бисквит прыгает в снегу у двери (2–3 прыжка, mood='smug', хвост) вместо того, чтобы стоять у дивана. Так виден его выигрыш, и это совпадает с петлёй из сценария.",
+      "9.0–9.4 с: зафиксировать камеру, как на 9.0 с. Сейчас на 9.35 с она смещается вправо, Стик уходит за левый край, календарь срезается сверху, и петля ломается.",
+      "7.0 с: при падении в сугроб держать голову и кепку Стика в кадре: сдвинуть камеру влево на 60–80 px или Стика вправо.",
+      "5.5–6.5 с: опустить календарь или сдвинуть Стика левее на 80–100 px, чтобы стикер FEB 1ST! читался целиком, а не только «FE».",
+      "7.0–9.4 с: сделать сугроб объёмным (2–3 бугра с тенью, снежинки сыплются из двери), а не плоским белым овалом.",
+      "1.0–3.0 с: на каждом отрыве страницы новая поза Стика (рука в чипсы, зевок, переворот) и звук: второй разрыв около 2.5 с и второй хруст около 2.2 с.",
+      "около 6.0 с: при появлении Бисквита добавить звук (звяканье жетона или короткий «вуф»)."
+    ],
+    "summary": "Сильная общая боль («начну с 1 января»), сюжет DEC 31 → JAN 1 → метель → FEB 1 читается без звука, кепка, Бисквит из общего движка, cap_fix + stick_logo на месте. Слабее всего финал: Бисквит не выводит Стика на прогулку и не прыгает в снегу, как в сценарии, поэтому непонятно, в чём «победа» Бисквита. На последнем кадре камера уезжает и обрезает Стика и календарь, а это ломает петлю. Проходит с запасом в 1 балл."
+  },
+  "producer": {
+    "score": 5.8,
+    "rounds": 1,
+    "passed": false,
+    "stop_scroll": 7,
+    "notes": "Один круг; одна доработка без повторной проверки: календарь на общих планах перенесён туда, где его не закрывает голова (DEC 29/30/31, JAN 1, стикер FEB 1 читаются целиком); Стик клеит FEB 1 у открытого календаря; салют крупнее; 6:00! внутри кадра; Бисквит в снегу радостный, затем подмигивает."
+  }
+}
