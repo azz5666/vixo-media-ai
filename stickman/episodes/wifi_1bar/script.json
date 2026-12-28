@@ -1,0 +1,20 @@
+{
+  "title": "When the Wi-Fi drops to 1 bar… 📶😩 #Shorts",
+  "format": "stick_vs",
+  "standard": 2,
+  "idea": "Stick hunts for Wi-Fi with his phone in the air — 1 bar, 0 bars, NO SIGNAL on a chair — while Biscuit lies on his bed right by the router streaming dog videos at full bars; Stick sneaks onto the bed, Biscuit shoves him off. Biscuit won again.",
+  "message": "The best signal is always in the dog's spot.",
+  "cold_open": "Кадр 0 — крупно Стик в панике держит телефон высоко у лица: одна полоска Wi-Fi и колесо загрузки. Подпись: ONE BAR LEFT...",
+  "loop": "Финал — снова одна полоска у Стика и полный сигнал у Бисквита; подмигивание Бисквита возвращает к началу.",
+  "trend_ref": "Фильтр «общая боль» 27.12; резерв владельца 28.12 (идея 3); Бисквит 28.12; проверка хука 8/10 (1 круг).",
+  "duration": 9.2,
+  "continuity": "Стик в красной кепке козырьком назад; Бисквит через dog.draw_dog, выигрывает; ракушка на полу. Выражения panic, rage, love. Без логотипов. Голос — только звуки без слов. Концовка — stage.cap_fix + sound.stick_logo, затем подмигивание Бисквита.",
+  "scenes": [
+    {"start": 0.0, "end": 1.0, "action": "Крупно: Стик в панике тянет телефон вверх — одна полоска, загрузка.", "emotion": "паника", "dialogue": "Caption: ONE BAR LEFT...", "visual": "Лицо и телефон в одном кадре.", "sound": "Удар, ошибка, скулёж."},
+    {"start": 1.0, "end": 2.7, "action": "Ходит по комнате с телефоном вверх, лезет на стул — NO SIGNAL.", "emotion": "решимость → ярость", "dialogue": "", "visual": "Стул, подпись NO SIGNAL!", "sound": "Шаги, ошибка, рык."},
+    {"start": 2.7, "end": 4.55, "action": "Бисквит на лежанке у роутера смотрит видео с полным сигналом; Стик пробирается на лежанку — FULL!", "emotion": "радость", "dialogue": "", "visual": "Роутер с волнами, планшет, FULL!", "sound": "Звук видео, перезвон."},
+    {"start": 4.55, "end": 6.4, "action": "Бисквит сталкивает Стика лапами; Стик на полу, лапа отодвигает телефон.", "emotion": "шок → поражение", "dialogue": "", "visual": "Удар, линии скорости.", "sound": "Свист, плюх, «уф»."},
+    {"start": 6.4, "end": 9.2, "action": "BISCUIT WON AGAIN; фирменная концовка; Бисквит подмигивает.", "emotion": "смирение", "dialogue": "Caption: BISCUIT WON AGAIN.", "visual": "cap_fix, крупно Бисквит.", "sound": "stick_logo, дзинь."}
+  ],
+  "next_hook": "Бисквит снова побеждает."
+}
