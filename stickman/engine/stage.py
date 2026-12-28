@@ -263,6 +263,8 @@ def draw_actor(im, s, zoom, off, halo=(246, 240, 222), strength=.7, costume=None
         costume(lp, s)
     if face and s.get('face', True):
         draw_face(lp, s)
+    if s.get('outfit'):  # друзья Стика: головной убор/очки поверх лица (friends.py)
+        s['outfit'](lp, s)
     if s.get('cap'):
         draw_cap(lp, s)
         if s.get('cap_hand'):  # рука поверх козырька, когда Стик поправляет кепку

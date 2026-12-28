@@ -1,60 +1,54 @@
-"""Stick's friends: recurring characters (owner 28.12). Same white stickman body, told apart by one big detail.
+"""Stick's friends: recurring characters (owner 28.12). Same white stickman body; one clean signature item each,
+drawn in the same flat, outlined style as Stick's cap.
 
-    from friends import dot, tank
-    draw_actor(im, s, zoom, off, costume=dot)     # Dot
-    draw_actor(im, s, zoom, off, costume=tank)    # Tank
+    import friends
+    s['outfit'] = friends.dot     # Dot
+    s['outfit'] = friends.tank    # Tank
 
 Only Stick wears the red cap; never put s['cap'] on a friend.
-Dot: orange bow and ponytail. Smart and deadpan, always right; she sighs, Stick tries anyway.
-Tank: big green headphones. Chill and always snacking; accidentally solves everything.
+Dot: teal knit beanie with a cream pom-pom and a matching striped scarf. Smart and deadpan, always right.
+Tank: navy bucket hat and round black sunglasses. Chill, always snacking; accidentally solves everything.
 """
 from __future__ import annotations
 
-import math
-
 INK = '#23232b'
-DOT_O, DOT_O2 = '#ff7a45', '#e85d2a'
-TANK_G, TANK_G2 = '#2e9e5b', '#1f7a43'
-
-
-def _frame(s):
-    hx, hy = s['head']
-    sx, sy = s['shoulder']
-    d = math.hypot(hx-sx, hy-sy) or 1.
-    ux, uy = (hx-sx)/d, (hy-sy)/d
-    f = 1 if s.get('facing', 1) >= 0 else -1
-    fx, fy = -uy*f, ux*f
-    if fx*f < 0:
-        fx, fy = -fx, -fy
-
-    def at(fw, up):
-        return hx+fx*fw+ux*up, hy+fy*fw+uy*up
-    return at, f
+TEAL, TEAL_D, CREAM = '#26a69a', '#1b7f75', '#fff3d6'
+NAVY, NAVY_D = '#3f51b5', '#2c3a8c'
 
 
 def dot(p, s):
-    at, f = _frame(s)
-    # ponytail at the back of the head, swinging with time
-    sw = 4*math.sin((s.get('t') or 0)*5)
-    tx, ty = at(-34, 14)
-    p.ellipse((tx-10+sw, ty-8, tx+10+sw, ty+24), DOT_O2, stroke=INK, width=1.4)
-    p.ellipse((tx-7+sw*1.4, ty+14, tx+7+sw*1.4, ty+38), DOT_O2, stroke=INK, width=1.4)
-    # bow on top
-    bx, by = at(-10, 34)
-    p.poly([(bx, by), (bx-16, by-10), (bx-16, by+10)], DOT_O, stroke=INK, width=1.4)
-    p.poly([(bx, by), (bx+16, by-10), (bx+16, by+10)], DOT_O, stroke=INK, width=1.4)
-    p.ellipse((bx-5, by-5, bx+5, by+5), DOT_O2, stroke=INK, width=1.2)
-    # lashes on the front eye
-    ex, ey = at(22, 8)
-    p.line([(ex-2, ey), (ex+3, ey+5)], INK, 1.6)
-    p.line([(ex+3, ey-1), (ex+8, ey+3)], INK, 1.6)
+    hx, hy = s['head']
+    # scarf around the neck
+    sx, sy = s['shoulder']
+    import math
+    d = math.hypot(sx-hx, sy-hy) or 1.
+    nx, ny = hx+(sx-hx)*40/d, hy+(sy-hy)*40/d   # just under the chin
+    f = s.get('facing', 1)
+    p.rect((nx-17, ny-7, nx+17, ny+7), TEAL, stroke=INK, width=2, radius=6)
+    for k in (-8, 0, 8):
+        p.line([(nx+k, ny-6), (nx+k, ny+6)], TEAL_D, 3)
+    p.rect((nx-f*9-6, ny+2, nx-f*9+6, ny+26), TEAL, stroke=INK, width=2, radius=4)   # scarf tail
+    p.line([(nx-f*9-5, ny+21), (nx-f*9+5, ny+21)], TEAL_D, 3)
+    # beanie: dome + ribbed band + pom-pom
+    p.path([('M', hx-37, hy-14), ('Q', hx-38, hy-56, hx, hy-56), ('Q', hx+38, hy-56, hx+37, hy-14), ('L', hx-37, hy-14)],
+           TEAL, stroke=INK, width=2)
+    p.rect((hx-39, hy-24, hx+39, hy-11), TEAL_D, stroke=INK, width=2, radius=5)
+    for k in range(-30, 31, 10):
+        p.line([(hx+k, hy-22), (hx+k, hy-13)], TEAL, 2)
+    p.ellipse((hx-11, hy-70, hx+11, hy-50), CREAM, stroke=INK, width=2)
 
 
 def tank(p, s):
-    at, f = _frame(s)
-    # headphones: band over the head and a cup on the ear
-    pts = [at(36*math.cos(a), 36*math.sin(a)+2) for a in [math.radians(x) for x in range(200, -21, -10)]]
-    p.line(pts, TANK_G2, 6)
-    cx, cy = at(-6, 0)
-    p.ellipse((cx-12, cy-15, cx+12, cy+15), TANK_G, stroke=INK, width=1.6)
-    p.ellipse((cx-6, cy-8, cx+6, cy+8), TANK_G2)
+    hx, hy = s['head']
+    f = s.get('facing', 1)
+    # round sunglasses exactly over the eyes (draw_face puts them 8 and 22 px forward, 2 px below centre)
+    for fw in (8, 22):
+        cx, cy = hx+f*fw, hy+2
+        p.ellipse((cx-9, cy-8, cx+9, cy+8), '#16161d', stroke=INK, width=2)
+        p.line([(cx-4, cy-4), (cx-1, cy-6)], '#ffffff', 2)
+    p.line([(hx+f*(8+8), hy), (hx+f*(22-8), hy)], INK, 2)
+    # bucket hat: crown + wide brim
+    p.path([('M', hx-32, hy-20), ('Q', hx-30, hy-56, hx, hy-56), ('Q', hx+30, hy-56, hx+32, hy-20), ('L', hx-32, hy-20)],
+           NAVY, stroke=INK, width=2)
+    p.poly([(hx-34, hy-24), (hx+34, hy-24), (hx+50, hy-12), (hx-50, hy-12)], NAVY_D, stroke=INK, width=2)
+    p.line([(hx-31, hy-28), (hx+31, hy-28)], '#ffc531', 3)   # hat band
