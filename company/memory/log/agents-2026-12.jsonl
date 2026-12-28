@@ -206,3 +206,8 @@
 {"agent": "story_writer", "episode": "last_cookie", "event": "script_ok", "ts": "2026-12-28T13:27:34Z"}
 {"agent": "producer", "episode": "last_cookie", "event": "step", "note": "", "round": 1, "slot": "2026-12-28T13", "ts": "2026-12-28T13:27:34Z"}
 {"agent": "company", "episodes": ["last_cookie"], "event": "cycle_finish", "ok": true, "slot": "2026-12-28T13", "steps": 1, "summary": "last_cookie published, critic 65, producer 6.3, one revision, always_publish; first Biscuit twist; frame-0 priority applied", "ts": "2026-12-28T13:29:34Z"}
+{"agent": "company", "event": "cycle_start", "slot": "2026-12-28T18", "ts": "2026-12-28T18:22:25Z"}
+{"agent": "story_writer", "episode": "stuck_99", "event": "script_ok", "ts": "2026-12-28T18:25:19Z"}
+{"agent": "critic", "episode": "stuck_99", "event": "verdict", "passed": false, "round": 1, "total": 66, "ts": "2026-12-28T18:30:08Z"}
+{"agent": "story_writer", "episode": "stuck_99", "event": "script_ok", "ts": "2026-12-28T18:30:23Z"}
+{"agent": "producer", "episode": "stuck_99", "event": "step", "note": "", "round": 1, "slot": "2026-12-28T18", "ts": "2026-12-28T18:30:23Z"}

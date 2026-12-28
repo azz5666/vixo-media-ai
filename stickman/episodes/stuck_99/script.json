@@ -1,0 +1,60 @@
+{
+  "title": "When the download is stuck at 99%… 😤 #Shorts",
+  "format": "stick_vs",
+  "standard": 2,
+  "idea": "Stick inside the internet #3: a giant download frozen at 99% — he shoves and kicks it, hits 100%, gets ERROR and drops to 0%; Biscuit taps RETRY and it completes instantly.",
+  "message": "Biscuit always wins.",
+  "cold_open": "Кадр 0 — суперкрупно лицо Стика в напряжении, руки упёрты в край полосы загрузки, рядом огромное 99%. Подпись: STUCK AT 99%...",
+  "loop": "Финал — снова окно загрузки и проценты; Бисквит подмигивает, и хочется пересмотреть, как Стик бился с 99%.",
+  "trend_ref": "Главный фильтр владельца 27.12 (общая боль); рубрика «Стик внутри интернета» 26.12; Бисквит 28.12; приоритет кадра 0 (Studio 28.12); бриф 28.12T18.",
+  "duration": 10.7,
+  "continuity": "Стик в красной кепке козырьком назад; Бисквит через dog.draw_dog выигрывает и доволен собой; ракушка на полу. Без логотипов и названий реальных сервисов. Голос — только звуки без слов. Концовка — stage.cap_fix + sound.stick_logo, затем подмигивание Бисквита.",
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 1.0,
+      "action": "Суперкрупно: Стик упирается в полосу загрузки на 99%.",
+      "emotion": "напряжение",
+      "dialogue": "Caption: STUCK AT 99%...",
+      "visual": "Лицо крупно, огромное 99%.",
+      "sound": "Удар, кряхтение."
+    },
+    {
+      "start": 1.0,
+      "end": 3.5,
+      "action": "Полоса ползёт 97-98-99 и встаёт; Стик толкает край плечом.",
+      "emotion": "нетерпение → злость",
+      "dialogue": "",
+      "visual": "Окно загрузки, курсор-«часики» на переднем плане.",
+      "sound": "Тики, толчки, лифтовая музыка."
+    },
+    {
+      "start": 3.5,
+      "end": 5.4,
+      "action": "Пинок (OW!), трясёт окно — 100% COMPLETE, Стик ликует.",
+      "emotion": "боль → радость",
+      "dialogue": "",
+      "visual": "OW! у полосы, зелёная плашка COMPLETE.",
+      "sound": "Удар, вскрик, перезвон."
+    },
+    {
+      "start": 5.4,
+      "end": 7.9,
+      "action": "ERROR. Try again — полоса падает в 0%, Стик падает лицом в пол; Бисквит прыгает на RETRY — 100% мгновенно.",
+      "emotion": "отчаяние → шок",
+      "dialogue": "",
+      "visual": "Красная плашка ERROR, линии скорости, синяя кнопка RETRY.",
+      "sound": "Ошибка, свист вниз, плюх, клик, свист вверх."
+    },
+    {
+      "start": 7.9,
+      "end": 10.7,
+      "action": "BISCUIT WON AGAIN; Стик встаёт; фирменная концовка.",
+      "emotion": "смирение",
+      "dialogue": "Caption: BISCUIT WON AGAIN.",
+      "visual": "Бисквит доволен, cap_fix, подмигивание.",
+      "sound": "Аккорд, stick_logo."
+    }
+  ],
+  "next_hook": "Stick inside the internet #4: «Your session has expired»."
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "stuck_99",
+  "title": "When the download is stuck at 99%… 😤 #Shorts",
+  "description": "What's YOUR longest 99%? 👇\nBiscuit won again 🐶\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #99percent #loading #internet #relatable #funny #dog #biscuit",
+  "tags": [
+    "stickman",
+    "animation",
+    "stuck at 99",
+    "loading",
+    "download",
+    "error try again",
+    "internet",
+    "relatable",
+    "funny",
+    "dog",
+    "biscuit",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 10.7,
+  "made": "2026-12-28",
+  "rubric": "stick inside the internet",
+  "idea": "Stick inside the internet #3 (owner rubric 26.12 + shared-pain filter 27.12 + Biscuit 28.12 + frame-0 priority from the Studio snapshot 28.12; Creative Manager brief 28.12T18). Frame 0: super close — Stick straining against the edge of a giant progress bar at 99% (STUCK AT 99%...). The bar crawls 97-98-99 and stops; he shoves it, kicks it (OW!), shakes the window — 100% COMPLETE — ERROR. Try again, the bar whooshes to 0% and Stick flops face-down. Biscuit hops onto RETRY: 0 to 100% instantly. BISCUIT WON AGAIN. Foreground: a giant spinning wait-cursor. No real logos or service names. Revision after one review round (critic 66, producer 5.6). Signature ending: stage.cap_fix + stick_logo.",
+  "research": "Owner audit 27.12: shared pains top the channel; captcha (internet #1) is at 1.7x baseline; a download stuck at 99% is a universal internet pain.",
+  "critic": {
+    "total": 66,
+    "passed": false,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 6,
+      "story": 12,
+      "visual": 7,
+      "characters": 8,
+      "pacing": 8,
+      "sound": 7,
+      "errors": 5,
+      "script_match": 8,
+      "duration": 5
+    },
+    "fixes": [
+      "0.0–1.0 с (КАДР 0, приоритет №1): камера zoom ≈2.6–3.0 на голову Стика, лицо (без кепки) ≥40% высоты кадра (≥380 px из 960). Эмоция — максимальное напряжение: стиснутые зубы или открытый рот, брови домиком, капля пота, щёки красные. Руки в кадре упираются в край полосы, рядом целиком «99%» (сдвинуть число в кадр, x ≥ 40 px от левого края). Подпись «STUCK AT 99%…» оставить, но опустить её под заголовок окна, чтобы не лежала на тёмной плашке.",
+      "0.0 с: добавить стинг-удар (низкий thump + shake/impact из punch.py) прямо на кадре 0, кряхтение оставить поверх. Сейчас первый акцент — только кряхтение.",
+      "Весь ролик: развести Стика и окно по контрасту — сделать фон окна светло-серым (#e6e9ee) или дать Стику более толстый тёмный контур, чтобы белый силуэт не пропадал на белом.",
+      "1.0–4.3 с: сдвинуть камеру или число процентов так, чтобы «97/98/99%» всегда было целиком в кадре (сейчас на 2.5–4.3 с виден только «%»). Поставить Стика сбоку от правого края полосы, а не перед ней, чтобы тело не закрывало заполнение.",
+      "1.0–2.4 с: убрать простой — Стик нетерпеливо стучит ногой или тычет в полосу пальцем на каждом тике 97→98→99 (поп-анимация цифр + squash).",
+      "5.4 с: анимировать падение полосы 100→0 за 0.3 с со speed_lines и тряской окна, цифра красная с поп-анимацией, «ERROR» с shake.",
+      "5.95–8.7 с: сдвинуть лежащего Стика на ~120 px влево (или камеру вправо), чтобы голова с кепкой целиком была в кадре и лицо было видно.",
+      "6.3–7.2 с: показать вход Бисквита — 0.4 с, как он трусит или прыгает к кнопке, звук лап плюс короткое «вуф». Нажатие лапой на RETRY отдельным битом: squash кнопки, клик 0.1 с, impact. Сейчас 0.75 с тишины, и пёс просто возникает на кнопке.",
+      "7.0–10.1 с: посадить Бисквита рядом с кнопкой RETRY, а не на неё (надпись должна читаться), и увеличить его в 1.3–1.5 раза: целиком в кадре, морда не за краем.",
+      "8.1–10.1 с: опустить подпись «BISCUIT WON AGAIN.» ниже заголовка окна или поднять окно, чтобы текст не лежал поверх «Downloading… my_game_FINAL_final.zip». Либо убрать текст заголовка окна в финальном плане.",
+      "Весь ролик: унифицировать кнопки заголовка окна — везде 3 точки или везде одна, сейчас 1 → 3 → 2 между планами."
+    ],
+    "summary": "Боль «загрузка застряла на 99%» узнаваема, сюжет 99 → пинок → 100% → ERROR 0% → Бисквит жмёт RETRY → 100% читается и без звука, концовка cap_fix + wink + stick_logo на месте. Но кадр 0 не выполняет главный приоритет владельца: лицо Стика занимает ~12% высоты (с кепкой ~22%) вместо ≥40%, а главная цифра обрезана до «9%». Сквозная проблема: белый Стик на белом окне сливается с фоном, цифры процентов в кадре обрезаны, голова лежащего Стика уходит за край, подпись финала налезает на заголовок окна."
+  },
+  "producer": {
+    "score": 5.6,
+    "rounds": 1,
+    "passed": false,
+    "stop_scroll": 4.5,
+    "notes": "Один круг; одна доработка без повторной проверки (приоритет кадра 0): кадр 0 — суперкрупно лицо Стика (зум ~5.2) с каплями пота и плашкой 99% с почти полной полосой; проценты больше не обрезаются (и скрыты под финальной подписью); крупный план на застревании 99%; Бисквит крупнее (×1.6), заполнение 0→100% растянуто до 0.6 с; Стик лежит целиком в кадре; финальное подмигивание — Бисквита крупным планом после cap_fix; подпись BISCUIT WON AGAIN ниже заголовка окна; тёмный ореол Стика на светлом окне; звук шагов и прыжка Бисквита."
+  },
+  "published_by_rule": "always_publish"
+}
