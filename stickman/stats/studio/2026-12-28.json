@@ -1,0 +1,11 @@
+{
+  "source": "owner screenshot, YouTube Studio > Content > Shorts, last 28 days, 28.12 18:21 local (13:21 UTC)",
+  "views": 46500,
+  "engaged_views": 18700,
+  "likes": 213,
+  "subscribers_gained": 16,
+  "viewed_pct": 48.2,
+  "swiped_away_pct": 51.8,
+  "top_shorts": {"tangled_lights": 3100, "the_box": 2500},
+  "note": "Benchmark for Shorts that YouTube pushes further: about 70%+ viewed. We are at 48%: the first second (frame 0) is the main bottleneck."
+}
