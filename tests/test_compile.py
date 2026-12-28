@@ -17,3 +17,9 @@ def test_pick_recent_published_only(tmp_path):
     got = comp.pick(7, now, published=tmp_path)
     assert [g["slug"] for g in got] == ["find_the_dog"]
     assert got[0]["title"] == "find_the_dog"
+
+
+def test_blocky_episodes_excluded():
+    assert comp.is_stickman("the_box")
+    assert not comp.is_stickman("lava_blocks")
+    assert not comp.is_stickman("block_wifi_boss")

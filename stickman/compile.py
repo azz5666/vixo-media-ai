@@ -40,10 +40,20 @@ def pick(days: int, now: dt.datetime, limit: int = 20, published: Path = PUBLISH
         if not d.get("youtube_id") or not at:
             continue
         when = dt.datetime.fromisoformat(at.replace("Z", "+00:00"))
-        if when >= since and (ROOT / "episodes" / d["slug"] / "episode.py").exists():
+        if when >= since and (ROOT / "episodes" / d["slug"] / "episode.py").exists() and is_stickman(d["slug"]):
             out.append({"slug": d["slug"], "title": clean_title(d.get("title", d["slug"])), "at": at})
     out.sort(key=lambda x: x["at"])
     return out[-limit:]
+
+
+def is_stickman(slug: str, episodes: Path = ROOT / "episodes") -> bool:
+    """Только стикмен (владелец 28.12): блочный стиль (отменён 23.12) в компиляции не берём."""
+    try:
+        e = json.loads((episodes / slug / "episode.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    text = " ".join([e.get("description", ""), " ".join(e.get("tags", [])), e.get("style", "")]).lower()
+    return "blocky" not in text and e.get("style") != "blocky"
 
 
 def clean_title(t: str) -> str:
