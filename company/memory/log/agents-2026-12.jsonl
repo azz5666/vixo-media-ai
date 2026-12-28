@@ -214,3 +214,4 @@
 {"agent": "company", "episodes": ["stuck_99"], "event": "cycle_finish", "ok": true, "slot": "2026-12-28T18", "steps": 1, "summary": "stuck_99 published, critic 66, producer 5.6, one revision, always_publish", "ts": "2026-12-28T18:33:00Z"}
 {"agent": "company", "event": "cycle_start", "slot": "2026-12-28T23", "ts": "2026-12-28T23:22:11Z"}
 {"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-28T23:22:55Z", "videos": 60}
+{"agent": "board", "event": "report", "file": "2026-12-29.md", "ts": "2026-12-28T23:24:15Z"}
