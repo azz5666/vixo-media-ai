@@ -1,0 +1,60 @@
+{
+  "title": "When you hide the snacks from your dog… 🍪🐶 #Shorts",
+  "format": "stick_vs",
+  "standard": 2,
+  "idea": "Reply to a comment 'Dogs can't have sweets!': Stick hides the cookie jar from Biscuit on a high shelf — Biscuit calmly crunches his own dog treat, Stick tries one (bleh) and can't reach his cookies anymore. Biscuit won again.",
+  "message": "Biscuit always wins.",
+  "cold_open": "Кадр 0 — крупно Стик в панике прижимает банку печенья к груди, рядом выглядывает Бисквит и смотрит на банку. Одна подпись: NO SWEETS, BISCUIT!",
+  "loop": "Финал — Бисквит хрустит своим лакомством и подмигивает, банка недосягаема на полке; хочется пересмотреть начало с паникой Стика.",
+  "trend_ref": "Ответ на комментарий «Dogs can't have sweets!»; фильтр «общая боль» 27.12; Бисквит 28.12; проверка хука 28.12 (8/10); резерв владельца 28.12.",
+  "duration": 8.6,
+  "continuity": "Стик в красной кепке козырьком назад; Бисквит через dog.draw_dog, выигрывает и доволен собой; ракушка на полу. Новые выражения: panic, determined, disgust. Голос — только звуки без слов. Концовка — stage.cap_fix + sound.stick_logo, затем подмигивание Бисквита.",
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 1.05,
+      "action": "Крупно: Стик в панике прижимает банку печенья, Бисквит выглядывает рядом.",
+      "emotion": "паника",
+      "dialogue": "Caption: NO SWEETS, BISCUIT!",
+      "visual": "Лицо целиком, банка и пёс в одном кадре.",
+      "sound": "Удар, вскрик, свист."
+    },
+    {
+      "start": 1.05,
+      "end": 2.65,
+      "action": "Стик с табурета прячет банку на высокую полку — SAFE.",
+      "emotion": "решимость → самодовольство",
+      "dialogue": "",
+      "visual": "Высокая полка, подпись SAFE.",
+      "sound": "Свист, стук банки."
+    },
+    {
+      "start": 2.65,
+      "end": 4.6,
+      "action": "CRUNCH! — Бисквит утащил табурет, сидит на нём и хрустит своим собачьим печеньем; подвигает одно Стику; Стик в шоке.",
+      "emotion": "шок",
+      "dialogue": "",
+      "visual": "Крупно Бисквит с косточкой.",
+      "sound": "Хруст, «а?!»."
+    },
+    {
+      "start": 4.6,
+      "end": 6.5,
+      "action": "Стик пробует собачье печенье — BLEH; прыгает за своей банкой — не достаёт.",
+      "emotion": "отвращение → усталость",
+      "dialogue": "",
+      "visual": "Новые выражения disgust и determined.",
+      "sound": "Хруст, «бле», прыжки."
+    },
+    {
+      "start": 6.5,
+      "end": 8.6,
+      "action": "Бисквит подмигивает с косточкой; BISCUIT WON AGAIN; фирменная концовка.",
+      "emotion": "смирение",
+      "dialogue": "Caption: BISCUIT WON AGAIN.",
+      "visual": "Крупно Бисквит, cap_fix.",
+      "sound": "Дзинь, stick_logo."
+    }
+  ],
+  "next_hook": "Бисквит снова побеждает."
+}

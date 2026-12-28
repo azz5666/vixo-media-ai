@@ -1,0 +1,64 @@
+{
+  "slug": "dog_sweets",
+  "title": "When you hide the snacks from your dog… 🍪🐶 #Shorts",
+  "description": "\"Dogs can't have sweets!\" — you were right 😅 Biscuit has his OWN cookies.\nBiscuit won again 🐶 Does your dog always win too? 👇\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #dog #biscuit #dogtreats #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "dog",
+    "biscuit",
+    "dog treats",
+    "hiding snacks",
+    "cookies",
+    "relatable",
+    "funny",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 8.6,
+  "made": "2026-12-28",
+  "reserve": true,
+  "idea": "Reserve episode (owner 28.12). Reply to a comment 'Dogs can't have sweets!' around a shared pain (hiding snacks from your dog). Frame 0: Stick in panic hugs the cookie jar, Biscuit peeks at it (NO SWEETS, BISCUIT!). Stick climbs a stool and hides the jar on a high shelf: SAFE. — CRUNCH! Biscuit crunches his own bone-shaped dog treat from the DOG TREATS box, slides one to Stick; Stick tastes it (BLEH!) and can't reach his own cookies anymore — Biscuit dragged the stool away and sits on it. Biscuit winks: BISCUIT WON AGAIN. Signature ending: stage.cap_fix + stick_logo.",
+  "research": "Owner 28.12: reserve of 3 Biscuit episodes; idea 1 — reply to the TikTok comment 'Dogs can't have sweets!'.",
+  "hook": {
+    "score": 8,
+    "rounds": 2
+  },
+  "critic": {
+    "total": 77,
+    "passed": true,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 13,
+      "story": 10,
+      "visual": 10,
+      "characters": 8,
+      "pacing": 8,
+      "sound": 9,
+      "errors": 7,
+      "script_match": 8,
+      "duration": 4
+    },
+    "fixes": [
+      "1.0–8.6 с: поднять зум камеры на общих планах до ≥1.3 (кадрировать Стика от пояса или колен, а не в полный рост), чтобы лицо занимало ≥15 % высоты и читались disgust/determined.",
+      "4.6–6.5 с: сделать «не достаёт» логичным: после SAFE Стик отходит, а банку на полке поднять выше (или пусть он ставил её со стула и стул уезжает / его забирает Бисквит). Прыжки показать явно: stretch на взлёте, squash + shake + impact на приземлении 5.6 и 6.1 с, тянущаяся рука на крупном плане.",
+      "6.93–8.6 с: подпись «BISCUIT WON AGAIN.» опустить ниже полки (y ≈ 380–420 из 960) или сделать одной строкой, чтобы банка была видна целиком — она главный предмет и пуант.",
+      "1.0–1.7 с: банку держать сбоку от головы, а не перед лицом, чтобы эмоция «решимость → самодовольство» была видна.",
+      "1.0–8.6 с: сдвинуть коробку DOG TREATS (и Бисквита) левее на ~40 px, чтобы надпись не обрезалась правым краем.",
+      "3.0 с: убрать торчащий из левого верхнего угла обрубок руки Стика на крупном плане Бисквита (скрыть Стика или сдвинуть кадр).",
+      "Победу Бисквита сделать действием, а не подписью: например, на 6.4 с Бисквит по-хозяйски кладёт лапу на свою коробку или съедает и то печенье, что откусил Стик.",
+      "6.93–7.8 с: заполнить паузу перед cap_fix (вздох или плечи вниз у Стика, хруст Бисквита в кадре), чтобы не было статичного провиса."
+    ],
+    "summary": "Хороший кадр 0: лицо Стика целиком, банка и Бисквит в одном кадре, одна строка подписи, удар и вскрик на 0.0. Звук собран аккуратно, концовка cap_fix + stick_logo на месте. Слабые места: с 1.0 с почти весь ролик снят общим планом, лицо Стика мелкое, эмоции disgust/determined на телефоне не читаются. Сюжет «не достаёт до полки, на которую сам поставил банку» нелогичен, а победа Бисквита выражена слабо. Финальная подпись закрывает банку. Проходит с небольшим запасом."
+  },
+  "producer": {
+    "score": 6.4,
+    "rounds": 1,
+    "passed": false,
+    "stop_scroll": 7,
+    "notes": "Один круг; одна доработка без повторной проверки: Стик ставит банку на ВЫСОКУЮ полку с табурета, Бисквит утаскивает табурет и сидит на нём (понятно, почему банку не достать, и чем выиграл Бисквит); крупный план шока Стика после CRUNCH; BLEH крупнее; подпись BISCUIT WON AGAIN ниже, банка видна; коробка DOG TREATS в кадре."
+  }
+}
