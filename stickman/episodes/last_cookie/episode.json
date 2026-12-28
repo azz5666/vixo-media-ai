@@ -1,0 +1,68 @@
+{
+  "slug": "last_cookie",
+  "title": "When someone eats the last cookie… find the thief in 3 seconds! 🍪🐶 #Shorts",
+  "description": "Who's the cookie thief in YOUR house? 👇 Comment how fast you found him!\nBiscuit won again 🐶\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #findit #puzzle #lastcookie #dog #biscuit #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "find it",
+    "puzzle",
+    "mini game",
+    "last cookie",
+    "cookie thief",
+    "dog",
+    "biscuit",
+    "relatable",
+    "funny",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 9.0,
+  "made": "2026-12-28",
+  "rubric": "mini-game",
+  "idea": "Mini-game around a shared pain (owner main idea filter 27.12) with Biscuit's twist (owner 28.12; Creative Manager brief 28.12T13): WHO ATE THE LAST COOKIE? with a 3-2-1 timer from frame 0. Stick shakes the empty jar (milk moustache — a decoy); honest clues on Biscuit: crumbs on his snout, a crumb trail from the jar, half a cookie behind his tail. TIME'S UP — split-screen EVIDENCE #1 / #2. Twist: BISCUIT! — puppy eyes, Stick melts and hands him another cookie from his secret stash; Biscuit winks. BISCUIT WON AGAIN. Revision after one review round (critic 65, producer 6.3). Signature ending: stage.cap_fix + stick_logo.",
+  "research": "Owner audit 27.12: shared pains top the channel; 'who ate the last cookie' is a universal household pain; Biscuit is the channel's recurring winner (owner 28.12).",
+  "critic": {
+    "total": 65,
+    "passed": false,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 9,
+      "story": 10,
+      "visual": 9,
+      "characters": 7,
+      "pacing": 6,
+      "sound": 7,
+      "errors": 5,
+      "script_match": 7,
+      "duration": 5
+    },
+    "fixes": [
+      "0.0–1.0 с (кадр 0): поднять зум до ≥1.3 и центрировать на лице Стика (голова ≥40% высоты кадра вместе с банкой), Бисквит в нижней трети. Банку держать сбоку от головы на уровне плеча, не перед лицом. Шок крупно, squash+shake банки в 0.0–0.25 с с видимой амплитудой ≥12 px.",
+      "0.0–1.5 с: убрать прохождение банки сквозь голову: траектория руки с банкой не выше подбородка (y банки ≥ y_головы+r) или банка рисуется за головой.",
+      "1.0–3.0 с: сделать «ищет не там»: Стик заглядывает в банку (1.0), под тарелку или в окно (1.8), обвиняюще смотрит на стакан молока (2.4) — по повороту головы и speed_lines на каждом рывке. Пёс неподвижен и доволен. Музыку не глушить.",
+      "0.0–3.0 с: сдвинуть половинку печеньки (улику №2) из правой зоны кнопок Shorts (сейчас x≈510, y≈765) левее, к x≈440–470, ближе к хвосту, чтобы её было видно на телефоне.",
+      "3.0–3.3 с: «TIME'S UP!» — непрозрачный, крупный (как «WHO DID IT?»), с поп-анимацией scale 0.6→1.1→1.0 и shake кадра на зуммере.",
+      "3.3–4.6 с: оживить split-screen: медленный push-in 1.0→1.1 на каждой половине, круги-улики с поп-анимацией по очереди (3.4 и 3.8 с). Внизу на 4.1–4.6 с добавить плашку «Did you get it? 👇».",
+      "4.3–5.7 с: убрать провал тишины (сейчас микс ≈−40 dB на 4.3–4.9): продлить детективную музыку или дать низкий удар/«дум» на 4.6 с, тёплый аккорд начинать с 5.4 с.",
+      "4.6–5.2 с: Стик грозит пальцем в сторону пса (рука вытянута к Бисквиту, кисть-указатель), «BISCUIT!» ставить над пальцем и не накладывать на банку и лицо. Убрать вспышку-импакт с головы пса на 5.0 с (или перенести её к пальцу/подписи).",
+      "5.4–6.1 с: крупно морду Бисквита с настоящими щенячьими глазами (большие зрачки с бликами, брови домиком) и подписью-реакцией не обрезанной: опустить «BISCUIT!» на ≥80 px или убрать её из этого плана; руку и банку не резать краем.",
+      "6.1–6.6 с: показать тайник: Стик достаёт печеньку из-за спины (рука уходит за спину 6.1, возвращается с печенькой 6.35) с Foley «шурх».",
+      "6.9–7.2 с: при приближении к Бисквиту держать голову Стика в кадре или сделать чистый план только на пса. Сейчас в 7.0 с голова Стика обрезана левым краем.",
+      "7.6–8.3 с: добавить действие под «BISCUIT WON AGAIN.» (Бисквит хрустит печенькой со squash, крошки летят), на cap_fix 8.3 с — короткий Foley «щёлк» козырька; wink ping удлинить до ≥0.12 с."
+    ],
+    "summary": "Хорошая мини-игра по общей боли: вопрос, таймер 3-2-1 и стинг с 0.0 с, честные улики, split-screen EVIDENCE, Бисквит выигрывает и подмигивает, концовка cap_fix + stick_logo на месте. Но герой мелкий и в кадре 0 лицо закрыто банкой, 0.3–3.0 с почти статика, ключевые биты поворота (палец, щенячьи глаза, тайник) не читаются. В 5.5 и 7.0 с камера обрезает подпись и голову, улика №2 стоит под кнопками Shorts. Ниже порога 75: нужна одна доработка."
+  },
+  "producer": {
+    "score": 6.3,
+    "rounds": 1,
+    "passed": false,
+    "stop_scroll": 6.5,
+    "puzzle_fair": "Honest but easy in the first cut; the half cookie now peeks from behind the body, milk moustache decoy is visible.",
+    "notes": "Один круг; одна доработка без повторной проверки (приоритет кадра 0 по скриншоту Studio 28.12): кадр 0 — крупно лицо Стика с пустой банкой, подпись WHO ATE THE LAST COOKIE?! (2–4 слова); загадка сложнее — половинка печеньки за телом, заметные молочные усы-обманка; убрана вспышка удара на Бисквите; BISCUIT! только на общем плане; щенячьи глаза с бликами и бровями, крупные сердечки; печенька из тайника со свечением; split-screen короче; музыка не проваливается на ответе; подпись BISCUIT WON AGAIN без паузы."
+  },
+  "published_by_rule": "always_publish"
+}

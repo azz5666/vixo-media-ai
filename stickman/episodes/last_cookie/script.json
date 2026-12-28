@@ -1,0 +1,60 @@
+{
+  "title": "When someone eats the last cookie… find the thief in 3 seconds! 🍪🐶 #Shorts",
+  "format": "stick_vs",
+  "standard": 2,
+  "idea": "Mini-game around a shared pain: who ate the last cookie? Honest clues point to Biscuit; Stick tries to scold him, melts at the puppy eyes and gives him another cookie. Biscuit won again.",
+  "message": "Biscuit always wins.",
+  "cold_open": "Кадр 0 — крупно лицо Стика в шоке с пустой банкой из-под печенья; подпись WHO ATE THE LAST COOKIE?! и таймер 3 с тиканьем.",
+  "loop": "Финал — Бисквит с печенькой подмигивает; под BISCUIT WON AGAIN хочется пересмотреть загадку и найти улики самому.",
+  "trend_ref": "Главный фильтр владельца 27.12 (общая боль); постоянный персонаж Бисквит 28.12 (поворот за ним); рубрика «мини-игра»; бриф креативного директора 28.12T13.",
+  "duration": 9.0,
+  "continuity": "Стик в красной кепке козырьком назад; пёс — только Бисквит через dog.draw_dog, доволен собой и выигрывает; ракушка на полу. Голос — только звуки без слов. Без брендов. Концовка — stage.cap_fix + sound.stick_logo, затем подмигивание Бисквита.",
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 1.0,
+      "action": "Вопрос и таймер 3; Стик трясёт пустую банку из-под печенья.",
+      "emotion": "шок",
+      "dialogue": "Caption: WHO ATE THE LAST COOKIE?!",
+      "visual": "Кухня, банка, Бисквит, след крошек.",
+      "sound": "Удар, тиканье, дребезг банки, вздох."
+    },
+    {
+      "start": 1.0,
+      "end": 3.0,
+      "action": "Таймер 2-1: Стик ищет вора не там.",
+      "emotion": "злость",
+      "dialogue": "",
+      "visual": "Улики: крошки на морде, след крошек, половинка печеньки за хвостом.",
+      "sound": "Тиканье, детективная пиццикато."
+    },
+    {
+      "start": 3.0,
+      "end": 4.35,
+      "action": "TIME'S UP; split-screen EVIDENCE #1 — крошки на морде, EVIDENCE #2 — печенька за хвостом.",
+      "emotion": "разоблачение",
+      "dialogue": "Caption: TIME'S UP!",
+      "visual": "Красные круги на уликах.",
+      "sound": "Зуммер, свист, «динь»."
+    },
+    {
+      "start": 4.35,
+      "end": 7.1,
+      "action": "Стик грозит: BISCUIT! — щенячьи глаза, сердечки; Стик тает и отдаёт печеньку из тайника; Бисквит подмигивает.",
+      "emotion": "злость → умиление",
+      "dialogue": "Caption: BISCUIT!",
+      "visual": "Крупно глаза Бисквита, сердечки.",
+      "sound": "Скулёж, «ааа», хруст."
+    },
+    {
+      "start": 7.1,
+      "end": 9.0,
+      "action": "BISCUIT WON AGAIN; фирменная концовка.",
+      "emotion": "смирение",
+      "dialogue": "Caption: BISCUIT WON AGAIN.",
+      "visual": "Бисквит с печенькой, cap_fix.",
+      "sound": "stick_logo."
+    }
+  ],
+  "next_hook": "Бисквит снова побеждает: кто занял диван?"
+}

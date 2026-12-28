@@ -200,3 +200,8 @@
 {"agent": "producer", "episode": "one_more_episode", "event": "step", "note": "", "round": 1, "slot": "2026-12-27T23", "ts": "2026-12-27T23:30:25Z"}
 {"agent": "company", "episodes": ["one_more_episode"], "event": "cycle_finish", "ok": true, "slot": "2026-12-27T23", "steps": 1, "summary": "one_more_episode published, critic 73, producer 6.8, one revision, always_publish; board 28.12 saved (E1 closed, E3 opened)", "ts": "2026-12-27T23:32:56Z"}
 {"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-28T05:11:20Z", "videos": 60}
+{"agent": "company", "event": "cycle_start", "slot": "2026-12-28T13", "ts": "2026-12-28T13:21:47Z"}
+{"agent": "story_writer", "episode": "last_cookie", "event": "script_ok", "ts": "2026-12-28T13:24:40Z"}
+{"agent": "critic", "episode": "last_cookie", "event": "verdict", "passed": false, "round": 1, "total": 65, "ts": "2026-12-28T13:27:23Z"}
+{"agent": "story_writer", "episode": "last_cookie", "event": "script_ok", "ts": "2026-12-28T13:27:34Z"}
+{"agent": "producer", "episode": "last_cookie", "event": "step", "note": "", "round": 1, "slot": "2026-12-28T13", "ts": "2026-12-28T13:27:34Z"}
