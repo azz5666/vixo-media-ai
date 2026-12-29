@@ -242,3 +242,4 @@
 {"agent": "producer", "episode": "lights_part2", "event": "step", "note": "", "round": 1, "slot": "2026-12-29T23", "ts": "2026-12-29T23:33:53Z"}
 {"agent": "critic", "episode": "lights_part2", "event": "verdict", "passed": true, "round": 1, "total": 78, "ts": "2026-12-29T23:34:28Z"}
 {"agent": "story_writer", "episode": "lights_part2", "event": "script_ok", "ts": "2026-12-29T23:34:28Z"}
+{"agent": "company", "episodes": ["lights_part2"], "event": "cycle_finish", "ok": true, "slot": "2026-12-29T23", "steps": 1, "summary": "lights_part2 published Lcw4n9BoHkE; Board 30.12 (E3 closed 0.89x); hook 8.2 (3 rounds), critic 78 pass, producer 5.6; revised once", "ts": "2026-12-29T23:36:59Z"}
