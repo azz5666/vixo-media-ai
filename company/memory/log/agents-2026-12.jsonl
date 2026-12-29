@@ -227,3 +227,8 @@
 {"agent": "story_writer", "episode": "fireworks_dog", "event": "script_ok", "ts": "2026-12-29T13:30:13Z"}
 {"agent": "producer", "episode": "fireworks_dog", "event": "step", "note": "", "round": 1, "slot": "2026-12-29T13", "ts": "2026-12-29T13:30:13Z"}
 {"agent": "company", "episodes": ["fireworks_dog"], "event": "cycle_finish", "ok": true, "slot": "2026-12-29T13", "steps": 1, "summary": "fireworks_dog published, hook 8/10 (2 rounds), critic 74, producer 6.6 (passed), one revision", "ts": "2026-12-29T13:32:47Z"}
+{"agent": "company", "event": "cycle_start", "slot": "2026-12-29T18", "ts": "2026-12-29T18:22:41Z"}
+{"agent": "story_writer", "episode": "wrong_chat", "event": "script_ok", "ts": "2026-12-29T18:28:31Z"}
+{"agent": "story_writer", "episode": "wrong_chat", "event": "script_ok", "ts": "2026-12-29T18:35:09Z"}
+{"agent": "critic", "episode": "wrong_chat", "event": "verdict", "passed": false, "round": 1, "total": 66, "ts": "2026-12-29T18:35:16Z"}
+{"agent": "producer", "episode": "wrong_chat", "event": "step", "note": "", "round": 1, "slot": "2026-12-29T18", "ts": "2026-12-29T18:35:16Z"}

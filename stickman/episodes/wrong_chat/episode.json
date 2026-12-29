@@ -1,0 +1,40 @@
+{
+  "slug": "wrong_chat",
+  "title": "When your Happy New Year text won't send at 00:01… 📵🎆 #Shorts",
+  "description": "Ever sent it to the wrong chat? 👇 Be honest.\nThe chat name was there the whole time… did you spot it?\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #newyear #happynewyear #wrongchat #internet #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "new year",
+    "happy new year text",
+    "not delivered",
+    "wrong chat",
+    "group chat",
+    "internet",
+    "relatable",
+    "funny",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 10.1,
+  "made": "2026-12-29",
+  "rubric": "stick inside the internet",
+  "idea": "Stick inside the internet #4, New Year week (owner 28.12) around a shared pain (the Happy New Year text won't send at midnight); Creative Manager brief 29.12T18. Frame 0: Stick in shock holds his giant bubble HAPPY NEW YEAR! LOVE YOU with a big red '!' (00:01. NOT SENT.). Inside a dark-mode messenger (no logos) he taps RETRY — spinner — '!' again; lifts the bubble and jumps toward the signal: 1, 2, 3 bars — WHOOSH, Delivered. The camera rises to the chat header: WORK TEAM (47) (tiny from the start — an easter egg). Replies: ok / lol / love you too?? / who is this — and the BOSS: see you Monday :). Signature ending: stage.cap_fix + stick_logo.",
+  "research": "Owner 28.12: New Year week idea 'the network crashes at 00:01'; 'Stick inside the internet' rubric (captcha is the channel's #2 video).",
+  "hook": {
+    "score": 8,
+    "rounds": 3
+  },
+  "critic": {
+    "score": 66,
+    "passed": false,
+    "revised": true
+  },
+  "producer": {
+    "score": 6.0,
+    "passed": false
+  },
+  "published_by_rule": "always_publish (owner 25.12): one review round, revision applied (readable replies, RETRY button, big signal meter, boss reply beat, 10.1 s)"
+}

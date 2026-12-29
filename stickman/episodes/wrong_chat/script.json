@@ -1,0 +1,60 @@
+{
+  "title": "When your Happy New Year text won't send at 00:01… 📵🎆 #Shorts",
+  "format": "stick_vs",
+  "standard": 2,
+  "idea": "Stick inside the internet #4: at 00:01 his 'Happy New Year! Love you' text won't send; he retries, carries the bubble up toward the signal and it finally goes — into the WORK TEAM (47) chat. Wrong chat.",
+  "message": "Check the chat name before you hit send.",
+  "cold_open": "Кадр 0 — Стик в шоке держит у лица огромный пузырь HAPPY NEW YEAR! LOVE YOU с красным «!» и подписью Not delivered. Подпись: 00:01. NOT SENT.",
+  "loop": "Финал — пузырь доставлен в WORK TEAM (47), и последним отвечает BOSS: see you Monday :). Мелкая шапка чата видна с 1-й секунды — хочется пересмотреть и найти подсказку.",
+  "trend_ref": "Новогодняя неделя владельца 28.12 (идея «сеть падает в 00:01»); рубрика «Стик внутри интернета»; фильтр «общая боль»; проверка хука 8/10 (3 круга); бриф 29.12T18.",
+  "duration": 10.1,
+  "continuity": "Стик в красной кепке козырьком назад; ракушка на клавиатуре. Мессенджер без логотипов и реальных названий. Голос — только звуки без слов. Концовка — stage.cap_fix + sound.stick_logo.",
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 1.0,
+      "action": "Стик в шоке держит пузырь сообщения с красным «!».",
+      "emotion": "шок",
+      "dialogue": "Caption: 00:01. NOT SENT.",
+      "visual": "Лицо и пузырь в одном кадре.",
+      "sound": "Удар, ошибка, скулёж."
+    },
+    {
+      "start": 1.0,
+      "end": 2.3,
+      "action": "Жмёт оранжевую кнопку RETRY дважды — спиннер и снова «!».",
+      "emotion": "решимость → ярость",
+      "dialogue": "",
+      "visual": "Тёмный мессенджер, значок «!».",
+      "sound": "Клики, ошибки, рык."
+    },
+    {
+      "start": 2.3,
+      "end": 3.85,
+      "action": "Поднимает пузырь над головой и прыгает к значку сигнала: 1, 2, 3 полоски — пузырь улетает: Delivered.",
+      "emotion": "решимость → радость",
+      "dialogue": "",
+      "visual": "Крупный значок сигнала справа: полоски 1→2→3, линии скорости.",
+      "sound": "Прыжки, свист, «динь»."
+    },
+    {
+      "start": 3.85,
+      "end": 7.1,
+      "action": "Камера к шапке чата: WORK TEAM (47); Стик отходит, слева выскакивают ответы ok / lol / love you too?? / who is this.",
+      "emotion": "шок → паника → отвращение",
+      "dialogue": "",
+      "visual": "Крупная шапка чата, крупные пузыри ответов поверх кадра.",
+      "sound": "Удар-открытие, хлопки ответов."
+    },
+    {
+      "start": 7.1,
+      "end": 10.1,
+      "action": "Последний ответ — BOSS: see you Monday :). Стик в слезах; фирменная концовка.",
+      "emotion": "шок → слёзы",
+      "dialogue": "",
+      "visual": "Пузырь BOSS с золотой обводкой; cap_fix.",
+      "sound": "Хлопок, удар, писк, грустный аккорд, stick_logo."
+    }
+  ],
+  "next_hook": "Новогодняя неделя: «пишешь 2026 вместо 2027»."
+}
