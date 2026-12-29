@@ -1,0 +1,20 @@
+{
+  "title": "When the fireworks start and your dog hides… find him in 3 seconds! 🎆🐶 #Shorts",
+  "format": "stick_vs",
+  "standard": 2,
+  "idea": "New Year mini-game around a shared pain (fireworks scare your dog): find Biscuit in 3 seconds; he's in the laundry basket — not scared at all, in earmuffs with popcorn; the next BOOM sends Stick into the basket. Biscuit won again.",
+  "message": "Biscuit is never scared. Stick is.",
+  "cold_open": "Кадр 0 — салют взрывается в окне прямо за лицом Стика, он в панике подпрыгивает; вопрос WHERE'S BISCUIT?! и таймер 3.",
+  "loop": "Финал — Стик дрожит в корзине рядом со спокойным Бисквитом; подмигивание Бисквита — хочется пересмотреть загадку и найти его хвост в корзине.",
+  "trend_ref": "Новогодняя неделя владельца 28.12 (идея «салют пугает Бисквита»); рубрика «мини-игра»; Бисквит; проверка хука 8/10 (2 круга); бриф 29.12T13.",
+  "duration": 9.5,
+  "continuity": "Стик в красной кепке козырьком назад; Бисквит через dog.draw_dog, в наушниках, выигрывает; ракушка на полу. Голос — только звуки без слов. Без брендов. Концовка — stage.cap_fix + sound.stick_logo, затем подмигивание Бисквита.",
+  "scenes": [
+    {"start": 0.0, "end": 1.0, "action": "Салют за окном, Стик в панике; вопрос и таймер 3.", "emotion": "паника", "dialogue": "Caption: WHERE'S BISCUIT?!", "visual": "Лицо и вспышка салюта в одном кадре.", "sound": "Бах, треск, визг, тиканье."},
+    {"start": 1.0, "end": 3.0, "action": "Таймер 2-1: тёмная комната, Стик светит фонариком не туда; обманки — коричневая подушка, медведь, шарф.", "emotion": "решимость", "dialogue": "", "visual": "Луч фонарика, корзина с бельём (хвост и ухо).", "sound": "Тиканье, далёкий салют."},
+    {"start": 3.0, "end": 4.7, "action": "TIME'S UP; наезд на корзину — красный круг: HERE!", "emotion": "шок", "dialogue": "Caption: TIME'S UP! / HERE!", "visual": "Крупно корзина.", "sound": "Зуммер, «динь»."},
+    {"start": 4.7, "end": 6.9, "action": "Стик поднимает бельё — Бисквит в наушниках с попкорном, спокоен; новый BOOM — Стик с визгом прыгает в корзину.", "emotion": "шок → паника", "dialogue": "Caption: BOOM!", "visual": "Наушники, попкорн, линии скорости.", "sound": "Большой бах, визг, плюх."},
+    {"start": 6.9, "end": 9.5, "action": "BISCUIT WON AGAIN; фирменная концовка; подмигивание Бисквита.", "emotion": "слёзы", "dialogue": "Caption: BISCUIT WON AGAIN.", "visual": "Оба в корзине, cap_fix.", "sound": "stick_logo, дзинь."}
+  ],
+  "next_hook": "Новогодняя неделя: сеть падает в 00:01."
+}

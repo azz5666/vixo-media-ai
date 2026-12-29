@@ -1,0 +1,71 @@
+{
+  "slug": "fireworks_dog",
+  "title": "When the fireworks start and your dog hides… find him in 3 seconds! 🎆🐶 #Shorts",
+  "description": "Is YOUR dog scared of fireworks? 👇 Comment how fast you found Biscuit!\nBiscuit won again 🐶🎧\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #fireworks #newyear #dog #findit #puzzle #biscuit #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "fireworks",
+    "new year",
+    "dog scared of fireworks",
+    "find it",
+    "puzzle",
+    "mini game",
+    "dog",
+    "biscuit",
+    "funny",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 9.5,
+  "made": "2026-12-29",
+  "rubric": "mini-game",
+  "idea": "New Year week mini-game (owner 28.12) around a shared pain (fireworks scare your dog); Biscuit's twist; Creative Manager brief 29.12T13. Frame 0: a firework bursts in the window behind Stick's panicked face (WHERE'S BISCUIT?! + 3-2-1 timer). Dark room with brown decoys (cushion, teddy bear, scarf); honest answer: a tail tip and an ear stick out of the laundry basket. TIME'S UP — red ring, HERE! Stick lifts the laundry: Biscuit sits calmly in earmuffs with popcorn. A new BOOM — Stick shrieks and jumps into the basket next to him. BISCUIT WON AGAIN. Signature ending: stage.cap_fix + stick_logo, then Biscuit's wink.",
+  "research": "Owner 28.12: New Year week idea 'fireworks scare Biscuit'; mini-game rubric; Biscuit always wins.",
+  "hook": {
+    "score": 8,
+    "rounds": 2
+  },
+  "critic": {
+    "total": 74,
+    "passed": false,
+    "rounds": 1,
+    "threshold": 75,
+    "points": {
+      "hook": 12,
+      "story": 11,
+      "visual": 10,
+      "characters": 8,
+      "pacing": 8,
+      "sound": 8,
+      "errors": 5,
+      "script_match": 7,
+      "duration": 5
+    },
+    "fixes": [
+      "6.2–6.7 с: подпись BOOM! уходит за верхний край (на 6.6 с видно «BOO»). Закрепить её в безопасной зоне (центр по y≈110–130 px из 960, по x в пределах 40–500) и не двигать вместе с тряской камеры, либо уменьшить shake для подписи.",
+      "6.5–9.45 с: ноги Стика торчат зигзагом сквозь левую стенку корзины и проходят сквозь Бисквита (6.5 с). Посадить Стика внутрь корзины: таз на уровне верхнего края, ноги спрятать за передней стенкой (рисовать корзину поверх ног), ступни не выводить наружу.",
+      "8.7–9.45 с: финальный наезд срезает лицо Стика левым краем. Сместить центр камеры влево (или взять зум ≤1.6), чтобы голова целиком была в кадре; подпись BISCUIT WON AGAIN. поднять над корзиной или опустить камеру, чтобы текст не налезал на корзину и ступни.",
+      "1.0–3.0 с: луч фонарика с 1.0 с бьёт прямо в корзину и выдаёт ответ. По сценарию светить «не туда»: 1.0–2.0 с на подушку на диване, 2.0–3.0 с на мишку или шарф, корзину оставить в полутьме.",
+      "1.0–3.0 с: заметно затемнить комнату (на ~60–70 % вне луча) и сделать луч ярким конусом со светлым пятном — тогда фишка «прожектор» будет новой и читаемой. Шарф-обманку перенести в кадр (сейчас он срезан правым краем на x≈530).",
+      "1.0–4.7 с: ответ сделать честным и находимым на телефоне — из белья должны торчать карамельное ухо с тёмным кончиком И хвост (сейчас одно коричневое пятно ~30 px). Размер ≥ 40–50 px, цвет как у Бисквита из dog.draw_dog.",
+      "5.0–5.5 с: показать, как Стик поднимает бельё (рука к корзине, бельё взлетает вверх ~0.3 с со squash/stretch) — сейчас бельё просто исчезает. Попкорн показать сразу на раскрытии (5.5 с), синхронно с хрустом на 5.7 с.",
+      "4.25–5.5 с: в миксе почти тишина (≈ −39 dB), музыка выключена с 3.0 с. Вернуть музыку к ~4.7 с (вступление уютного «довольного» мотива на раскрытии) или дать фон/шаги, чтобы не было дыры.",
+      "3.65–4.7 с: после HERE! добавить вторую строку-призыв по рубрике мини-игры «Did you get it? 👇» (одна строка, жёлтый акцент) или короткий пульс круга, чтобы статичный кадр не провисал.",
+      "Ударные эффекты: проверить, что их ≥3 и первый в первые 0.5 с. Явно видны speed_lines на 6.5 с и вспышка на 0.0; добавить squash + shake + impact на приземлении в корзину (~6.8–6.9 с) и stretch на подскоке в 0.0–0.3 с.",
+      "0.0 с (по возможности, хук уже принят): поставить фонарик в руку Стика, как в брифе, и сузить подпись до полей ≥ 30 px с каждой стороны (сейчас ~10 px)."
+    ],
+    "summary": "Новогодняя мини-игра про общую боль («салют пугает собаку») сделана по брифу: Бисквит через движок, выигрывает, в наушниках с попкорном, есть cap_fix, подмигивание и ракушка. Не проходит из-за видимых ошибок во второй половине: на 6.5 с подпись BOOM! обрезана верхним краем, с 6.5 до 9.45 с ноги Стика Z-образно торчат сквозь стенку корзины, на последнем кадре лицо обрезано краем. Сама загадка слабая: комната не тёмная, луч фонарика с 1.0 с светит прямо на корзину, хвоста не видно, а то, как Стик поднимает бельё, не показано."
+  },
+  "producer": {
+    "score": 6.6,
+    "rounds": 1,
+    "passed": true,
+    "stop_scroll": 7.5,
+    "puzzle_fair": "Honest; clue enlarged in the revision (bigger ear + tail above the rim).",
+    "notes": "Один круг; продюсер принял (6.6), критик 74; одна доработка: ухо крупнее и хвост над краем корзины, фонарик светит мимо корзины, бельё взлетает при подъёме, крупный план Бисквита в наушниках с попкорном, BOOM! внутри кадра, Стик глубже в корзине, музыка на ответе."
+  },
+  "published_by_rule": "always_publish"
+}
