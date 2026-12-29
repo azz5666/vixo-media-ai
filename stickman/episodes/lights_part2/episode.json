@@ -1,0 +1,41 @@
+{
+  "slug": "lights_part2",
+  "title": "Untangling the lights be like… Part 2 🎄🐶 #Shorts",
+  "description": "Stick: 2 hours 47 minutes. Biscuit: 3 seconds. Biscuit won again. 🐶\nHow long did YOUR lights take this year? 👇\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #christmaslights #newyear #holidays #dog #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "tangled lights",
+    "christmas lights",
+    "untangling lights",
+    "holiday lights",
+    "new year",
+    "dog",
+    "biscuit",
+    "relatable",
+    "funny",
+    "part 2",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 9.8,
+  "made": "2026-12-30",
+  "rubric": "repeat of outlier (Part 2) + Biscuit",
+  "idea": "Part 2 of the channel's only outlier tangled_lights (3,140 views; Part 2 threshold 2,500 met), Board 30.12; Creative Manager brief 29.12T23; New Year week. Frame 0: Stick's whole face in a rage next to a giant glowing tangle with loose ends and a plug (TANGLED. AGAIN.), Biscuit peeks in. A timer races 0:00:01 -> 2:47:00 while he pulls, shakes, spins and gets wrapped head to toe. Biscuit bites the plug and runs: Stick unwinds like a top. Biscuit plugs it in - a perfect garland lights up; BISCUIT 0:00:03. BISCUIT WON AGAIN. Signature ending: stage.cap_fix + stick_logo, Biscuit winks.",
+  "research": "growth.json 29.12: tangled_lights is the only outlier (2.3x baseline, 164% avg view).",
+  "hook": {
+    "score": 8.2,
+    "rounds": 3
+  },
+  "critic": {
+    "score": 78,
+    "passed": true,
+    "revised": true
+  },
+  "producer": {
+    "score": 5.6,
+    "passed": false
+  },
+  "published_by_rule": "always_publish (owner 25.12): critic passed 78; producer 5.6 — one revision applied (dark bulbs until plugged, big lit garland + flash, timer stamp, Biscuit wink close-up, visible spin, shell, 9.8 s)"
+}
