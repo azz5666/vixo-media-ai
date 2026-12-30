@@ -1,0 +1,42 @@
+{
+  "slug": "new_me",
+  "title": "When your New Year's resolution lasts 3 minutes… 🎆🍰 #Shorts",
+  "description": "\"New year, new me!\" …lasted 3 minutes. 🍰\nHow long did YOUR resolution last? 👇\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #newyear #newyearsresolution #newyearnewme #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "new year",
+    "new year new me",
+    "new years resolution",
+    "resolution",
+    "cake",
+    "gym",
+    "relatable",
+    "funny",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 10.0,
+  "made": "2026-12-30",
+  "rubric": "experiment E1 voice",
+  "experiment": "E1",
+  "idea": "Experiment E1 'Voice' (owner experiment week 29.12), New Year week, shared pain: the resolution breaks in minutes. Frame 0: Stick's whole proud face, dumbbell in hand, a giant cake by his face; he SAYS 'New year, new me!' (cartoon babble synthesized in sound.py + one-line subtitle). Fireworks, 00:00; two curls, the dumbbell drops; the cake glows, 'no no no', he lunges; the cake vanishes; mouth full: '...new me starts Monday.' Clock 00:03 — LASTED 3 MINUTES. Signature ending: cap_fix + stick_logo.",
+  "research": "Owner 29.12: experiment week, 13:17 slot = experiment; E1 voice first.",
+  "hook": {
+    "score": 7.2,
+    "rounds": 3,
+    "note": "below 8 after 3 rounds — best version taken (rule 17fbc14)"
+  },
+  "critic": {
+    "score": 78,
+    "passed": true,
+    "revised": true
+  },
+  "producer": {
+    "score": 5.8,
+    "passed": false
+  },
+  "published_by_rule": "always_publish (owner 25.12): critic passed 78; producer 5.8 — one revision applied (12:00 AM clock, eating shown, stuffed cheeks + muffled voice, 'no no NO' subtitle, clock close-up, louder music); hook 7.2 after 3 rounds (best version)"
+}
