@@ -250,3 +250,9 @@
 {"agent": "story_writer", "episode": "new_me", "event": "script_ok", "ts": "2026-12-30T13:39:28Z"}
 {"agent": "producer", "episode": "new_me", "event": "step", "note": "", "round": 1, "slot": "2026-12-30T13", "ts": "2026-12-30T13:39:28Z"}
 {"agent": "company", "episodes": ["new_me"], "event": "cycle_finish", "ok": true, "slot": "2026-12-30T13", "steps": 1, "summary": "new_me published CNbkyqqonLU — experiment E1 voice; hook 7.2 (3 rounds, best taken), critic 78 pass, producer 5.8; revised once", "ts": "2026-12-30T13:42:03Z"}
+{"agent": "story_writer", "episode": "midnight_storage", "event": "script_ok", "ts": "2026-12-30T18:14:09Z"}
+{"agent": "story_writer", "episode": "midnight_storage", "event": "script_ok", "ts": "2026-12-30T18:28:47Z"}
+{"agent": "story_writer", "episode": "champagne_pop", "event": "script_ok", "ts": "2026-12-30T18:32:43Z"}
+{"agent": "story_writer", "episode": "champagne_pop", "event": "script_ok", "ts": "2026-12-30T18:39:53Z"}
+{"agent": "story_writer", "episode": "champagne_pop", "event": "script_ok", "ts": "2026-12-30T18:43:20Z"}
+{"agent": "story_writer", "episode": "champagne_pop", "event": "script_ok", "ts": "2026-12-30T18:47:22Z"}
