@@ -1,0 +1,66 @@
+{
+  "slug": "champagne_pop",
+  "title": "Opening champagne at midnight be like… 🍾🎆 #Shorts",
+  "description": "Pull. Heave. Bite. Nothing. Then you put it down… 🍾💥\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #newyearseve #newyear #champagne #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "champagne",
+    "champagne pop",
+    "new years eve",
+    "new year",
+    "midnight",
+    "party",
+    "relatable",
+    "funny",
+    "2d animation",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 8.0,
+  "made": "2026-12-30",
+  "rubric": "hero video (owner 30.12, 37-video analysis)",
+  "idea": "Hero video for the 23:17 slot (owner 30.12 + the 37-video analysis in PLAYBOOK: top videos are a physical fight with an object everyone knows, visible from frame 0; statement title '... be like…'; no Part 2; Biscuit not central). Frame 0: Stick's whole straining face next to a giant champagne bottle (IT WON'T POP.). He sets it on the floor and heaves with his whole body, bites the cork; midnight, fireworks; he gives up and sets it down — POP: the cork ricochets off the lamp and his cap, foam geysers over him, the cork drops into his mouth. HAPPY NEW YEAR. Biscuit runs in for a cameo and laps the foam. Signature ending: cap_fix + stick_logo.",
+  "research": "PLAYBOOK 30.12 analysis: tangled_lights 3,140, captcha 2,565, the_box 2,560, self_checkout 2,098 — fights with universally known objects.",
+  "hook": {
+    "score": 8.5,
+    "rounds": 4,
+    "note": "8.6 at round 4; re-checked after the storyboard edit: 8.4 -> 8.5 (innuendo risk at 1.5 s removed)"
+  },
+  "critic": {
+    "total": 83,
+    "passed": true,
+    "rounds": 3,
+    "threshold": 75,
+    "points": {
+      "hook": 13,
+      "story": 12,
+      "visual": 12,
+      "characters": 9,
+      "pacing": 8,
+      "sound": 8,
+      "errors": 8,
+      "script_match": 8,
+      "duration": 5
+    },
+    "fixes": [
+      "3.4–3.9 с: развернуть Стика спиной или в профиль влево (лицо от бутылки, руки в стороны «всё»), бутылка за спиной. Иначе POP не читается как «стоило отвернуться».",
+      "6.0–7.3 с: дать действие — Стик выплёвывает или жуёт пробку, мокрый вздох, Бисквит заметно лакает. Либо сократить этот кусок до ~0.6 с (ролик станет 7.3 с — тогда добавить 0.7 с действия в середину, чтобы остаться ≥ 8 с).",
+      "5.45–7.3 с: стинг HAPPY NEW YEAR ~1 с, добавить хвост салюта и весёлые плаки, чтобы микс не падал до −30 dB.",
+      "5.6–8.0 с: вернуть салют в окно на HAPPY NEW YEAR.",
+      "2.0–2.4, 4.2, 5.2 с: сдвинуть часы влево или выше, чтобы не перекрывали кепку.",
+      "1.0–1.1 и 1.75–1.85 с: сгладить переходы (4–6 кадров движения или явная склейка со вспышкой) вместо скачка позы.",
+      "4.4–5.4 с: пену сделать белее и с контуром, чтобы на красной кепке не было розового пятна; не закрывать глаза на 5.0 с — шок должен быть виден.",
+      "0.6–1.2 с: убрать или приглушить салют у края окна.",
+      "Описание: заменить «Twist. Pull. Bite.» на «Pull. Knees. Bite.» — кручения в ролике больше нет.",
+      "script.json: обновить поле idea (без «крутит» и рикошета от часов)."
+    ],
+    "summary": "Раунд 2: 83/100 (было 76) — планка 80 пройдена. Правки сработали: колени и укус читаются, полночь с крупной 00:00 и вспышкой, пробка со следом, кульминация на среднем и крупном плане, пробка во рту видна. Остаётся: отворот спиной на 3.4–3.9 с не читается (лицо смотрит на бутылку); провис 6.0–7.3 с; часы налезают на кепку; салют гаснет к HAPPY NEW YEAR; в описании осталось «Twist», а сцену с кручен"
+  },
+  "producer": {
+    "score": 7.3,
+    "passed": true,
+    "rounds": 2
+  }
+}
