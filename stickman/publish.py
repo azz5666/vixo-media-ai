@@ -165,6 +165,8 @@ def report_text(meta: dict, lines) -> str:
     return "\n".join(text)[:4000]
 
 
+HOOK_MIN = 8  # владелец 30.12: публикуем только ролики с хуком от 8
+
 CTA = ("What should Stick do next? Tell us in the comments \U0001F447\n"
        "\U0001F3AC Want a custom stickman animation? https://www.fiverr.com/oneminutestick")
 _TAIL_TAGS = re.compile(r"^(.*?)\s+((?:#\w+\s*)+)$", re.S)
@@ -208,6 +210,14 @@ def run(slug: str, video: Path, env=None, tg_http=None, yt_http=None, published_
         if token is not None:
             telegram.send_message(token, chat, "⛔ «%s» не опубликован: не прошёл приёмку продюсера (%s/10)."
                                   % (meta["title"], meta["producer"].get("score")), http=tg_http)
+        return 1
+    hook = (meta.get("hook") or {}).get("score")
+    if isinstance(hook, (int, float)) and hook < HOOK_MIN and not prod.get("owner_override"):
+        # Правило владельца 30.12: ролик с хуком ниже 8 на канал не идёт, даже при always_publish.
+        print("Хук %s/10 ниже %s - не публикую" % (hook, HOOK_MIN), flush=True)
+        if token is not None:
+            telegram.send_message(token, chat, "⛔ «%s» не опубликован: хук %s/10 ниже %s. Нужен ролик из резерва."
+                                  % (meta["title"], hook, HOOK_MIN), http=tg_http)
         return 1
     ok, why = company_gate.check(meta)
     if not ok:

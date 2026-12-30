@@ -110,6 +110,20 @@ def test_publish_refuses_episode_rejected_by_producer(tmp_path, monkeypatch):
     assert "не прошёл приёмку" in tg.calls[0][1]["text"]
 
 
+def test_publish_refuses_weak_hook_even_with_always_publish(tmp_path, monkeypatch):
+    video = tmp_path / "v.mp4"; video.write_bytes(b"0" * 10)
+    meta = dict(publish.load_meta(EPISODES[0]))
+    meta["producer"] = {"score": 8.0, "passed": True}
+    meta["hook"] = {"score": 7.2, "rounds": 3}
+    monkeypatch.setattr(publish, "load_meta", lambda slug: meta)
+    monkeypatch.setattr(publish.company_gate, "always_publish", lambda: True)
+    tg = Tg()
+    env = {"TELEGRAM_BOT_TOKEN": "123456789:AAH_fake-token-for-tests_0123456789abc", "TELEGRAM_CHAT_ID": "42"}
+    assert publish.run(EPISODES[0], video, env=env, tg_http=tg, published_dir=tmp_path / "pub") == 1
+    assert [c[0] for c in tg.calls] == ["sendMessage"]
+    assert "хук 7.2/10" in tg.calls[0][1]["text"]
+
+
 def test_owner_can_override_producer_rejection(tmp_path, monkeypatch):
     video = tmp_path / "v.mp4"; video.write_bytes(b"0" * 10)
     meta = publish.load_meta(EPISODES[0])
