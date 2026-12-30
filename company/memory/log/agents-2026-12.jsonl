@@ -256,3 +256,4 @@
 {"agent": "story_writer", "episode": "champagne_pop", "event": "script_ok", "ts": "2026-12-30T18:39:53Z"}
 {"agent": "story_writer", "episode": "champagne_pop", "event": "script_ok", "ts": "2026-12-30T18:43:20Z"}
 {"agent": "story_writer", "episode": "champagne_pop", "event": "script_ok", "ts": "2026-12-30T18:47:22Z"}
+{"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2026-12-30T23:22:41Z", "videos": 60}
