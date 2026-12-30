@@ -165,7 +165,8 @@ def report_text(meta: dict, lines) -> str:
     return "\n".join(text)[:4000]
 
 
-CTA = "What should Stick do next? Tell us in the comments \U0001F447"
+CTA = ("What should Stick do next? Tell us in the comments \U0001F447\n"
+       "\U0001F3AC Want a custom stickman animation? https://www.fiverr.com/oneminutestick")
 _TAIL_TAGS = re.compile(r"^(.*?)\s+((?:#\w+\s*)+)$", re.S)
 
 
