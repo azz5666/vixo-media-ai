@@ -261,3 +261,4 @@
 {"agent": "critic", "episode": "champagne_pop", "event": "verdict", "passed": true, "round": 3, "total": 83, "ts": "2026-12-30T23:24:56Z"}
 {"agent": "story_writer", "episode": "champagne_pop", "event": "script_ok", "ts": "2026-12-30T23:24:56Z"}
 {"agent": "producer", "episode": "champagne_pop", "event": "step", "note": "", "round": 1, "slot": "2026-12-30T23", "ts": "2026-12-30T23:24:56Z"}
+{"agent": "company", "episodes": ["champagne_pop"], "event": "cycle_finish", "ok": true, "slot": "2026-12-30T23", "steps": 1, "summary": "HERO champagne_pop published x2U2MlrOFYQ; hook 8.5 (4 rounds + storyboard re-check), critic 83, producer 7.3; Board 31.12 saved; midnight_storage to reserve", "ts": "2026-12-30T23:27:27Z"}
