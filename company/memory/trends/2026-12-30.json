@@ -1,0 +1,811 @@
+{
+ "date": "2026-12-30",
+ "taken_at": "2026-12-30T04:58:52Z",
+ "source": "YouTube Data API v3 (search.list order=viewCount, videoDuration=short ≤ 4 мин, язык en, регион US; videos.list)",
+ "period_days": 7,
+ "unavailable": {
+  "tiktok": "нет доступа: Research API TikTok выдаётся только после одобрения заявки",
+  "instagram": "нет доступа: у Instagram нет открытого API трендов Reels",
+  "retention": "нет доступа: YouTube Analytics API (удержание, досмотры) не подключён"
+ },
+ "queries": [
+  {
+   "query": "stickman animation",
+   "videos": [
+    {
+     "id": "Qzi2X9FRB-4",
+     "url": "https://youtube.com/shorts/Qzi2X9FRB-4",
+     "title": "Don't Forget The First Man",
+     "channel_id": "UCnIn_6jlKY86w240vNp2jcg",
+     "published_at": "2026-12-28T13:14:22Z",
+     "views": 16239566,
+     "likes": 120286,
+     "comments": 173,
+     "views_per_day": 9807073,
+     "likes_per_100": 0.74
+    },
+    {
+     "id": "dww6P70I2f8",
+     "url": "https://youtube.com/shorts/dww6P70I2f8",
+     "title": "Everyone Was Smiling… Until One Mask Broke 🎭💔 #animation #shorts",
+     "channel_id": "UC4s28Km3knZMwJqdNePEBTA",
+     "published_at": "2026-12-26T01:32:09Z",
+     "views": 33945468,
+     "likes": 353456,
+     "comments": 1091,
+     "views_per_day": 8192355,
+     "likes_per_100": 1.04
+    },
+    {
+     "id": "tVYxRrda1T8",
+     "url": "https://youtube.com/shorts/tVYxRrda1T8",
+     "title": "Kisaan Ke Ek Jugaad Ne Sabko Hairaan Kar Diya! #themadedit #facts #animation #stickmananimation",
+     "channel_id": "UC7tiZWiRAH3JGXHiC_4DWTA",
+     "published_at": "2026-12-28T12:30:02Z",
+     "views": 13387276,
+     "likes": 107364,
+     "comments": 55,
+     "views_per_day": 7937008,
+     "likes_per_100": 0.8
+    },
+    {
+     "id": "zgpcV45i7DI",
+     "url": "https://youtube.com/shorts/zgpcV45i7DI",
+     "title": "Would you have stayed quiet?",
+     "channel_id": "UCTb0WEEZKva-8K05UbjxTCg",
+     "published_at": "2026-12-23T14:25:13Z",
+     "views": 18052585,
+     "likes": 105086,
+     "comments": 314,
+     "views_per_day": 2732465,
+     "likes_per_100": 0.58
+    },
+    {
+     "id": "86NpBdagpok",
+     "url": "https://youtube.com/shorts/86NpBdagpok",
+     "title": "Everyone Dropped It. He Didn't. 🧱 #shorts ",
+     "channel_id": "UCxGUpov-lJscSTqcxqoqFGw",
+     "published_at": "2026-12-25T23:00:36Z",
+     "views": 8388039,
+     "likes": 24575,
+     "comments": 35,
+     "views_per_day": 1974215,
+     "likes_per_100": 0.29
+    },
+    {
+     "id": "QyYUknFRBjs",
+     "url": "https://youtube.com/shorts/QyYUknFRBjs",
+     "title": "They Used Your Bridge. You Kept The Skill #motivation #stickman #animation #phonk",
+     "channel_id": "UCAtPVuKnwSzq91BM1UhqWrA",
+     "published_at": "2026-12-26T17:27:17Z",
+     "views": 5883570,
+     "likes": 39384,
+     "comments": 35,
+     "views_per_day": 1690551,
+     "likes_per_100": 0.67
+    },
+    {
+     "id": "tbmecZ868WU",
+     "url": "https://youtube.com/shorts/tbmecZ868WU",
+     "title": "The Box Only Opens From the Inside. #shorts #stickman #animation",
+     "channel_id": "UCk-MuAd0p2_AodurTibsXeg",
+     "published_at": "2026-12-26T16:00:14Z",
+     "views": 5304017,
+     "likes": 35147,
+     "comments": 60,
+     "views_per_day": 1498005,
+     "likes_per_100": 0.66
+    },
+    {
+     "id": "A5bmUijGxFU",
+     "url": "https://youtube.com/shorts/A5bmUijGxFU",
+     "title": "Nobody Checked If The Door Was Locked #motivation #animation  #discipline #beatsaber #edit",
+     "channel_id": "UCRebdHSR0v4fLqEz9PkbIAw",
+     "published_at": "2026-12-23T17:43:05Z",
+     "views": 9454252,
+     "likes": 35416,
+     "comments": 33,
+     "views_per_day": 1461403,
+     "likes_per_100": 0.37
+    },
+    {
+     "id": "FLhl0_YG4Zk",
+     "url": "https://youtube.com/shorts/FLhl0_YG4Zk",
+     "title": "Breaking Free! Who Would You Go Back For? #discipline #stickman #animation",
+     "channel_id": "UCV4HS8mya4ICtei0zVxNZdw",
+     "published_at": "2026-12-23T18:19:11Z",
+     "views": 8781327,
+     "likes": 49513,
+     "comments": 88,
+     "views_per_day": 1362666,
+     "likes_per_100": 0.56
+    },
+    {
+     "id": "FKhAp7-Olyw",
+     "url": "https://youtube.com/shorts/FKhAp7-Olyw",
+     "title": "His Boss Took Every Diamond… But Missed One Thing! #animation #shorts",
+     "channel_id": "UCc5xXpkKcgH7dcG1m_UWPXA",
+     "published_at": "2026-12-26T03:57:15Z",
+     "views": 4607278,
+     "likes": 31011,
+     "comments": 31,
+     "views_per_day": 1139628,
+     "likes_per_100": 0.67
+    }
+   ],
+   "median_views": 5883570,
+   "top_title_words": [
+    "stickman",
+    "one",
+    "was",
+    "everyone",
+    "would",
+    "motivation",
+    "discipline"
+   ]
+  },
+  {
+   "query": "funny animation shorts",
+   "videos": [
+    {
+     "id": "HDSoNZw7V1A",
+     "url": "https://youtube.com/shorts/HDSoNZw7V1A",
+     "title": "Merry Christmas！！#actuation #funny #butifyoucloseyoureyes #gracioso #comedy #fortnite #herramientas",
+     "channel_id": "UCKnkhv8aFOzKF6YbD7G2UCw",
+     "published_at": "2026-12-25T01:00:35Z",
+     "views": 46857431,
+     "likes": 281248,
+     "comments": 306,
+     "views_per_day": 9071272,
+     "likes_per_100": 0.6
+    },
+    {
+     "id": "tVYxRrda1T8",
+     "url": "https://youtube.com/shorts/tVYxRrda1T8",
+     "title": "Kisaan Ke Ek Jugaad Ne Sabko Hairaan Kar Diya! #themadedit #facts #animation #stickmananimation",
+     "channel_id": "UC7tiZWiRAH3JGXHiC_4DWTA",
+     "published_at": "2026-12-28T12:30:02Z",
+     "views": 13387276,
+     "likes": 107364,
+     "comments": 55,
+     "views_per_day": 7937008,
+     "likes_per_100": 0.8
+    },
+    {
+     "id": "qOAp5qoceO0",
+     "url": "https://youtube.com/shorts/qOAp5qoceO0",
+     "title": "Every Morning, the Sky Tries to Crush Us 😨  #robloxanimation #animation #funny",
+     "channel_id": "UCyc0WoXrgxKMiij4NOcFRzA",
+     "published_at": "2026-12-27T15:43:26Z",
+     "views": 17878223,
+     "likes": 362249,
+     "comments": 16758,
+     "views_per_day": 7004516,
+     "likes_per_100": 2.03
+    },
+    {
+     "id": "bL86Yv4g7WE",
+     "url": "https://youtube.com/shorts/bL86Yv4g7WE",
+     "title": "Whose grip is strongest #animals #animation #funny",
+     "channel_id": "UCLvLvHlnxKx8SOZYvMegHaw",
+     "published_at": "2026-12-27T13:02:21Z",
+     "views": 15560218,
+     "likes": 69895,
+     "comments": 190,
+     "views_per_day": 5840378,
+     "likes_per_100": 0.45
+    },
+    {
+     "id": "RLvJtykc67c",
+     "url": "https://youtube.com/shorts/RLvJtykc67c",
+     "title": "क्या ये मजदूर पागल है? #funny #animation #khabrikabootar",
+     "channel_id": "UCsQL8qz4sJ1yZ44Bb1ezeWg",
+     "published_at": "2026-12-28T13:52:20Z",
+     "views": 7108291,
+     "likes": 44546,
+     "comments": 86,
+     "views_per_day": 4362152,
+     "likes_per_100": 0.63
+    },
+    {
+     "id": "sk6a38-XmVU",
+     "url": "https://youtube.com/shorts/sk6a38-XmVU",
+     "title": "Grim Reaper’s Christmas Eve (Cat Lover vs Grim Reaper Special) 🎄💀#Christmas #Shorts #anime #cat",
+     "channel_id": "UCvmmTtQCfB0aphHYItxR0gQ",
+     "published_at": "2026-12-24T10:00:33Z",
+     "views": 13947688,
+     "likes": 983522,
+     "comments": 3827,
+     "views_per_day": 2408719,
+     "likes_per_100": 7.05
+    },
+    {
+     "id": "PX1RJ3OLVcU",
+     "url": "https://youtube.com/shorts/PX1RJ3OLVcU",
+     "title": "He drank the WHOLE sea 🌊🥤 #roblox  #funny #memes #animation",
+     "channel_id": "UCempQYMx-XvBvlQH5gDu7nw",
+     "published_at": "2026-12-25T21:00:39Z",
+     "views": 8759041,
+     "likes": 35851,
+     "comments": 24,
+     "views_per_day": 2021894,
+     "likes_per_100": 0.41
+    },
+    {
+     "id": "BWTpEWeVsQc",
+     "url": "https://youtube.com/shorts/BWTpEWeVsQc",
+     "title": "Quiet! Mom is sleeping 🤯🤦 Animation Meme #superbearadventure #funny",
+     "channel_id": "UCVDke1Y3ILMp8uQEv3QzfDA",
+     "published_at": "2026-12-24T10:35:57Z",
+     "views": 11280346,
+     "likes": 35291,
+     "comments": 112,
+     "views_per_day": 1956384,
+     "likes_per_100": 0.31
+    },
+    {
+     "id": "D_wScNnXVOI",
+     "url": "https://youtube.com/shorts/D_wScNnXVOI",
+     "title": "शादी & couple🤣 #comedy #animation #funny #doomsday #funnyvideo #viral #ytshorts #reels #indian #of",
+     "channel_id": "UC67q15sYfrohzkIkhcbdRvg",
+     "published_at": "2026-12-24T02:00:23Z",
+     "views": 9670698,
+     "likes": 187108,
+     "comments": 492,
+     "views_per_day": 1579160,
+     "likes_per_100": 1.93
+    },
+    {
+     "id": "rvpeZ3pNBPM",
+     "url": "https://youtube.com/shorts/rvpeZ3pNBPM",
+     "title": "POV: Evil Pomni and Evil Jax in Lalalala 🙀 [TADC ANIMATION] #jax #pomni #tadc",
+     "channel_id": "UCp2p0bwcBlAQVSmoGqWX5cA",
+     "published_at": "2026-12-25T17:08:21Z",
+     "views": 6923087,
+     "likes": 43568,
+     "comments": 573,
+     "views_per_day": 1540718,
+     "likes_per_100": 0.63
+    }
+   ],
+   "median_views": 8759041,
+   "top_title_words": [
+    "comedy",
+    "christmas"
+   ]
+  },
+  {
+   "query": "money tips",
+   "videos": [
+    {
+     "id": "mPxOSYfKkTw",
+     "url": "https://youtube.com/shorts/mPxOSYfKkTw",
+     "title": "Gato hidráulico casero sin gastar dinero #tips #construction",
+     "channel_id": "UCZzuWPM8bVCpTKzM5-PFvCw",
+     "published_at": "2026-12-27T21:20:56Z",
+     "views": 1759682,
+     "likes": 18172,
+     "comments": 506,
+     "views_per_day": 759134,
+     "likes_per_100": 1.03
+    },
+    {
+     "id": "mCDj6thpO68",
+     "url": "https://youtube.com/shorts/mCDj6thpO68",
+     "title": "Prensa casera sin gastar dinero #tips #construction",
+     "channel_id": "UCZzuWPM8bVCpTKzM5-PFvCw",
+     "published_at": "2026-12-26T21:02:52Z",
+     "views": 1496549,
+     "likes": 11501,
+     "comments": 89,
+     "views_per_day": 449339,
+     "likes_per_100": 0.77
+    },
+    {
+     "id": "-gmVWtKmG5w",
+     "url": "https://youtube.com/shorts/-gmVWtKmG5w",
+     "title": "#chanakyaniti #chanakya #moneytips #telugumotivation #lifelessons #shorts #telugushorts #viralshorts",
+     "channel_id": "UChwkXIod92y2t5ljijv4e6Q",
+     "published_at": "2026-12-26T10:50:25Z",
+     "views": 1361072,
+     "likes": 0,
+     "comments": 10,
+     "views_per_day": 362385,
+     "likes_per_100": 0.0
+    },
+    {
+     "id": "zY1Rs6bIaog",
+     "url": "https://youtube.com/shorts/zY1Rs6bIaog",
+     "title": "Torn or damaged currency notes #currency #finance #rbi #money #financetips #reels #video #viral",
+     "channel_id": "UCcjJnqrT-haxAjxhIxIpaAQ",
+     "published_at": "2026-12-27T14:44:53Z",
+     "views": 395899,
+     "likes": 5643,
+     "comments": 23,
+     "views_per_day": 152677,
+     "likes_per_100": 1.43
+    },
+    {
+     "id": "FS5I7A_5ojU",
+     "url": "https://youtube.com/shorts/FS5I7A_5ojU",
+     "title": "Important Financial Tasks to Complete Before December 31 | Money Tips 2026",
+     "channel_id": "UCA3DssF2XghmaWMLKvJxAAw",
+     "published_at": "2026-12-29T11:28:46Z",
+     "views": 96727,
+     "likes": 51,
+     "comments": 1,
+     "views_per_day": 132641,
+     "likes_per_100": 0.05
+    },
+    {
+     "id": "rkGLkb-U-LQ",
+     "url": "https://youtube.com/shorts/rkGLkb-U-LQ",
+     "title": "age with money 🤑💯💯...#shorts #ytshorts #moneytips #motivation #power #moneygain #true #relo",
+     "channel_id": "UCyEaN6nOqbleoPvkC9S6IwA",
+     "published_at": "2026-12-24T14:05:28Z",
+     "views": 683065,
+     "likes": 1483,
+     "comments": 35,
+     "views_per_day": 121532,
+     "likes_per_100": 0.22
+    },
+    {
+     "id": "N9DRZ0acRQQ",
+     "url": "https://youtube.com/shorts/N9DRZ0acRQQ",
+     "title": "ये लाइसेंस लो और पैसौ की फैक्ट्री लगाओ #motivation #businessgrowth #moneymindset #moneytips #shorts",
+     "channel_id": "UCmy7q8VUfxgZGtZXzTiRa4Q",
+     "published_at": "2026-12-29T12:38:51Z",
+     "views": 80707,
+     "likes": 111,
+     "comments": 1,
+     "views_per_day": 118587,
+     "likes_per_100": 0.14
+    },
+    {
+     "id": "FO7Gq682D88",
+     "url": "https://youtube.com/shorts/FO7Gq682D88",
+     "title": "ਇਸ Couple ਨੇ ਲਗਾਇਆ ਕਮਾਲ ਦਾ ਦਿਮਾਗ਼! 🤯 | Genius move by this couple |",
+     "channel_id": "UCOXXgTgSuuYnXV3wjRNYfkg",
+     "published_at": "2026-12-26T09:07:01Z",
+     "views": 443102,
+     "likes": 9091,
+     "comments": 72,
+     "views_per_day": 115762,
+     "likes_per_100": 2.05
+    },
+    {
+     "id": "-IceJYF3MC0",
+     "url": "https://youtube.com/shorts/-IceJYF3MC0",
+     "title": "Section 179 Explained! 💸🚗 #finance #moneytips #financetips",
+     "channel_id": "UC2zVhoKml5z9cGsiptWxCgA",
+     "published_at": "2026-12-29T19:15:38Z",
+     "views": 39472,
+     "likes": 887,
+     "comments": 16,
+     "views_per_day": 97456,
+     "likes_per_100": 2.25
+    },
+    {
+     "id": "zEQIn9bxMsw",
+     "url": "https://youtube.com/shorts/zEQIn9bxMsw",
+     "title": "Retirement Pension Calculation 2026: CCS Pension Rules  | Money Tips India",
+     "channel_id": "UCi9YZGB0LyrCCEBymYU-QUQ",
+     "published_at": "2026-12-24T02:30:06Z",
+     "views": 382241,
+     "likes": 541,
+     "comments": 3,
+     "views_per_day": 62628,
+     "likes_per_100": 0.14
+    }
+   ],
+   "median_views": 221659,
+   "top_title_words": [
+    "tips",
+    "moneytips",
+    "money",
+    "dinero",
+    "construction",
+    "gastar",
+    "sin",
+    "finance"
+   ]
+  },
+  {
+   "query": "side hustle",
+   "videos": [
+    {
+     "id": "YREIGa93YTc",
+     "url": "https://youtube.com/shorts/YREIGa93YTc",
+     "title": "Thar vs Dumper",
+     "channel_id": "UCByzru-dX0cypuKoNRXsAvQ",
+     "published_at": "2026-12-29T08:45:45Z",
+     "views": 399611,
+     "likes": 13119,
+     "comments": 90,
+     "views_per_day": 474347,
+     "likes_per_100": 3.28
+    },
+    {
+     "id": "oa-R2z0xu70",
+     "url": "https://youtube.com/shorts/oa-R2z0xu70",
+     "title": "Whimsy maxing my small business",
+     "channel_id": "UCAJCPiSPLa8EMOzr_hnzEkw",
+     "published_at": "2026-12-24T00:34:02Z",
+     "views": 585522,
+     "likes": 28879,
+     "comments": 106,
+     "views_per_day": 94684,
+     "likes_per_100": 4.93
+    },
+    {
+     "id": "tH7nELZSKkM",
+     "url": "https://youtube.com/shorts/tH7nELZSKkM",
+     "title": "YOU WON'T BELIEVE WHAT HE'S DOING DOORDASH IN!",
+     "channel_id": "UCPAuqGQhQhvONrVrESVYamg",
+     "published_at": "2026-12-23T15:49:32Z",
+     "views": 407032,
+     "likes": 10746,
+     "comments": 818,
+     "views_per_day": 62159,
+     "likes_per_100": 2.64
+    },
+    {
+     "id": "uwzQQzlS1-c",
+     "url": "https://youtube.com/shorts/uwzQQzlS1-c",
+     "title": "Mike Epps reveals his secret 7-Eleven side hustle 😭😂 #mikeepps #comedy #7eleven @deoncole",
+     "channel_id": "UCOnsaSYbvdsaipYkNZYyLww",
+     "published_at": "2026-12-23T18:19:05Z",
+     "views": 320831,
+     "likes": 0,
+     "comments": 98,
+     "views_per_day": 49785,
+     "likes_per_100": 0.0
+    },
+    {
+     "id": "Ec_ckxrfacA",
+     "url": "https://youtube.com/shorts/Ec_ckxrfacA",
+     "title": "She got her side business 😭",
+     "channel_id": "UCMmawp5_xFc-KW3Hgj12kfg",
+     "published_at": "2026-12-26T23:00:26Z",
+     "views": 157932,
+     "likes": 0,
+     "comments": 16,
+     "views_per_day": 48610,
+     "likes_per_100": 0.0
+    },
+    {
+     "id": "yKdoPa-X9fA",
+     "url": "https://youtube.com/shorts/yKdoPa-X9fA",
+     "title": "this is an actual game changer btw #fyp #unemployed #sidehustle #teamilyaipartner #houston @teamily_",
+     "channel_id": "UCA94-FOBXK1txWbJm-DmXpg",
+     "published_at": "2026-12-25T10:00:44Z",
+     "views": 155428,
+     "likes": 10870,
+     "comments": 1192,
+     "views_per_day": 32445,
+     "likes_per_100": 6.99
+    },
+    {
+     "id": "-45aww490yo",
+     "url": "https://youtube.com/shorts/-45aww490yo",
+     "title": "Earn 50k per month as a side income",
+     "channel_id": "UCqCBObwcG_mX6ESgkSpFMBQ",
+     "published_at": "2026-12-23T08:17:11Z",
+     "views": 221659,
+     "likes": 6791,
+     "comments": 18,
+     "views_per_day": 32301,
+     "likes_per_100": 3.06
+    },
+    {
+     "id": "TeqKJSeW5hU",
+     "url": "https://youtube.com/shorts/TeqKJSeW5hU",
+     "title": "5 Boring Businesses That Will Make You 100k+ in 2027 #shorts #sidehustle",
+     "channel_id": "UCMc1KbZXQewMq0T5hgZwiqQ",
+     "published_at": "2026-12-24T15:30:20Z",
+     "views": 158540,
+     "likes": 3261,
+     "comments": 78,
+     "views_per_day": 28506,
+     "likes_per_100": 2.06
+    },
+    {
+     "id": "uVTlUkBW_1s",
+     "url": "https://youtube.com/shorts/uVTlUkBW_1s",
+     "title": "How you can make $$$ from YOUR couch! #money #finance #sidehustle #wealth #work",
+     "channel_id": "UCgbXT2QuTj4SYxaWCs3vuAw",
+     "published_at": "2026-12-27T17:30:04Z",
+     "views": 51605,
+     "likes": 2633,
+     "comments": 22,
+     "views_per_day": 20822,
+     "likes_per_100": 5.1
+    },
+    {
+     "id": "XUyugUfk03c",
+     "url": "https://youtube.com/shorts/XUyugUfk03c",
+     "title": "Apparently everyone is sick today 🤒 #delivery #sidehustles #shopping #groceries #money #pharmacy",
+     "channel_id": "UCE1-t5kUSwVSsvJyqwvunEg",
+     "published_at": "2026-12-24T01:16:46Z",
+     "views": 109833,
+     "likes": 6260,
+     "comments": 92,
+     "views_per_day": 17846,
+     "likes_per_100": 5.7
+    }
+   ],
+   "median_views": 155428,
+   "top_title_words": [
+    "side",
+    "sidehustle",
+    "business",
+    "make",
+    "money"
+   ]
+  },
+  {
+   "query": "small business story",
+   "videos": [
+    {
+     "id": "TKLNOAUJNSM",
+     "url": "https://youtube.com/shorts/TKLNOAUJNSM",
+     "title": "Band Dhabe Ke ₹60 Lakh Kyun Diye? | Highway Dhaba Business Story #dhaba #businessstory",
+     "channel_id": "UC0z07LaPfKMAmGtmgBOwp4g",
+     "published_at": "2026-12-25T08:39:10Z",
+     "views": 1865627,
+     "likes": 33426,
+     "comments": 15,
+     "views_per_day": 384902,
+     "likes_per_100": 1.79
+    },
+    {
+     "id": "ui-el7OfI0I",
+     "url": "https://youtube.com/shorts/ui-el7OfI0I",
+     "title": "The Genius Business Model Behind \"No-Cost EMI\"",
+     "channel_id": "UC7PpdeYy683snrw6mrm_qwQ",
+     "published_at": "2026-12-25T05:23:42Z",
+     "views": 891945,
+     "likes": 14031,
+     "comments": 29,
+     "views_per_day": 179006,
+     "likes_per_100": 1.57
+    },
+    {
+     "id": "h47Kyd504DY",
+     "url": "https://youtube.com/shorts/h47Kyd504DY",
+     "title": "চা ফ্রি, তবু লাভ তিন গুণ! 😱 টাকা আসে কোথা থেকে?",
+     "channel_id": "UCZ08B5yl4Zq7qHal-jj6hWA",
+     "published_at": "2026-12-28T13:59:14Z",
+     "views": 236234,
+     "likes": 3908,
+     "comments": 27,
+     "views_per_day": 145397,
+     "likes_per_100": 1.65
+    },
+    {
+     "id": "WykrX7c4-nA",
+     "url": "https://youtube.com/shorts/WykrX7c4-nA",
+     "title": "True Kindness Never Makes Someone Feel Small — A Story That Will Touch Your Soul | Future Wisdom",
+     "channel_id": "UCMPAO1CIDHO7-zxLoXLa0MQ",
+     "published_at": "2026-12-25T12:45:01Z",
+     "views": 543012,
+     "likes": 17994,
+     "comments": 39,
+     "views_per_day": 116120,
+     "likes_per_100": 3.31
+    },
+    {
+     "id": "iHT60LhvYqw",
+     "url": "https://youtube.com/shorts/iHT60LhvYqw",
+     "title": "#Sara #WomenEntrepreneur #WomenEmpowerment #InspirationalStory #LoveMarriage #SmallBusiness #FoodBus",
+     "channel_id": "UCyreJ-s8o74LWQVuY1BLsNg",
+     "published_at": "2026-12-25T03:20:21Z",
+     "views": 511699,
+     "likes": 0,
+     "comments": 4,
+     "views_per_day": 100958,
+     "likes_per_100": 0.0
+    },
+    {
+     "id": "gmzRFw6SMIg",
+     "url": "https://youtube.com/shorts/gmzRFw6SMIg",
+     "title": "₹49 ki thali ne grahak chheene, phir aaya ₹36,000 munafa",
+     "channel_id": "UC1cRHjcRZbVqJp4DBEW480Q",
+     "published_at": "2026-12-27T12:02:58Z",
+     "views": 223349,
+     "likes": 3495,
+     "comments": 4,
+     "views_per_day": 82554,
+     "likes_per_100": 1.56
+    },
+    {
+     "id": "X_zh5CqOt1Y",
+     "url": "https://youtube.com/shorts/X_zh5CqOt1Y",
+     "title": "Kabad se... lakhon ka business!",
+     "channel_id": "UCXqj1Kn-WhP9hxMVknjbPBA",
+     "published_at": "2026-12-28T11:45:02Z",
+     "views": 126975,
+     "likes": 2385,
+     "comments": 7,
+     "views_per_day": 73911,
+     "likes_per_100": 1.88
+    },
+    {
+     "id": "MbEQVbftEAQ",
+     "url": "https://youtube.com/shorts/MbEQVbftEAQ",
+     "title": "திருப்பூர்ல 3 நாள் கடைய மூடினாங்க. ஏன்? | She closed her shop for 3 days",
+     "channel_id": "UCuyaS6NsKQWXIp0F14JGu5A",
+     "published_at": "2026-12-24T00:30:10Z",
+     "views": 398021,
+     "likes": 7072,
+     "comments": 12,
+     "views_per_day": 64336,
+     "likes_per_100": 1.78
+    },
+    {
+     "id": "1YGmbXjg8Kg",
+     "url": "https://youtube.com/shorts/1YGmbXjg8Kg",
+     "title": "How to Start a Business With Little Money #shorts",
+     "channel_id": "UCntO3KbphUkj7slydJuMd2Q",
+     "published_at": "2026-12-24T05:08:13Z",
+     "views": 235458,
+     "likes": 8039,
+     "comments": 16,
+     "views_per_day": 39285,
+     "likes_per_100": 3.41
+    },
+    {
+     "id": "bIqYh-PHEOM",
+     "url": "https://youtube.com/shorts/bIqYh-PHEOM",
+     "title": "न कोई वकील बैठा, न दुकान खुली... फिर भी तहसील के खाली हॉल से कमाए ₹40,000 महीना!  Business ideas",
+     "channel_id": "UCdEuC3eBayiRDHiUmmeAUnQ",
+     "published_at": "2026-12-27T09:30:16Z",
+     "views": 95138,
+     "likes": 0,
+     "comments": 3,
+     "views_per_day": 33838,
+     "likes_per_100": 0.0
+    }
+   ],
+   "median_views": 223349,
+   "top_title_words": [
+    "business",
+    "story"
+   ]
+  },
+  {
+   "query": "entrepreneur funny",
+   "videos": [
+    {
+     "id": "Ur4vK85mTvI",
+     "url": "https://youtube.com/shorts/Ur4vK85mTvI",
+     "title": "Trying to get a Christmas deal! #pizza #pasta #italianfood #dinnertime #calgary #entrepreneur #viral",
+     "channel_id": "UC1gKB8cepF3f4kuLYdRb-Lw",
+     "published_at": "2026-12-25T16:00:34Z",
+     "views": 524599,
+     "likes": 12894,
+     "comments": 409,
+     "views_per_day": 115538,
+     "likes_per_100": 2.46
+    },
+    {
+     "id": "mAdziAUibMw",
+     "url": "https://youtube.com/shorts/mAdziAUibMw",
+     "title": "sac the QUEEN #filter #edit #funny #gothamchess #chess",
+     "channel_id": "UC9768rD3zNPrnM4W9FAoUVw",
+     "published_at": "2026-12-29T08:13:15Z",
+     "views": 26893,
+     "likes": 129,
+     "comments": 8,
+     "views_per_day": 31089,
+     "likes_per_100": 0.48
+    },
+    {
+     "id": "aWPgVaxDbhk",
+     "url": "https://youtube.com/shorts/aWPgVaxDbhk",
+     "title": "Mon accompagnement en bio #succes #entrepreneur",
+     "channel_id": "UCTapwJaEhLzc-huxSwVtAbQ",
+     "published_at": "2026-12-24T09:42:53Z",
+     "views": 156424,
+     "likes": 3191,
+     "comments": 14,
+     "views_per_day": 26956,
+     "likes_per_100": 2.04
+    },
+    {
+     "id": "efTVUVzIM-0",
+     "url": "https://youtube.com/shorts/efTVUVzIM-0",
+     "title": "THERE IS NO FREE ENERGY #energy #electrical #funny",
+     "channel_id": "UCJ0-OtVpF0wOKEqT2Z1HEtA",
+     "published_at": "2026-12-23T15:35:59Z",
+     "views": 173156,
+     "likes": 5923,
+     "comments": 294,
+     "views_per_day": 26405,
+     "likes_per_100": 3.42
+    },
+    {
+     "id": "EFfpRpBAiBI",
+     "url": "https://youtube.com/shorts/EFfpRpBAiBI",
+     "title": "The hidden problem with distribution #marketing #business #entrepreneur #success #growth #money",
+     "channel_id": "UCDnj9VqulAJOcOBnHrhcGsw",
+     "published_at": "2026-12-25T18:29:21Z",
+     "views": 85179,
+     "likes": 807,
+     "comments": 2,
+     "views_per_day": 19196,
+     "likes_per_100": 0.95
+    },
+    {
+     "id": "2hly0zfZ9pA",
+     "url": "https://youtube.com/shorts/2hly0zfZ9pA",
+     "title": "আম্মার আচারের ব্যবসায় বাজিমাত! শূন্য থেকে শুরু #entrepreneur #shorts",
+     "channel_id": "UCqQo6t-kdMxsQ2nW0kIzjrw",
+     "published_at": "2026-12-24T09:19:45Z",
+     "views": 100594,
+     "likes": 612,
+     "comments": 3,
+     "views_per_day": 17287,
+     "likes_per_100": 0.61
+    },
+    {
+     "id": "bhLNEBwA38o",
+     "url": "https://youtube.com/shorts/bhLNEBwA38o",
+     "title": "Work in jepang as an entrepreneur 🇯🇵🇮🇩 #funny #komedi",
+     "channel_id": "UCrQ6rY3nn5cCo8VEDVmJCrg",
+     "published_at": "2026-12-26T10:00:00Z",
+     "views": 34547,
+     "likes": 248,
+     "comments": 9,
+     "views_per_day": 9113,
+     "likes_per_100": 0.72
+    },
+    {
+     "id": "0QK2IBxCGig",
+     "url": "https://youtube.com/shorts/0QK2IBxCGig",
+     "title": "How You Started a Firewood Business With a Frozen Woodpile",
+     "channel_id": "UCKe3cwdfTQ0l0HO7olAFv9A",
+     "published_at": "2026-12-23T18:44:01Z",
+     "views": 52896,
+     "likes": 832,
+     "comments": 2,
+     "views_per_day": 8230,
+     "likes_per_100": 1.57
+    },
+    {
+     "id": "Y4brQgsTkUA",
+     "url": "https://youtube.com/shorts/Y4brQgsTkUA",
+     "title": "DID YOU SEE THAT COMING? 😱 #viral #funny",
+     "channel_id": "UCmiIzi7nyFnNKWS5SN1nnEg",
+     "published_at": "2026-12-24T16:00:04Z",
+     "views": 41387,
+     "likes": 95,
+     "comments": 1,
+     "views_per_day": 7469,
+     "likes_per_100": 0.23
+    },
+    {
+     "id": "JdUv2ew_Zk4",
+     "url": "https://youtube.com/shorts/JdUv2ew_Zk4",
+     "title": "My christmas day as an 15yo athlete entrepreneur 🎅🏽☀️🇫🇷  #viral #15yo #fyp #running #gym",
+     "channel_id": "UCuSmxQkDPL5wkDkEJJkJ4vA",
+     "published_at": "2026-12-24T18:45:53Z",
+     "views": 37025,
+     "likes": 1711,
+     "comments": 59,
+     "views_per_day": 6824,
+     "likes_per_100": 4.62
+    }
+   ],
+   "median_views": 37025,
+   "top_title_words": [
+    "entrepreneur",
+    "viral",
+    "christmas",
+    "business"
+   ]
+  }
+ ],
+ "errors": [],
+ "ideas": []
+}
