@@ -49,3 +49,4 @@
 - 30.12 13:17 (ЭКСПЕРИМЕНТ E1 «Голос», новогодняя общая боль): When your New Year's resolution lasts 3 minutes — Стик говорит «New year, new me!» (синтез-бубнёж + субтитр), роняет гантель, съедает торт: «...new me starts Monday». 00:03.
 - 30.12 23:17 (HERO по разбору 37 роликов, борьба с предметом): Opening champagne at midnight be like… — пробка не идёт (тянет, на полу, кусает), в 00:00 сдался и отвернулся — POP: лампа, кепка, пена, пробка в рот. Бисквит камео.
 - 31.12 13:17 (ЭКСПЕРИМЕНТ E2 «Серия», Part 1; новинка дня — зимняя улица со снегопадом): The sparkler won't light — ветер, снежинка, снег с козырька; FINALLY! — искра падает в коробку салюта, фитили шипят. PART 2 TOMORROW.
+- 31.12 18:17 (резерв, решение владельца): When you say "I'll start on January 1st" — new_year_start из claude/stickman-reserve.
