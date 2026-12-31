@@ -1,0 +1,42 @@
+{
+  "slug": "sparkler_part1",
+  "title": "The sparkler won't light… 🎇❄️ #Shorts",
+  "description": "Wind. Snowflake. Snow avalanche. FINALLY it lights… and then. 🎇💥\nPart 2 tomorrow!\n\nWhat should Stick do next? Tell us in the comments!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #newyearseve #newyear #sparkler #fireworks #winter #relatable #funny",
+  "tags": [
+    "stickman",
+    "animation",
+    "sparkler",
+    "fireworks",
+    "new years eve",
+    "new year",
+    "winter",
+    "snow",
+    "part 1",
+    "relatable",
+    "funny",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 8.0,
+  "made": "2026-12-31",
+  "rubric": "experiment E2 series (Part 1)",
+  "experiment": "E2",
+  "world_new": "new place: snowy winter street with falling snow",
+  "idea": "Experiment E2 'Series' Part 1 (owner experiment week), New Year's Eve, recipe 'fight with an object everyone knows' (37-video analysis). New in Stick's world (owner 31.12): a snowy winter street. Frame 0: Stick's whole furious face, a sparkler and a lighter by it — the flame dies in a snow gust (IT WON'T LIGHT.); a box of fireworks at his feet. He cups his hands — a snowflake kills the flame; turns his back — snow slides off the awning onto his cap; finally it lights (FINALLY!) — a spark drops into the box, every fuse hisses — FREEZE: PART 2 TOMORROW. Signature ending: cap_fix + stick_logo.",
+  "research": "Owner 29.12: E2 series = Part 1 with a cliffhanger; owner 30.12 analysis: physical fights with known objects; owner 31.12: daily new thing in Stick's world.",
+  "hook": {
+    "score": 8.5,
+    "rounds": 4,
+    "note": "re-checked after the revision (plain wall behind Stick): 8.5"
+  },
+  "critic": {
+    "score": 83,
+    "passed": true,
+    "rounds": 2
+  },
+  "producer": {
+    "score": 6.8,
+    "passed": true
+  }
+}
