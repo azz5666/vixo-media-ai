@@ -270,3 +270,4 @@
 {"agent": "story_writer", "episode": "sparkler_part1", "event": "script_ok", "ts": "2026-12-31T13:36:50Z"}
 {"agent": "producer", "episode": "sparkler_part1", "event": "step", "note": "", "round": 1, "slot": "2026-12-31T13", "ts": "2026-12-31T13:36:50Z"}
 {"agent": "company", "episodes": ["sparkler_part1"], "event": "cycle_finish", "ok": true, "slot": "2026-12-31T13", "steps": 1, "summary": "sparkler_part1 published 2GY-uTDbVKw — experiment E2 Part 1; world new: winter street; hook 8.5, critic 83, producer 6.8", "ts": "2026-12-31T13:39:58Z"}
+{"agent": "story_writer", "episode": "new_year_start", "event": "script_ok", "ts": "2026-12-31T18:18:07Z"}
