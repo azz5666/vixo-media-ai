@@ -15,3 +15,4 @@
 {"agent": "critic", "episode": "ketchup", "event": "verdict", "passed": true, "round": 1, "total": 85, "ts": "2027-01-01T23:36:45Z"}
 {"agent": "story_writer", "episode": "ketchup", "event": "script_ok", "ts": "2027-01-01T23:36:45Z"}
 {"agent": "producer", "episode": "ketchup", "event": "step", "note": "producer 7.3, publish=true (round 2)", "round": 1, "slot": "2027-01-01T23", "ts": "2027-01-01T23:36:45Z"}
+{"agent": "company", "episodes": ["ketchup"], "event": "cycle_finish", "ok": true, "slot": "2027-01-01T23", "steps": 1, "summary": "ketchup GAn7AXFH61Q — Stick vs Everything #1, hook 8.1, critic 85, producer 7.3; новинка: закусочная", "ts": "2027-01-01T23:39:28Z"}
