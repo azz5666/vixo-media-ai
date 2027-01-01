@@ -1,1 +1,7 @@
 {"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2027-01-01T12:40:44Z", "videos": 60}
+{"agent": "company", "event": "cycle_start", "slot": "2027-01-01T13", "ts": "2027-01-01T13:21:57Z"}
+{"agent": "story_writer", "episode": "fireworks_part2", "event": "script_ok", "ts": "2027-01-01T13:24:20Z"}
+{"agent": "story_writer", "episode": "fireworks_part2", "event": "script_ok", "ts": "2027-01-01T13:31:45Z"}
+{"agent": "critic", "episode": "fireworks_part2", "event": "verdict", "passed": true, "round": 1, "total": 77, "ts": "2027-01-01T13:38:43Z"}
+{"agent": "story_writer", "episode": "fireworks_part2", "event": "script_ok", "ts": "2027-01-01T13:38:43Z"}
+{"agent": "producer", "episode": "fireworks_part2", "event": "step", "note": "producer 6.4, publish=true; title 'Stick vs…', Part 2 removed from metadata", "round": 1, "slot": "2027-01-01T13", "ts": "2027-01-01T13:38:43Z"}
