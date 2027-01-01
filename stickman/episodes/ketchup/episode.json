@@ -1,0 +1,39 @@
+{
+  "slug": "ketchup",
+  "title": "Stick vs Everything #1: the KETCHUP 🥒",
+  "description": "What should Stick fight next? 👇\n\nSmack. Shake. Squeeze. Slam. Nothing… then EVERYTHING. 🍔\nStick vs Everything: drop the next enemy in the comments — your ideas go first!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #ketchup #relatable #funny #stickvseverything",
+  "tags": [
+    "stickman",
+    "animation",
+    "ketchup",
+    "burger",
+    "diner",
+    "relatable",
+    "funny",
+    "stick vs everything",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 8.0,
+  "made": "2027-01-02",
+  "rubric": "Stick vs Everything #1 (owner format 01.01)",
+  "sve": 1,
+  "world_new": "new place: a late-night diner (neon burger sign, red booth, chrome table)",
+  "idea": "Stick vs Everything #1: the KETCHUP bottle, in a NEW place — a late-night diner. Frame 0: Stick's whole furious face next to an upside-down ketchup bottle over his burger, smacking its bottom (JUST. ONE. DROP.), badge #1. Each attempt starts before the last ends: smack, shake, squeeze (it bulges), slam it on the table. He peers into the nozzle... SPLAT: the lot, in his face. He wipes, sets the bottle down and shoves it away — it tips over by itself: pfft — ONE perfect drop on the burger. PERFECT. Signature ending: cap_fix + stick_logo; 'What should Stick fight next?' on the last frame.",
+  "research": "Owner format da28319 (Stick vs Everything); jar_open leads Instagram 01.01 (fight with an object); owner tip: mini-hooks at the seams.",
+  "critic": {
+    "score": 85,
+    "passed": true,
+    "rounds": 2
+  },
+  "hook": {
+    "score": 8.1,
+    "rounds": 3
+  },
+  "producer": {
+    "score": 7.3,
+    "passed": true,
+    "rounds": 2
+  }
+}

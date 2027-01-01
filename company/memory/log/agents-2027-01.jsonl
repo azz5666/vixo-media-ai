@@ -6,4 +6,12 @@
 {"agent": "story_writer", "episode": "fireworks_part2", "event": "script_ok", "ts": "2027-01-01T13:38:43Z"}
 {"agent": "producer", "episode": "fireworks_part2", "event": "step", "note": "producer 6.4, publish=true; title 'Stick vs…', Part 2 removed from metadata", "round": 1, "slot": "2027-01-01T13", "ts": "2027-01-01T13:38:43Z"}
 {"agent": "company", "episodes": ["fireworks_part2"], "event": "cycle_finish", "ok": true, "slot": "2027-01-01T13", "steps": 1, "summary": "fireworks_part2 Vqk60LlA8Ng — E2 Part 2 (последний), hook 8.1, critic 77, producer 6.4; новинка: замедление", "ts": "2027-01-01T13:41:28Z"}
+{"agent": "company", "event": "cycle_start", "slot": "2027-01-01T23", "ts": "2027-01-01T23:21:50Z"}
 {"agent": "trend_hunter", "errors": [], "event": "collect", "ts": "2027-01-01T23:22:14Z", "videos": 60}
+{"agent": "board", "event": "report", "file": "2027-01-02.md", "ts": "2027-01-01T23:27:41Z"}
+{"agent": "story_writer", "episode": "ketchup", "event": "script_ok", "ts": "2027-01-01T23:28:11Z"}
+{"agent": "story_writer", "episode": "ketchup", "event": "script_ok", "ts": "2027-01-01T23:30:13Z"}
+{"agent": "story_writer", "episode": "ketchup", "event": "script_ok", "ts": "2027-01-01T23:33:28Z"}
+{"agent": "critic", "episode": "ketchup", "event": "verdict", "passed": true, "round": 1, "total": 85, "ts": "2027-01-01T23:36:45Z"}
+{"agent": "story_writer", "episode": "ketchup", "event": "script_ok", "ts": "2027-01-01T23:36:45Z"}
+{"agent": "producer", "episode": "ketchup", "event": "step", "note": "producer 7.3, publish=true (round 2)", "round": 1, "slot": "2027-01-01T23", "ts": "2027-01-01T23:36:45Z"}
