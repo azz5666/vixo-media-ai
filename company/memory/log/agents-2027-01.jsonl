@@ -5,3 +5,4 @@
 {"agent": "critic", "episode": "fireworks_part2", "event": "verdict", "passed": true, "round": 1, "total": 77, "ts": "2027-01-01T13:38:43Z"}
 {"agent": "story_writer", "episode": "fireworks_part2", "event": "script_ok", "ts": "2027-01-01T13:38:43Z"}
 {"agent": "producer", "episode": "fireworks_part2", "event": "step", "note": "producer 6.4, publish=true; title 'Stick vs…', Part 2 removed from metadata", "round": 1, "slot": "2027-01-01T13", "ts": "2027-01-01T13:38:43Z"}
+{"agent": "company", "episodes": ["fireworks_part2"], "event": "cycle_finish", "ok": true, "slot": "2027-01-01T13", "steps": 1, "summary": "fireworks_part2 Vqk60LlA8Ng — E2 Part 2 (последний), hook 8.1, critic 77, producer 6.4; новинка: замедление", "ts": "2027-01-01T13:41:28Z"}
