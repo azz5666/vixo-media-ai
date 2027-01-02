@@ -1,0 +1,40 @@
+{
+  "slug": "umbrella",
+  "title": "Stick vs Everything #2: the UMBRELLA ☂️",
+  "description": "What should Stick fight next? 👇\n\nThe umbrella 1, Stick 0. Guess what happens next before the countdown ends! ☂️\nStick vs Everything: drop the next enemy in the comments — your ideas go first!\n\nTiny stories. Big twists. Original 2D stickman animation, made with code.\n\n#shorts #stickman #animation #umbrella #rain #relatable #funny #stickvseverything",
+  "tags": [
+    "stickman",
+    "animation",
+    "umbrella",
+    "rain",
+    "wind",
+    "guess what happens next",
+    "relatable",
+    "funny",
+    "stick vs everything",
+    "shorts"
+  ],
+  "language": "en",
+  "format": "stick_vs",
+  "duration": 10.0,
+  "made": "2027-01-02",
+  "rubric": "Stick vs Everything #2 + experiment E3 interactive",
+  "sve": 2,
+  "experiment": "E3",
+  "idea": "Stick vs Everything #2: the UMBRELLA, experiment E3 'guess what happens next'. Frame 0: Stick's whole furious face next to a yellow umbrella the wind flipped inside out, rain (STUPID. UMBRELLA.), badge #2. He snaps it back, it flips again; the wind drags him on his heels; he closes it, it POPS open in his face; a gust LIFTS him — FREEZE: WHAT HAPPENS NEXT? 3-2-1. Answer: the wind just stops — SPLASH into a puddle, the rain stops, the sun comes out, and the water in the umbrella pours onto his head. OF COURSE. Signature ending: cap_fix + stick_logo; 'What should Stick fight next?' on the last frame.",
+  "research": "PLAYBOOK E3 'Interactive' (guess what's next); owner format da28319; emoji must match the object (00c4e76).",
+  "critic": {
+    "score": 82,
+    "passed": true,
+    "rounds": 1
+  },
+  "hook": {
+    "score": 8.3,
+    "rounds": 3
+  },
+  "producer": {
+    "score": 7.8,
+    "passed": true,
+    "rounds": 1
+  }
+}
