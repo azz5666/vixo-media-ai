@@ -23,3 +23,4 @@
 {"agent": "critic", "episode": "umbrella", "event": "verdict", "passed": true, "round": 1, "total": 82, "ts": "2027-01-02T13:33:55Z"}
 {"agent": "story_writer", "episode": "umbrella", "event": "script_ok", "ts": "2027-01-02T13:33:55Z"}
 {"agent": "producer", "episode": "umbrella", "event": "step", "note": "producer 7.8, publish=true; E3 interactive", "round": 1, "slot": "2027-01-02T13", "ts": "2027-01-02T13:33:55Z"}
+{"agent": "company", "episodes": ["umbrella"], "event": "cycle_finish", "ok": true, "slot": "2027-01-02T13", "steps": 1, "summary": "umbrella NGzHK0BIr_w — Stick vs Everything #2, E3 interactive; hook 8.3, critic 82, producer 7.8", "ts": "2027-01-02T13:36:33Z"}
